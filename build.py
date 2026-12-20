@@ -6,7 +6,8 @@ import html, json, os, re, shutil, sys
 R = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(R, "src")
 cfg = json.load(open(os.path.join(R, "config.json")))
-BASE = "https://" + cfg["domain"]
+P = cfg.get("path_prefix", "")  # 例 "/rolebaton"：samecall.ai/rolebaton 配下で配信
+BASE = "https://" + cfg["domain"] + P
 E = html.escape
 
 
@@ -323,22 +324,35 @@ PRIVACY = f'''<div class="card doc">
 NOTFOUND = '''<div class="card done"><h1>ページが見つかりません</h1><p>URLが変更されたか、削除された可能性があります。</p><a class="btn" href="/">トップへ</a></div>'''
 
 # ---------- 書き出し ----------
-D = os.path.join(R, "dist")
-shutil.rmtree(D, ignore_errors=True)
+OUT = os.path.join(R, "dist")
+shutil.rmtree(OUT, ignore_errors=True)
+D = os.path.join(OUT, P.strip("/")) if P else OUT
 os.makedirs(D)
-w = lambda name, text: open(os.path.join(D, name), "w").write(text)
+
+
+def prefix(text):
+    """ルート相対のリンク・画像を P 配下に付け替える"""
+    if not P or "<" not in text:
+        return text
+    text = re.sub(r'((?:href|src|poster|action)=")/(?!/)', r"\1" + P + "/", text)
+    text = text.replace(f'{BASE}/"', f'{BASE}"').replace(f'{BASE}/<', f'{BASE}<')
+    return text.replace(f'"{P}/"', f'"{P}"').replace(f'"{P}/#', f'"{P}#').replace(f'"{P}/?', f'"{P}?')
+
+
+w = lambda name, text: open(os.path.join(D, name), "w").write(prefix(text))
 w("index.html", idx)
 w("spot.html", spot)
 w("contact.html", subpage("お問い合わせ｜Rolebaton", "Rolebatonへのお問い合わせ・資料請求・スポットのご依頼はこちらから。", "/contact", CONTACT, script=CONTACT_JS))
 w("privacy.html", subpage("個人情報の取り扱い｜Rolebaton", "Rolebatonの個人情報の取り扱いについて。", "/privacy", PRIVACY))
 w("404.html", subpage("ページが見つかりません｜Rolebaton", "", "/404", NOTFOUND, noindex=True))
-w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+if not P:
+    w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in ["/", "/spot", "/contact", "/privacy"]) + "</urlset>\n")
-w("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n"
+open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n"
   "  Strict-Transport-Security: max-age=31536000\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n")
 for f in os.listdir(os.path.join(R, "assets")):
     shutil.copy(os.path.join(R, "assets", f), D)
 if not cfg.get("form_endpoint"):
     print("注意: config.json の form_endpoint が未設定です（フォームは送信できません）", file=sys.stderr)
-print("built:", ", ".join(sorted(os.listdir(D))), file=sys.stderr)
+print("built:", os.path.relpath(D, R), ", ".join(sorted(os.listdir(D))), file=sys.stderr)
