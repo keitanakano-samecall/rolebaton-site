@@ -1,1 +1,37 @@
-# rolebaton-site
+# Rolebaton 公開サイト
+
+- `dist/` … 公開用一式（index / spot / contact / privacy / 404 / OGP画像 / favicon / robots.txt / sitemap.xml / _headers）
+- 元原稿は `../lp-v4/`。直したら `python3 build.py` で `dist/` を作り直す
+- 設定は `config.json`（ドメイン・フォーム送信先・会社情報・SNSのURL）
+- フォームの受け口は `form/apps-script.gs`（Googleスプレッドシート＋通知メール、無料）
+
+## 公開までの手順
+
+| # | 作業 | 担当 | 時間 |
+|---|---|---|---|
+| 1 | ドメインを決めて取得（Cloudflare Registrar） | あなた | 15分 |
+| 2 | フォームの受け口を作り、URLを `config.json` の `form_endpoint` に入れる | あなた → 私がビルド | 10分 |
+| 3 | GitHubリポジトリ作成 → `dist/` を push | 私 | 5分 |
+| 4 | Cloudflare Pages でリポジトリを接続、カスタムドメインを設定 | あなた | 15分＋反映待ち |
+| 5 | Web Analytics を有効化、Search Console に登録して sitemap.xml を送信 | あなた | 15分 |
+| 6 | 本番でフォームのテスト送信・スマホ表示・OGP表示を確認 | 一緒に | 15分 |
+
+### 1. ドメイン
+1. https://dash.cloudflare.com でアカウントを作る
+2. 「Domain Registration → Register Domains」で候補を検索し、購入（.com は年 約$10）
+3. 決めたドメインを `config.json` の `domain` に入れる
+
+### 2. フォーム
+`form/apps-script.gs` 冒頭の手順どおり。通知先 `NOTIFY_TO` は取得済みのメールアドレスにする。
+
+### 4. Cloudflare Pages
+1. 「Workers & Pages → Create → Pages → Connect to Git」で 3 のリポジトリを選ぶ
+2. Build command：なし／Build output directory：`dist`
+3. デプロイ後「Custom domains」で取得したドメインを追加（Cloudflareで取得したドメインなら自動設定）
+
+## 費用
+| 項目 | 初期 | 月額 |
+|---|---|---|
+| ドメイン（.com） | 約1,600円 | 約130円（年額を月割り） |
+| Cloudflare Pages / Analytics | 0円 | 0円 |
+| フォーム（Google Apps Script） | 0円 | 0円 |
