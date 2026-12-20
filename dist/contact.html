@@ -604,6 +604,7 @@ h1,h2,h3{color:#111;letter-spacing:-.01em}
       <label><input type="radio" name="kind" value="資料請求">資料請求</label>
       <label><input type="radio" name="kind" value="スポットの依頼">スポットの依頼</label>
       <label><input type="radio" name="kind" value="継続プランの相談">継続プランの相談</label>
+      <label><input type="radio" name="kind" value="無料PoCの申し込み">無料PoCの申し込み</label>
       <label><input type="radio" name="kind" value="その他">その他</label>
     </div>
   </fieldset>
@@ -630,13 +631,13 @@ h1,h2,h3{color:#111;letter-spacing:-.01em}
     <div><h4>製品</h4><ul><li><a href="/#features">特長</a></li><li><a href="/#functions">機能</a></li><li><a href="/#integrations">対応ツール</a></li><li><a href="/#security">セキュリティ</a></li></ul></div><div><h4>ご利用</h4><ul><li><a href="/#flow">導入の流れ</a></li><li><a href="/#plans">料金</a></li><li><a href="/#faq">よくある質問</a></li><li><a href="/#company">会社概要</a></li></ul></div>
     <div><h4>お問い合わせ</h4><ul><li><a href="/contact">お問い合わせ</a></li><li><a href="/privacy">個人情報の取り扱い</a></li></ul></div>
   </div>
-  <div class="fb"><small>© 2026 SameCall</small><small>画面・人名・数値はイメージです。</small></div>
+  <div class="fb"><small>© 2026 Samecall</small><small>画面・人名・数値はイメージです。</small></div>
 </div></footer>
 <script>
 (() => {
   const ENDPOINT = "https://script.google.com/a/macros/samecall.ai/s/AKfycbyHTexp0-mc6qIX0QIO8Es2fhFXJiFZs9cjX-s20TcnRpCVYH4e2b8Dkr8TFWvdXyza/exec";
   const f = document.getElementById("fm"), msg = document.getElementById("msg"), btn = document.getElementById("send");
-  const T = {doc: "資料請求", spot: "スポットの依頼", plan: "継続プランの相談"};
+  const T = {doc: "資料請求", spot: "スポットの依頼", plan: "継続プランの相談", poc: "無料PoCの申し込み"};
   const t = T[new URLSearchParams(location.search).get("type")];
   if (t) f.querySelector(`input[value="${t}"]`).checked = true;
   const err = (el, text) => {

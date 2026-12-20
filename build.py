@@ -230,6 +230,7 @@ CONTACT = '''<h1>お問い合わせ</h1>
       <label><input type="radio" name="kind" value="資料請求">資料請求</label>
       <label><input type="radio" name="kind" value="スポットの依頼">スポットの依頼</label>
       <label><input type="radio" name="kind" value="継続プランの相談">継続プランの相談</label>
+      <label><input type="radio" name="kind" value="無料PoCの申し込み">無料PoCの申し込み</label>
       <label><input type="radio" name="kind" value="その他">その他</label>
     </div>
   </fieldset>
@@ -254,7 +255,7 @@ CONTACT_JS = '''<script>
 (() => {
   const ENDPOINT = __EP__;
   const f = document.getElementById("fm"), msg = document.getElementById("msg"), btn = document.getElementById("send");
-  const T = {doc: "資料請求", spot: "スポットの依頼", plan: "継続プランの相談"};
+  const T = {doc: "資料請求", spot: "スポットの依頼", plan: "継続プランの相談", poc: "無料PoCの申し込み"};
   const t = T[new URLSearchParams(location.search).get("type")];
   if (t) f.querySelector(`input[value="${t}"]`).checked = true;
   const err = (el, text) => {

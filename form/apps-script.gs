@@ -1,5 +1,5 @@
 /**
- * Rolebaton・SameCall 共通のお問い合わせフォームの受け口（Google Apps Script）
+ * Rolebaton・Samecall 共通のお問い合わせフォームの受け口（Google Apps Script）
  * 届いた問い合わせをスプレッドシートに1行ずつ追加し、通知メールを送ります。無料・サーバー不要。
  *
  * 設定手順（約10分）
@@ -33,7 +33,7 @@ function doPost(e) {
   } finally { lock.releaseLock(); }
   MailApp.sendEmail({
     to: NOTIFY_TO,
-    subject: `【${/samecall/.test(vals[6]) ? 'SameCall' : 'Rolebaton'}】${vals[0] || 'お問い合わせ'}：${vals[1]} ${vals[2]} 様`,
+    subject: `【${/samecall/.test(vals[6]) ? 'Samecall' : 'Rolebaton'}】${vals[0] || 'お問い合わせ'}：${vals[1]} ${vals[2]} 様`,
     body: `受付日時：${at}\n` + FIELDS.map(([, h], i) => `${h}：${vals[i] || '—'}`).join('\n') + '\n\n一覧：' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
     replyTo: vals[3],
     name: 'Webサイトのお問い合わせ',
