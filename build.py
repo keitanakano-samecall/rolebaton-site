@@ -339,7 +339,18 @@ def prefix(text):
     return text.replace(f'"{P}/"', f'"{P}"').replace(f'"{P}/#', f'"{P}#').replace(f'"{P}/?', f'"{P}?')
 
 
-w = lambda name, text: open(os.path.join(D, name), "w").write(prefix(text))
+CORP_SVG = open(os.path.join(SRC, "samecall-logo.svg")).read().replace("<svg ", '<svg class="cbl" aria-hidden="true" ', 1)
+CORP = (f'<div class="corp"><div class="w"><a href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{CORP_SVG}</a></div></div>\n'
+        '<style>.corp{background:#fff;border-bottom:1px solid #E3E6EA}.corp .w{display:flex;align-items:center;height:40px}'
+        '.corp a{display:flex;color:#15181E}.cbl{height:17px;width:auto}@media(max-width:400px){.hd .logo{font-size:1.1rem;gap:6px}}</style>\n')
+
+
+def corp(text):
+    """左上は会社ロゴ（samecall.ai へ）。Rolebaton のヘッダーはその一段下"""
+    return text.replace('<header class="hd"', CORP + '<header class="hd"', 1)
+
+
+w = lambda name, text: open(os.path.join(D, name), "w").write(prefix(corp(text)))
 w("index.html", idx)
 w("spot.html", spot)
 w("contact.html", subpage("お問い合わせ｜Rolebaton", "Rolebatonへのお問い合わせ・資料請求・スポットのご依頼はこちらから。", "/contact", CONTACT, script=CONTACT_JS))
