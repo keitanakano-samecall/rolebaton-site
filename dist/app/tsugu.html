@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/app/favicon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>tsugu 回答画面</title>
+<meta name="claude:search" content="引き継ぎ支援AI「tsugu」が前任者にインタビューするスマートフォン向けの画面。キャラクターが登場して話しかけ、言葉が1文字ずつ表示される。音声または文字で答えると、tsuguが深掘りの質問を重ねて暗黙知を引き出し、引き継ぎ書に載せる要点をまとめて送信する。AIインタビュアー、対話型ヒアリングに近い。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@700;900&family=Poppins:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F3F5F8;--card:#fff;--ink:#1B2433;--navy:#15181E;--sub:#5C6670;--line:#E2E7EE;--blue:#2D5B88;--sky:#E8EFF6;--or:#2D5B88;--orbg:#E8EFF6;--red:#BA0517;--ok:#2E844A;--okbg:#E6F4EA;--fh:"Noto Sans JP","Hiragino Sans",sans-serif;--fr:"Zen Maru Gothic","Noto Sans JP",sans-serif;--fp:"Poppins","Noto Sans JP",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--fh);overflow-x:clip}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{max-width:440px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;gap:8px;min-height:56px;padding-top:env(safe-area-inset-top,0px)}
+.top .lg{display:flex;align-items:center;gap:6px;font:700 15px var(--fp);color:#14213D}
+.top .r{margin-left:auto;display:flex;gap:4px}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--navy)}
+.ib[aria-pressed=true]{background:var(--sky);color:var(--blue)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0 14px}
+.bar i{display:block;height:100%;background:var(--or);border-radius:3px;transition:width .3s}
+.av{flex:none;display:block}
+.tg{display:inline-block}
+.tg.talk>svg{animation:bob .5s ease-in-out infinite alternate}
+.tg-float{animation:tgf 3s ease-in-out infinite}
+@keyframes tgf{50%{transform:translateY(-5px)}}
+.tg-shadow{animation:tgs 3s ease-in-out infinite;transform-origin:60px 124px}
+@keyframes tgs{50%{transform:scaleX(.85);opacity:.06}}
+.tg-ant{animation:tga 2s ease-in-out infinite}
+@keyframes tga{50%{opacity:.45}}
+.tg-tail{animation:tgt 1.6s ease-in-out infinite;transform-origin:22px 44px}
+@keyframes tgt{50%{transform:rotate(-8deg)}}
+.tg-baton path{animation:tga 1.2s ease-in-out infinite}
+.tg-wave{animation:tgw 1.2s ease-in-out infinite;transform-origin:100px 72px}
+@keyframes tgw{50%{transform:rotate(-18deg)}}
+.tg-mouth{animation:tgm .35s ease-in-out infinite alternate;transform-origin:60px 70px}
+@keyframes tgm{to{transform:scaleY(.35)}}
+.tg-spk{animation:tgk 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tgk{50%{transform:scale(1.3) rotate(20deg);opacity:.7}}
+.tg-spk{animation:tgk 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tgk{50%{transform:scale(1.3) rotate(20deg);opacity:.7}}
+
+@keyframes bob{to{transform:translateY(-3px) scaleY(1.03)}}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.req{font-size:13px;color:var(--sub)}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:12px 0 8px}
+.hero .say{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;position:relative;text-align:left;box-shadow:0 10px 24px rgba(3,45,96,.07);width:100%}
+.hero .say::before{content:"";position:absolute;top:-9px;left:50%;width:16px;height:16px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.say p{margin:0;font:700 19px/1.65 var(--fr);color:var(--navy);white-space:pre-line;min-height:3.3em}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;color:var(--sub);font-size:14px}
+.meta b{color:var(--ink)}
+.btn{min-height:52px;border-radius:26px;border:1px solid var(--line);background:var(--card);padding:0 22px;font-weight:700;font-size:16px}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.pri:disabled{opacity:.45;cursor:default}
+.foot{margin-top:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding-top:14px}
+.foot.one{grid-template-columns:minmax(0,1fr)}
+.qc{background:var(--card);border-radius:20px;padding:16px 18px 18px;border:1px solid var(--line);box-shadow:0 2px 4px rgba(3,45,96,.04),0 10px 24px rgba(3,45,96,.07)}
+.qh{display:flex;align-items:center;gap:10px}
+.qh b{font:700 15px var(--fp);color:var(--navy)}
+.qh small{display:block;font-size:12px;color:var(--sub);line-height:1.4}
+.qt{margin:12px 0 0;font:700 20px/1.6 var(--fr);color:var(--navy);white-space:pre-line;cursor:default}
+.qt.typing::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--blue);margin-left:2px;vertical-align:-.15em;animation:cr .8s steps(1) infinite}
+@keyframes cr{50%{opacity:0}}
+.mine{margin:0 0 12px auto;max-width:88%;width:fit-content;padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--sky);font-size:15px;white-space:pre-wrap}
+.ans{margin-top:14px}
+textarea{width:100%;min-height:130px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px;font-size:16px;line-height:1.7}
+textarea:focus{border-color:var(--blue);outline:none}
+.mic{display:flex;align-items:center;gap:12px;margin-top:12px}
+.mic button{width:64px;height:64px;border-radius:50%;border:0;background:var(--or);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(240,160,48,.35)}
+.mic button[aria-pressed=true]{background:var(--red);animation:pl 1.4s infinite}
+.mic span{font-size:14px;color:var(--sub)}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(186,5,23,.35)}70%{box-shadow:0 0 0 16px rgba(186,5,23,0)}100%{box-shadow:0 0 0 0 rgba(186,5,23,0)}}
+.dots{display:inline-flex;gap:5px;vertical-align:middle}.dots i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+h1{font:900 24px/1.4 var(--fr);color:var(--navy);margin:6px 0 4px;word-break:auto-phrase;text-wrap:balance}
+.pts{display:grid;gap:12px;margin:14px 0}
+.pg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pg h3{margin:0 0 6px;font:700 14px/1.5 var(--fh);color:var(--sub)}
+.pt{display:grid;grid-template-columns:auto minmax(0,1fr) 40px;gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}
+.pt:first-of-type{border-top:0}
+.chip{display:inline-flex;align-items:center;font-size:13px;font-weight:500;padding:2px 10px;border-radius:12px;background:var(--sky);color:var(--blue);white-space:nowrap;margin-top:2px}
+.chip.or{background:var(--orbg);color:#1F4469}
+.pt .ib{width:40px;height:40px;color:var(--sub)}
+.empty{color:var(--sub);font-size:14px;margin:0}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+/* tsugu: yuru robot interviewer. TG({size, face, pose, head}) -> svg string */
+const TG = (() => {
+  let n = 0;
+  const C = {body:"#F5FAFF", line:"#BCD2EA", belly:"#D6ECFF", navy:"#14213D", band:"#1F5EFF", band2:"#5B8CFF", glow:"#6FD3FF", or:"#2D5B88", blush:"#FFB48C"};
+  const dots = (dx = 0, dy = 0) => `<circle cx="${49 + dx}" cy="${61 + dy}" r="4.6" fill="${C.glow}"/><circle cx="${71 + dx}" cy="${61 + dy}" r="4.6" fill="${C.glow}"/><circle cx="${50.4 + dx}" cy="${59.6 + dy}" r="1.5" fill="#fff"/><circle cx="${72.4 + dx}" cy="${59.6 + dy}" r="1.5" fill="#fff"/>`;
+  const faces = {
+    smile:`${dots()}<path d="M56 69q4 4 8 0" stroke="${C.glow}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+    talk:`${dots()}<ellipse class="tg-mouth" cx="60" cy="70" rx="4" ry="3.4" fill="${C.glow}"/>`,
+    listen:`${dots(0, 1)}<path d="M57 71q3 2 6 0" stroke="${C.glow}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+    think:`${dots(3, -3)}<path d="M55 70q2.5-2 5 0t5 0" stroke="${C.glow}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+    spark:`<path d="M44 63q5-7 10 0M66 63q5-7 10 0" stroke="${C.glow}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M54 67q6 8 12 0Z" fill="${C.glow}"/>`,
+    happy:`<path d="M44 63q5-7 10 0M66 63q5-7 10 0" stroke="${C.glow}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M56 69q4 4 8 0" stroke="${C.glow}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+  };
+  const BODY = "M60 20C90 20 104 40 104 66C104 92 88 106 60 106C32 106 16 92 16 66C16 40 30 20 60 20Z";
+  return ({size = 120, face = "smile", pose = "idle", head = false, cls = ""} = {}) => {
+    const k = "tg" + (++n), mini = head && size <= 28;
+    const extra = face === "spark" ? `<path class="tg-spk" d="M100 14l2.2 5 5 2.2-5 2.2-2.2 5-2.2-5-5-2.2 5-2.2Z" fill="${C.or}"/><path class="tg-spk" d="M18 22l1.6 3.6 3.6 1.6-3.6 1.6L18 32.4l-1.6-3.6-3.6-1.6 3.6-1.6Z" fill="${C.or}" style="animation-delay:.4s"/>`
+      : face === "think" ? `<text x="92" y="22" font-family="Poppins,sans-serif" font-weight="700" font-size="15" fill="#A8B4C2">?</text>` : "";
+    const nub = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="10" fill="${C.body}" stroke="${C.line}" stroke-width="2.6" transform="rotate(${r} ${x} ${y})"/>`;
+    const armL = nub(17, 80, 28);
+    const armR = pose === "baton"
+      ? `<g class="tg-baton"><rect x="100" y="44" width="13" height="32" rx="6.5" fill="url(#${k}b)" transform="rotate(16 106 70)"/><path d="M118 40l5-4M121 49h6" stroke="${C.or}" stroke-width="2.6" stroke-linecap="round"/></g>${nub(103, 72, -40)}`
+      : pose === "wave" ? `<g class="tg-wave">${nub(104, 62, -30)}</g>` : nub(103, 80, -28);
+    const core = `
+      ${mini ? "" : `<path d="M60 21C60 14 63 10 66 7" stroke="${C.line}" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="tg-ant" cx="67" cy="6" r="5.2" fill="${C.or}"/>`}
+      ${mini ? "" : `<path class="tg-tail" d="M22 40C12 36 8 40 3 35C5 45 13 48 22 45Z" fill="${C.band2}"/><path class="tg-tail" d="M22 44C15 46 12 52 6 52C11 58 19 55 23 48Z" fill="${C.band}"/>`}
+      <path d="${BODY}" fill="${C.body}" stroke="${C.line}" stroke-width="${mini ? 4 : 2.6}"/>
+      <clipPath id="${k}c"><path d="${BODY}"/></clipPath>
+      <g clip-path="url(#${k}c)"><rect x="0" y="88" width="120" height="30" fill="${C.belly}"/><rect x="0" y="33" width="120" height="${mini ? 11 : 9}" fill="${C.band}"/></g>
+      <rect x="31" y="48" width="58" height="34" rx="17" fill="${C.navy}"/>
+      <path d="M39 53h9" stroke="#fff" stroke-opacity=".18" stroke-width="2.6" stroke-linecap="round"/>
+      ${faces[face] || faces.smile}
+      ${mini ? "" : `<ellipse cx="25" cy="73" rx="5" ry="3.2" fill="${C.blush}" opacity=".7"/><ellipse cx="95" cy="73" rx="5" ry="3.2" fill="${C.blush}" opacity=".7"/>`}`;
+    if (head) return `<svg class="tg-svg ${cls}" width="${size}" height="${size}" viewBox="${mini ? "14 18 92 90" : "0 0 120 110"}" aria-hidden="true" style="flex:none;overflow:visible">${core}${mini ? "" : extra}</svg>`;
+    return `<svg class="tg-svg ${cls}" width="${size}" height="${size * 130 / 124}" viewBox="-2 -2 124 130" aria-hidden="true" style="flex:none;overflow:visible">
+      <defs><linearGradient id="${k}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".45" stop-color="${C.glow}"/><stop offset="1" stop-color="${C.band}"/></linearGradient></defs>
+      <ellipse class="tg-shadow" cx="60" cy="124" rx="26" ry="3.6" fill="#15181E" opacity=".1"/>
+      <g class="tg-float"><g transform="rotate(-4 60 66)">
+      <ellipse cx="47" cy="106" rx="8" ry="5" fill="${C.belly}" stroke="${C.line}" stroke-width="2.4"/><ellipse cx="73" cy="106" rx="8" ry="5" fill="${C.belly}" stroke="${C.line}" stroke-width="2.4"/>
+      ${armL}${core}
+      ${armR}${extra}
+      </g></g></svg>`;
+  };
+})();
+{
+const NAME = "山本", REQ = "中村";
+const Q = [
+  {u:"B物産の担当", nm:"B物産", sec:"関係者", t:"長谷川管理本部長がいないとき、B物産で代わりに話を進められるのは誰ですか？", f:["その方には、どこまで任せて大丈夫そうですか？", "その方とうまくやるコツがあれば教えてください。"]},
+  {u:"B物産の担当", nm:"B物産", sec:"アカウント", t:"検証環境の二段階認証は、どの端末に入っていますか？", f:["ほかにも、山本さんしか入れない場所やアカウントはありますか？"]},
+  {u:"B物産の担当", nm:"B物産", sec:"経緯", t:"需要予測モジュールの見積もり、どんな条件で出すつもりでしたか？", f:["その条件にした理由を、もう少し聞かせてください。", "管理本部長が気にしそうなところはどこですか？"]},
+  {u:"請求データの月次照合", nm:"請求データの月次照合", sec:"手順", t:"照合で差異が出たとき、どこから調べていましたか？", f:["その順番で調べるようになったきっかけはありますか？", "手順のメモやファイルはどこにありますか？"]},
+  {u:"請求データの月次照合", nm:"請求データの月次照合", sec:"関係者", t:"会計システムのベンダーとは、どうやって連絡を取っていましたか？", f:["急ぎのとき、話が早い人はいますか？"]},
+  {u:"A社 基幹システム刷新の受け入れ", nm:"A社のシステム刷新", sec:"経緯", t:"本番切替日のこと、田中部長とはどこまで話がついていますか？", f:["メールなどに残っていない約束はありますか？", "田中部長はどんなときに話が変わりやすいですか？"]},
+  {u:"A社 基幹システム刷新の受け入れ", nm:"A社のシステム刷新", sec:"課題", t:"フォームの追加項目を「範囲内で対応」としたのは、どういう判断でしたか？", f:["社内で誰かに相談していましたか？"]},
+  {u:"C建設 次期契約更新", nm:"C建設の契約更新", sec:"関係者", t:"C建設の経営企画部とは、これまでどんなやりとりがありましたか？", f:["次に連絡する予定や、約束していることはありますか？"]},
+  {u:"C建設 次期契約更新", nm:"C建設の契約更新", sec:"経緯", t:"法改正の対応範囲、上田さんにはどう説明していますか？", f:["上田さんが納得していない点はありそうですか？"]},
+  {u:"全体", sec:"注意点", t:"最後に、引き継ぎ書には書きにくいけど、中村さんに伝えておきたいことはありますか？", f:["それは、どんな場面で気をつけるとよさそうですか？"]}
+];
+const K = ["関係者","アカウント","手順","経緯","課題","注意点","暗黙知"];
+const MAXF = 2;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const AV = (s = 36) => `<svg class="av" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="22" fill="#2D5B88"/><rect x="6" y="36" width="52" height="18" rx="9" fill="#2D5B88"/><rect x="6" y="10" width="52" height="44" rx="22" fill="none" stroke="#15181E" stroke-opacity=".15" stroke-width="2"/><circle cx="24" cy="28" r="4.5" fill="#fff"/><circle cx="40" cy="28" r="4.5" fill="#fff"/><path d="M26 41q6 4 12 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const LOGO = (s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><defs><clipPath id="lgh"><rect x="4" y="17" width="38" height="20" rx="10"/></clipPath></defs><g transform="rotate(-30 32 32)"><rect x="4" y="17" width="38" height="20" rx="10" fill="#14213D"/><rect x="22" y="27" width="38" height="20" rx="10" fill="#1F5EFF"/><g clip-path="url(#lgh)"><rect x="22" y="27" width="38" height="20" rx="10" fill="#2D5B88"/></g></g></svg>`;
+const MIC = `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const SPK = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const BACK = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const DEL = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const HELLO = `${NAME}さん、おつかれさまです。\ntsuguです。${REQ}さんへの引き継ぎのために、少しお話を聞かせてください。\n声でも文字でも大丈夫です。`;
+const BYE = "ありがとうございました！\nお話しいただいた内容をまとめました。";
+
+const blank = () => Q.map(() => ({turns:[], pts:[], skip:false, done:false}));
+let S = {v:"start", i:0, a:blank(), ack:""};
+let busy = false, dict = null, tts = null, sample = null, listening = false, base = "", speaking = false, sound = true;
+let typed = {}, tmr = 0;
+const $ = id => document.getElementById(id);
+const app = $("app");
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function lead(i){
+  const q = Q[i], prev = Q[i - 1];
+  if (i === 0) return `まずは${q.nm}のことから。\n`;
+  if (q.u === "全体") return "";
+  return prev && prev.u === q.u ? "" : `次は、${q.nm}について。\n`;
+}
+function enter(i){
+  S.i = i; S.v = "q";
+  const a = S.a[i];
+  if (!a.turns.length || a.done || a.skip) { a.turns = [{t:(S.ack ? S.ack + "\n" : "") + lead(i) + Q[i].t, a:""}]; a.done = false; a.skip = false; a.pts = []; }
+  S.ack = "";
+}
+const cur = () => { const a = S.a[S.i]; return a.turns[a.turns.length - 1]; };
+const progress = () => (S.a.filter(x => x.done || x.skip).length) / Q.length * 100;
+
+function top(back){
+  const spk = tts ? `<button class="ib" data-a="sound" aria-pressed="${sound}" aria-label="読み上げ">${SPK}</button>` : "";
+  return `<div class="top">${back ? `<button class="ib" data-a="back" aria-label="戻る">${BACK}</button>` : ""}<span class="lg"><svg class="awm" style="height:20px;width:auto;display:block;color:#15181E" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3020 584"><g transform="translate(0.000000,584.000000) scale(0.100000,-0.100000)" fill="currentColor"> <path d="M30035 5833 c-68 -12 -138 -26 -191 -39 -33 -8 -146 -32 -250 -53 -516 -108 -542 -115 -583 -179 l-24 -37 6 -805 c4 -443 10 -1649 13 -2680 7 -2102 0 -1922 80 -1964 38 -21 51 -21 528 -18 533 3 523 2 563 61 l23 34 0 2784 c0 2549 -1 2788 -16 2819 -26 55 -90 88 -149 77z M2380 5815 c-160 -13 -196 -17 -340 -41 -610 -101 -1072 -326 -1385 -674 -257 -285 -374 -610 -363 -1006 16 -575 315 -992 904 -1265 222 -103 644 -250 1018 -354 435 -121 766 -246 927 -350 269 -174 349 -476 191 -721 -300 -463 -1323 -439 -2057 49 -127 84 -216 159 -324 273 -110 116 -121 123 -181 124 -61 0 -66 -4 -317 -245 -484 -466 -463 -441 -444 -526 11 -50 12 -51 120 -163 228 -235 457 -402 756 -552 269 -135 388 -180 690 -259 404 -106 949 -128 1376 -56 741 125 1401 633 1614 1242 204 583 98 1175 -279 1567 -141 147 -374 299 -585 382 -30 11 -75 30 -100 42 -105 48 -331 118 -631 197 -468 122 -829 229 -937 277 -29 13 -79 36 -110 50 -476 214 -497 704 -43 952 198 108 552 156 865 117 491 -61 860 -207 1289 -511 100 -71 137 -52 297 156 68 89 158 207 201 261 42 55 97 124 122 154 114 133 89 187 -167 356 -390 260 -880 438 -1372 500 -277 35 -505 42 -735 24z M28190 5560 c-188 -42 -286 -63 -540 -115 -357 -75 -371 -81 -406 -162 -18 -41 -19 -458 -3 -968 6 -192 14 -1207 17 -2255 7 -1795 8 -1907 25 -1937 36 -66 29 -65 561 -65 520 -1 518 -1 560 55 l26 34 0 2668 0 2668 -26 35 c-49 63 -85 70 -214 42z M13390 4158 c-378 -32 -689 -174 -968 -442 l-115 -111 -25 35 c-51 70 -209 217 -293 273 -268 178 -483 240 -839 241 -329 1 -535 -54 -757 -201 -81 -53 -249 -197 -264 -225 -5 -10 -16 -18 -24 -18 -12 0 -15 20 -15 113 0 130 -18 185 -69 211 -51 27 -844 23 -888 -4 -68 -41 -63 120 -63 -1977 0 -1865 0 -1899 20 -1930 42 -69 37 -68 510 -64 467 3 474 4 510 63 20 33 20 47 20 1228 0 1279 0 1273 50 1430 70 220 232 390 438 461 360 124 708 -19 835 -343 64 -163 61 -88 67 -1483 5 -1209 6 -1272 23 -1299 37 -56 53 -58 504 -61 476 -4 476 -4 521 85 l22 44 0 1226 c0 1351 -3 1275 62 1440 207 528 990 595 1233 105 96 -195 95 -171 95 -1585 0 -1148 1 -1207 18 -1240 36 -68 39 -68 507 -72 465 -3 458 -4 502 61 l23 34 0 1251 c0 1501 -2 1541 -95 1821 -72 218 -161 361 -324 526 -247 248 -544 375 -956 409 -66 5 -129 9 -140 8 -11 0 -67 -5 -125 -10z M17150 4159 c-268 -22 -487 -82 -725 -199 -589 -288 -971 -828 -1082 -1525 -22 -139 -25 -525 -4 -660 74 -500 254 -879 566 -1190 111 -112 347 -295 379 -295 3 0 27 -13 53 -28 158 -91 422 -182 648 -221 157 -27 206 -31 398 -31 286 0 444 22 712 101 248 72 552 255 760 457 186 180 225 230 225 287 0 55 -11 68 -220 266 -102 97 -203 196 -224 220 -94 105 -137 99 -273 -38 -578 -577 -1496 -504 -1851 147 -72 131 -131 342 -101 361 8 5 607 9 1354 9 1442 0 1368 -2 1409 53 20 27 21 40 21 270 -1 257 -12 372 -64 627 -15 74 -97 309 -139 400 -310 671 -1029 1057 -1842 989z m329 -864 c326 -62 544 -233 658 -515 36 -89 57 -174 49 -195 -8 -23 -1764 -23 -1772 0 -8 20 30 143 72 234 155 337 600 550 993 476z M21310 4159 c-892 -75 -1584 -643 -1808 -1484 -16 -61 -35 -144 -41 -185 -6 -41 -16 -104 -21 -140 -15 -101 -12 -440 5 -560 44 -307 87 -452 213 -719 138 -294 407 -589 704 -772 179 -111 448 -216 638 -249 30 -5 96 -16 145 -24 139 -24 476 -21 630 4 467 78 822 282 1139 654 128 151 125 169 -78 370 -83 83 -193 195 -245 249 -143 150 -168 152 -288 20 -251 -276 -499 -398 -808 -396 -403 2 -744 235 -910 622 -258 605 -57 1362 431 1618 319 167 668 164 994 -9 143 -76 200 -122 353 -285 53 -57 90 -71 133 -51 16 7 151 137 300 288 246 249 272 279 278 316 11 61 -13 105 -101 191 -405 392 -1031 596 -1663 542z M6615 4135 c-11 -2 -67 -9 -125 -15 -368 -41 -800 -189 -1143 -392 -196 -116 -198 -135 -48 -361 55 -84 128 -196 162 -250 95 -151 106 -153 292 -61 256 129 424 178 770 224 215 28 505 -5 689 -80 240 -98 391 -289 400 -510 l3 -75 -625 0 c-767 -1 -822 -6 -1185 -126 -416 -137 -702 -397 -833 -759 -91 -248 -93 -528 -6 -788 231 -690 1166 -1091 2034 -870 169 42 352 134 524 262 71 52 133 93 138 90 4 -3 8 -65 8 -138 0 -148 13 -185 74 -215 48 -23 850 -16 891 7 70 41 66 -62 62 1407 -3 1430 0 1332 -56 1545 -113 425 -352 718 -740 909 -291 143 -530 191 -971 196 -162 2 -304 2 -315 0z m-474 -2217 c40 -29 142 -101 228 -161 406 -279 363 -237 359 -352 l-3 -88 -111 -76 c-176 -121 -300 -208 -438 -308 -73 -53 -139 -93 -152 -93 -26 0 -103 62 -128 102 -18 29 -22 112 -7 151 9 22 62 59 369 256 45 30 82 59 82 65 0 6 -76 60 -168 120 -92 60 -191 125 -220 144 -60 40 -72 61 -72 133 0 43 5 54 38 91 84 93 114 95 223 16z m1644 -773 c44 -43 33 -259 -14 -282 -9 -4 -215 -9 -459 -11 l-442 -3 -30 29 c-30 30 -30 32 -30 137 0 102 1 107 26 130 l27 25 449 0 449 0 24 -25z M24720 4129 c-387 -40 -755 -163 -1129 -376 -91 -53 -140 -87 -152 -108 -26 -41 -24 -102 4 -147 60 -98 288 -436 310 -460 42 -46 88 -39 226 31 491 250 1138 294 1506 103 101 -53 211 -165 258 -262 35 -72 73 -235 65 -278 -3 -16 -49 -17 -633 -17 -664 -1 -663 -1 -900 -50 -371 -76 -657 -241 -861 -494 -177 -221 -250 -431 -248 -726 1 -269 61 -457 223 -692 291 -424 922 -690 1492 -628 387 42 608 128 874 340 58 47 111 83 116 80 5 -4 9 -68 9 -143 0 -157 11 -193 70 -224 49 -26 811 -28 865 -2 70 33 66 -50 65 1293 -1 1447 -3 1489 -100 1766 -203 578 -704 923 -1445 995 -120 11 -497 11 -615 -1z m1092 -2196 c101 -100 118 -122 118 -149 0 -28 -45 -76 -437 -460 -709 -695 -708 -694 -732 -694 -22 0 -54 30 -537 495 -153 147 -153 140 -2 291 62 62 123 116 136 119 34 8 48 -3 234 -184 91 -89 170 -161 174 -161 5 0 203 194 439 430 375 375 434 430 460 430 25 0 50 -20 147 -117z"/> </g></svg></span><span class="r">${spk}</span></div>`;
+}
+function vStart(){
+  const started = S.a.some(x => x.done || x.skip || x.turns.some(t => t.a));
+  return `${top(false)}<div class="req">${REQ} さくら さんからの依頼</div>
+  <div class="hero"><span class="tg" id="tg" data-f="160|baton">${TG({size:160, pose:"baton"})}</span>
+    <div class="say"><p id="say" data-type="hello">${esc(HELLO)}</p></div>
+    <div class="meta"><span>目安 <b>約15分</b></span><span>期限 <b>12/24</b></span></div></div>
+  <div class="foot one"><button class="btn pri" data-a="go">${started ? "続きから話す" : "引き継ぎを始めよう"}</button></div>`;
+}
+function vQ(){
+  const a = S.a[S.i], q = Q[S.i], t = cur(), k = `${S.i}-${a.turns.length}`;
+  const prev = a.turns.length > 1 ? a.turns[a.turns.length - 2].a : "";
+  return `${top(true)}
+  <div class="bar"><i style="width:${progress()}%"></i></div>
+  <div class="qc">
+    ${prev ? `<div class="mine">${esc(prev)}</div>` : ""}
+    <div class="qh"><span class="tg" id="tg" data-f="56|head">${TG({size:56, head:true, face: busy ? "think" : "listen"})}</span><div><b>tsugu</b><small>${esc(q.u)}</small></div></div>
+    <p class="qt" id="say" data-type="${k}">${busy ? `<span class="dots" aria-label="考え中"><i></i><i></i><i></i></span>` : esc(t.t)}</p>
+  </div>
+  <div class="ans"><textarea id="ta" aria-label="回答" placeholder="ここに入力、またはマイクで話す">${esc(t.a)}</textarea></div>
+  <div class="mic ${dict ? "" : "hide"}" id="microw"><button data-a="mic" aria-pressed="${listening}" aria-label="音声で回答">${MIC}</button><span id="ms">${listening ? "聞き取り中…" : "タップして話す"}</span></div>
+  <div class="foot"><button class="btn" data-a="skip">${a.turns.length > 1 ? "次の話へ" : "スキップ"}</button><button class="btn pri" data-a="send" ${busy ? "disabled" : ""}>送信</button></div>`;
+}
+function groups(){
+  const m = new Map();
+  Q.forEach((q, i) => { const a = S.a[i]; if (!a.done) return; const g = m.get(q.u) || []; a.pts.forEach((p, j) => g.push({p, i, j})); m.set(q.u, g); });
+  return [...m.entries()];
+}
+function vReview(){
+  const g = groups(), n = g.reduce((s, [, x]) => s + x.length, 0);
+  return `${top(true)}
+  <div class="bar"><i style="width:100%"></i></div>
+  <div class="qh" style="margin-top:6px"><span class="tg" id="tg" data-f="56|head">${TG({size:56, head:true, face:"spark"})}</span><p class="qt" id="say" data-type="bye" style="margin:0;font-size:18px">${esc(BYE)}</p></div>
+  <div class="pts">${g.map(([u, xs]) => `<section class="pg"><h3>${esc(u)}</h3>${xs.length ? xs.map(({p, i, j}) => `<div class="pt"><span class="chip${p.k === "暗黙知" ? " or" : ""}">${esc(p.k)}</span><span>${esc(p.t)}</span><button class="ib" data-a="del" data-i="${i}" data-j="${j}" aria-label="削除">${DEL}</button></div>`).join("") : `<p class="empty">要点なし</p>`}</section>`).join("") || `<p class="empty">まだお話がありません</p>`}</div>
+  <div class="foot one"><button class="btn pri" data-a="submit" ${n ? "" : "disabled"}>${REQ}さんに送る</button></div>`;
+}
+function vDone(){
+  const n = S.a.reduce((s, x) => s + (x.done ? x.pts.length : 0), 0);
+  return `${top(false)}<div class="hero"><span class="tg">${TG({size:160, pose:"wave"})}</span><div class="say"><p>送りました！\n要点${n}件が${REQ}さんの引き継ぎ書に入ります。おつかれさまでした。</p></div></div>`;
+}
+function typeOut(){
+  clearInterval(tmr);
+  const el = $("say"), tg = $("tg");
+  if (!el || busy) return;
+  const key = el.dataset.type, full = el.textContent;
+  if (!key || typed[key] || RM) { typed[key] = 1; return; }
+  if (sound && tts) tts.speak(full).catch(() => {});
+  const face = f => { if (!tg || !tg.dataset.f) return; const [sz, ps] = tg.dataset.f.split("|"); tg.innerHTML = ps === "head" ? TG({size:+sz, head:true, face:f}) : TG({size:+sz, pose:ps, face:f}); };
+  const after = tg && tg.dataset.f && tg.dataset.f.endsWith("head") ? (key === "bye" ? "spark" : "listen") : "smile";
+  face("talk");
+  el.textContent = ""; el.classList.add("typing"); tg && tg.classList.add("talk");
+  let n = 0; const chars = [...full];
+  const end = () => { clearInterval(tmr); el.textContent = full; el.classList.remove("typing"); tg && tg.classList.remove("talk"); face(after); typed[key] = 1; };
+  el.onclick = end;
+  tmr = setInterval(() => { n += 1; el.textContent = chars.slice(0, n).join(""); if (n >= chars.length) end(); }, 45);
+}
+function render(){
+  stopDict();
+  app.innerHTML = S.v === "start" ? vStart() : S.v === "q" ? vQ() : S.v === "review" ? vReview() : vDone();
+  const ta = $("ta"); if (ta) ta.addEventListener("input", () => { cur().a = ta.value; });
+  typeOut();
+}
+function stopDict(){ if (listening && dict) { try { dict.stop(); } catch (e) {} listening = false; } }
+function stopTts(){ if (speaking && tts) { try { tts.stop(); } catch (e) {} speaking = false; } }
+
+function fallback(q, a){
+  const last = a.turns[a.turns.length - 1].a, depth = a.turns.length - 1;
+  const lines = last.split(/[。\n]/).map(s => s.trim()).filter(s => s.length > 3).slice(0, 2);
+  return {ack:"なるほど、ありがとうございます。", follow:q.f[depth] || "", points:lines.map((t, i) => ({k: depth ? "暗黙知" : i ? "注意点" : q.sec, t}))};
+}
+async function analyze(q, a){
+  const depth = a.turns.length - 1, canFollow = depth < Math.min(MAXF, q.f.length + 1);
+  if (!sample) { const r = fallback(q, a); if (!canFollow) r.follow = ""; return r; }
+  const log = a.turns.map(t => `tsugu: ${t.t.replace(/\n/g, " ")}\n${NAME}: ${t.a}`).join("\n");
+  const prompt = `あなたは引き継ぎ支援AI「tsugu」です。退職する前任者の${NAME}さんに、後任の${REQ}さんのためにインタビューしています。
+目的は、引き継ぎ書の不足情報を埋めることと、資料に残っていない暗黙知（理由、例外、相手との付き合い方、経験から来るコツ、過去の失敗）を引き出すことです。
+業務: ${q.u}
+引き継ぎ書の項目: ${q.sec}
+これまでの会話:
+${log}
+
+次のJSONだけを返してください。
+{"ack": 直前の回答への共感のこもった相づち。具体的な言葉を拾い、敬語で30字以内,
+ "follow": ${canFollow ? '回答を深掘りする質問を1つ。「なぜそうしたか」「例外はあるか」「相手のどこを見て判断したか」「どんなときに困ったか」など、後任が知らないと困りそうな暗黙知に踏み込む。名前や場所など事実が欠けていればそれを優先。敬語、話し言葉で50字以内。十分聞けていれば空文字""' : '必ず空文字""'},
+ "points": 最後の回答から引き継ぎ書に載せる要点の配列。最大3件。各要素は {"k": "関係者" | "アカウント" | "手順" | "経緯" | "課題" | "注意点" | "暗黙知" のいずれか, "t": 常体で60字以内}。回答にない事実は足さない}`;
+  try {
+    const r = await sample.json(prompt, {modelTier:"quick"});
+    const pts = Array.isArray(r?.points) ? r.points.filter(p => p && p.t).slice(0, 3).map(p => ({k: K.includes(p.k) ? p.k : q.sec, t:String(p.t).slice(0, 120)})) : [];
+    return {ack:String(r?.ack || "ありがとうございます。").slice(0, 60), follow: canFollow ? String(r?.follow || "").slice(0, 120) : "", points:pts};
+  } catch (e) {
+    if (e && e.code === "not_granted") sample = null;
+    const r = fallback(q, a); if (!canFollow) r.follow = ""; return r;
+  }
+}
+async function send(){
+  if (busy) return;
+  const ta = $("ta"), text = (ta ? ta.value : "").trim();
+  if (!text) { ta && ta.focus(); return; }
+  const q = Q[S.i], a = S.a[S.i]; cur().a = text;
+  busy = true; stopTts(); render();
+  const r = await analyze(q, a);
+  busy = false;
+  a.pts = a.pts.concat(r.points).slice(0, 6);
+  if (r.follow) { a.turns.push({t:r.ack + "\n" + r.follow, a:""}); render(); }
+  else { a.done = true; S.ack = r.ack; next(); }
+}
+window.__review = () => { S.v = "review"; S.ack = ""; render(); };
+function next(){
+  const n = S.a.findIndex((x, i) => i > S.i && !x.done && !x.skip);
+  if (n >= 0) enter(n); else { S.v = "review"; S.ack = ""; }
+  render();
+}
+function mic(){
+  if (!dict) return;
+  if (listening) { dict.stop().catch(() => {}); return; }
+  stopTts();
+  const ta = $("ta"); base = ta.value ? ta.value.replace(/\s*$/, "") + "\n" : "";
+  dict.start().catch(e => { if (e && e.code === "not_granted") { dict = null; $("microw")?.classList.add("hide"); } });
+}
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const k = b.dataset.a;
+  if (k === "go") { const n = S.a.findIndex(x => !x.done && !x.skip); if (n < 0) S.v = "review"; else { S.ack = ""; const a = S.a[n]; if (a.turns.length) { S.i = n; S.v = "q"; } else enter(n); } render(); }
+  if (k === "back") { stopTts(); if (S.v === "review") { const n = S.a.map((x, i) => x.done ? i : -1).filter(i => i >= 0).pop(); if (n >= 0) { S.i = n; const a = S.a[n]; a.done = false; a.turns.push({t:"ほかに、伝えておきたいことはありますか？", a:""}); S.v = "q"; } else S.v = "start"; } else S.v = "start"; render(); }
+  if (k === "skip") { stopTts(); const a = S.a[S.i]; if (a.turns.length > 1) { a.turns.pop(); a.done = true; } else a.skip = true; S.ack = ""; next(); }
+  if (k === "send") send();
+  if (k === "mic") mic();
+  if (k === "sound") { sound = !sound; if (!sound) stopTts(); b.setAttribute("aria-pressed", sound); }
+  if (k === "del") { S.a[+b.dataset.i].pts.splice(+b.dataset.j, 1); render(); }
+  if (k === "submit") { S.v = "done"; render(); }
+});
+window.claude?.hot?.snapshot?.(() => ({S, typed}));
+const start = d => { if (d && d.S && d.S.a && d.S.a.length === Q.length && d.S.a[0].turns) { S = d.S; typed = d.typed || {}; } render(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+if (window.claude?.use) {
+  window.claude.use("dictation").then(d => {
+    if (!d) return; dict = d;
+    d.onPartial(({text}) => { const ta = $("ta"); if (ta) ta.value = base + text; });
+    d.onFinal(({text}) => { base += text; const ta = $("ta"); if (ta) { ta.value = base; ta.dispatchEvent(new Event("input")); } });
+    d.onState(({state}) => { listening = state === "listening"; const b = document.querySelector('[data-a="mic"]'); if (b) b.setAttribute("aria-pressed", listening); const m = $("ms"); if (m) m.textContent = listening ? "聞き取り中…" : "タップして話す"; });
+    $("microw")?.classList.remove("hide");
+  }).catch(() => {});
+  window.claude.use("tts").then(t => {
+    if (!t) return; tts = t;
+    t.onState(({state}) => { speaking = state === "speaking"; });
+    const r = document.querySelector(".top .r"); if (r && !r.children.length) r.innerHTML = `<button class="ib" data-a="sound" aria-pressed="${sound}" aria-label="読み上げ">${SPK}</button>`;
+  }).catch(() => {});
+  window.claude.use("sample").then(s => { sample = s || null; }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>

@@ -6,7 +6,8 @@
   // samecall.ai/service 配下で配信（ファイルは dist/service/ に置く）。旧URL /rolebaton は _redirects で転送
   "routes": [
     { "pattern": "samecall.ai/service*", "zone_name": "samecall.ai" },
-    { "pattern": "samecall.ai/rolebaton*", "zone_name": "samecall.ai" }
+    { "pattern": "samecall.ai/rolebaton*", "zone_name": "samecall.ai" },
+    { "pattern": "samecall.ai/app*", "zone_name": "samecall.ai" }
   ],
   "assets": {
     "directory": "./dist",

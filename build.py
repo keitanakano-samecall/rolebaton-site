@@ -394,9 +394,31 @@ w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://
   + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in ["/", "/spot", "/contact", "/privacy"]) + "</urlset>\n")
 open(os.path.join(OUT, "_redirects"), "w").write("/rolebaton " + P + " 301\n/rolebaton/* " + P + "/:splat 301\n")
 open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n"
-  "  Strict-Transport-Security: max-age=31536000\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n")
+  "  Strict-Transport-Security: max-age=31536000\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/app/*\n  X-Robots-Tag: noindex\n")
 for f in os.listdir(os.path.join(R, "assets")):
     shutil.copy(os.path.join(R, "assets", f), D)
+# ---------- 画面モック（samecall.ai/app）：データは固定、画面遷移だけ ----------
+APP_SRC, APP_OUT = os.path.join(SRC, "app"), os.path.join(OUT, "app")
+os.makedirs(APP_OUT)
+APP_WM = CORP_SVG.replace('class="cbl"', 'class="awm" style="height:20px;width:auto;display:block;color:#15181E"')
+APP_PAL = {**PALETTE, "#F0A030": "#2D5B88", "#FFF2DC": "#E8EFF6", "#8A5300": "#1F4469", "#F3F6FA": "#F3F5F8"}
+
+
+def app_page(text):
+    text = re.sub(r'<svg[^>]*viewBox="0 0 64 64"[^>]*>(?:(?!<svg).)*?</svg>\s*Rolebaton</span>', APP_WM + "</span>", text, count=1, flags=re.S)
+    text = text.replace("${LOGO()}Rolebaton", APP_WM.replace("`", "")).replace("https://claude.ai/artifact/WwiP3kYM6R19pGmuLN3q9H", "/app/tsugu")
+    text = text.replace("mcp.rolebaton.example", "mcp.samecall.example").replace('ic:"R"', 'ic:"S"').replace("Rolebaton", "Samecall")
+    for a, z in APP_PAL.items():
+        text = re.sub(a, z, text, flags=re.I)
+    text = text.replace("Samecall アプリ v2", "Samecall")
+    return text.replace("<head>", '<head>\n<meta name="robots" content="noindex">\n<link rel="icon" href="/app/favicon.svg">', 1)
+
+
+for src, dst in [("index.html", "index.html"), ("data.js", "data.js"), ("tsugu.html", "tsugu.html")]:
+    open(os.path.join(APP_OUT, dst), "w").write(app_page(open(os.path.join(APP_SRC, src), encoding="utf-8").read()))
+for f in ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"]:
+    shutil.copy(os.path.join(R, "assets", f), APP_OUT)
+
 if not cfg.get("form_endpoint"):
     print("注意: config.json の form_endpoint が未設定です（フォームは送信できません）", file=sys.stderr)
 print("built:", os.path.relpath(D, R), ", ".join(sorted(os.listdir(D))), file=sys.stderr)
