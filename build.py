@@ -1,10 +1,10 @@
 """Rolebaton 公開サイトのビルド。
-python3 build.py  →  dist/ に公開用一式を作る（元は ../lp-v4/index.html と spot.html）
+python3 build.py  →  dist/ に公開用一式を作る（元は src/index.html と spot.html）
 設定は config.json（ドメイン・フォーム送信先・会社情報・SNS）。"""
 import html, json, os, re, shutil, sys
 
 R = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(R, "..", "lp-v4")
+SRC = os.path.join(R, "src")
 cfg = json.load(open(os.path.join(R, "config.json")))
 BASE = "https://" + cfg["domain"]
 E = html.escape

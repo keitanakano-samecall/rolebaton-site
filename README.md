@@ -1,7 +1,7 @@
 # Rolebaton 公開サイト
 
 - `dist/` … 公開用一式（index / spot / contact / privacy / 404 / OGP画像 / favicon / robots.txt / sitemap.xml / _headers）
-- 元原稿は `../lp-v4/`。直したら `python3 build.py` で `dist/` を作り直す
+- 元原稿は `src/`。直したら `python3 build.py` で `dist/` を作り直す
 - 設定は `config.json`（ドメイン・フォーム送信先・会社情報・SNSのURL）
 - フォームの受け口は `form/apps-script.gs`（Googleスプレッドシート＋通知メール、無料）
 
