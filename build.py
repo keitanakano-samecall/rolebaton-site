@@ -47,6 +47,74 @@ def common(s):
     s = sub1(s, '<li><a href="#contact">お問い合わせ</a></li></ul>', '<li><a href="/contact">お問い合わせ</a></li><li><a href="/privacy">個人情報の取り扱い</a></li></ul>')
     s = sub1(s, '<small>© Rolebaton</small>', f'<small>© 2026 {E(cfg["copyright"])}</small>')
     s = sub1(s, '<a class="btn sm" href="#contact">お問い合わせ</a>', '<a class="btn sm" href="/contact">お問い合わせ</a>')
+    return theme(s)
+
+
+# ---------- 見た目：スイスグリッド＋動き（文言・構成は変えない） ----------
+THEME_CSS = """
+/* theme: swiss grid + motion */
+:root{--fp:"Inter Tight","Noto Sans JP",sans-serif;--ink:#111;--pale:#F2F4F7;--sh:none}
+body{letter-spacing:.02em}
+h1,h2,h3{color:#111;letter-spacing:-.01em}
+.btn{border-radius:0;border-width:1px}
+.btn.ol{background:transparent;color:#111;border-color:#111}
+.btn.ol:hover{background:#111;color:#fff;border-color:#111}
+.hd{box-shadow:none;border-bottom:1px solid #111}
+.hd .acts .btn{background:#111;border-color:#111}.hd .acts .btn:hover{background:var(--blue);border-color:var(--blue)}
+.cnav>a,.cnav .dd>a{border-radius:0}
+.ico{border-radius:0}
+.cnav .menu a,.corebar,.ec,.faq details,.flow div,.fx div,.scn div,.gap,.lgs span,.mc,.mc .mi,.menu ul,.mod,.mx,.plan,.pop,.rb,.rcard,.sg>div,.src,.two div,.ui,.vis,.wall span,.chk,.co{border-radius:2px}
+.ec,.mod,.rcard,.ui,.plan,.co{box-shadow:none;border:1px solid #D5D9E0}
+.ui{box-shadow:0 1px 0 #D5D9E0}
+.vis{background:#F2F4F7}.mdl.t .vis{background:#EDF6F4}.mdl.v .vis{background:#F3F0FB}
+.corebar{background:#032D60}
+.ttl{justify-items:start;text-align:left;border-top:2px solid #111;padding-top:28px}
+.ttl h2{font-size:clamp(1.9rem,3.8vw,3rem);letter-spacing:-.02em}
+.land,.hero .bt{display:none}
+.hero,.sh{position:relative;overflow:clip;background:#fff}
+.hero{padding:clamp(56px,8vw,112px) 0 clamp(24px,3vw,40px)}
+.hero .hg{grid-template-columns:minmax(0,1fr)}
+.hero h1{font-size:clamp(2.3rem,7.2vw,5.8rem);line-height:1.12;letter-spacing:-.03em}
+.hero .ld{max-width:36em}
+.hero h1,.sh h1{animation:thRise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .ld,.sh .ld{animation:thRise 1s cubic-bezier(.2,.7,.2,1) .15s both}
+.hero .btns,.sh .btns{animation:thRise 1s cubic-bezier(.2,.7,.2,1) .3s both}
+.sh .tag{border-radius:0;box-shadow:none;border:1px solid #111}
+.bgb{position:absolute;right:-14vw;top:-6vw;width:min(64vw,780px);aspect-ratio:760/420;pointer-events:none;z-index:0}
+.bgb i{position:absolute;left:0;top:19%;width:95%;height:26%;border-radius:999px;background:#EAF2FB;animation:thA 9s ease-in-out infinite alternate}
+.bgb i+i{left:8%;top:55%;background:#D6E8FA;animation-name:thB}
+.hg,.shg,.cta .w{position:relative;z-index:2}
+.cta{background:#032D60;padding:clamp(72px,9vw,112px) 0}
+.cta .bgb{right:-6vw;top:-30%;width:min(48vw,560px)}
+.cta .bgb i{background:#0A3F7E}.cta .bgb i+i{background:#0B4E9A}
+.cta .btn{border-radius:0}
+.stp li{border-radius:0;border-top-width:2px}
+.stp small{font-size:.8rem}
+.sh h1{font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:-.02em}
+.pop{border-radius:2px}
+.ui .ng{animation:thFlag 4s ease-in-out infinite}
+.ui tr+tr .ng{animation-delay:.6s}
+@keyframes thRise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes thGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes thA{from{transform:translate(-8%,7%) rotate(-35deg)}to{transform:translate(8%,-7%) rotate(-35deg)}}
+@keyframes thB{from{transform:translate(-5%,5%) rotate(-35deg)}to{transform:translate(11%,-10%) rotate(-35deg)}}
+@keyframes thFlag{0%,55%,100%{background:transparent}65%,85%{background:#FFEDD5}}
+.js .thr{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .thr.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .thr{opacity:1;transform:none}}
+"""
+THEME_JS = """<script>(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver"in window))return;document.documentElement.classList.add("js");const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});document.querySelectorAll(".sec .w>*").forEach(el=>{const k=[...el.children],cs=getComputedStyle(el);const grid=cs.display==="grid"&&cs.gridTemplateColumns.split(" ").length>1&&k.length>1;(grid?k:[el]).forEach((x,i)=>{x.classList.add("thr");x.style.transitionDelay=(grid?Math.min(i,5)*.1:0)+"s";io.observe(x)})})})();</script>"""
+BGB = '<div class="bgb" aria-hidden="true"><i></i><i></i></div>'
+
+
+def theme(s):
+    s = sub1(s, "family=Poppins:wght@600;700", "family=Inter+Tight:wght@500;600;700")
+    s = re.sub(r'<svg class="land".*?</svg>', "", s, flags=re.S)
+    s = sub1(s, "</style>", THEME_CSS + "</style>")
+    for tag in ('<section class="hero">', '<section class="sh">', '<section class="cta" id="contact">'):
+        if tag in s:
+            s = sub1(s, tag, tag + BGB)
+    s = sub1(s, "</footer>", "</footer>\n" + THEME_JS)
     return s
 
 
