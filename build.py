@@ -280,7 +280,7 @@ CONTACT_JS = '''<script>
     if (!ENDPOINT) { msg.textContent = "現在フォームを準備中です。しばらくしてから、もう一度お試しください。"; msg.hidden = false; return; }
     btn.disabled = true; btn.textContent = "送信中…";
     const data = new URLSearchParams({kind: kind.value, company: f.company.value.trim(), name: f.name.value.trim(),
-      email: f.email.value.trim(), tel: f.tel.value.trim(), message: f.message.value.trim(), page: document.referrer.slice(0, 200)});
+      email: f.email.value.trim(), tel: f.tel.value.trim(), message: f.message.value.trim(), page: (location.hostname + " " + document.referrer).slice(0, 200)});
     try {
       await fetch(ENDPOINT, {method: "POST", mode: "no-cors", body: data});
       f.hidden = true; document.getElementById("done").hidden = false; scrollTo({top: 0});

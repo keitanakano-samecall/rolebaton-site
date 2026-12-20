@@ -1,5 +1,5 @@
 /**
- * Rolebaton お問い合わせフォームの受け口（Google Apps Script）
+ * Rolebaton・SameCall 共通のお問い合わせフォームの受け口（Google Apps Script）
  * 届いた問い合わせをスプレッドシートに1行ずつ追加し、通知メールを送ります。無料・サーバー不要。
  *
  * 設定手順（約10分）
@@ -10,7 +10,7 @@
  *       次のユーザーとして実行：自分 ／ アクセスできるユーザー：全員
  *     初回は「アクセスを承認」で、スプレッドシートとメール送信の権限を許可する
  *  5. 表示された「ウェブアプリのURL」（https://script.google.com/macros/s/…/exec）を
- *     site/config.json の form_endpoint に貼り、python3 build.py を実行
+ *     rolebaton-site と samecall-site の config.json の form_endpoint に貼り、python3 build.py を実行
  */
 const NOTIFY_TO = 'you@example.com'; // ← 通知先に書き換える（カンマ区切りで複数可）
 const FIELDS = [
@@ -33,10 +33,10 @@ function doPost(e) {
   } finally { lock.releaseLock(); }
   MailApp.sendEmail({
     to: NOTIFY_TO,
-    subject: `【Rolebaton】${vals[0] || 'お問い合わせ'}：${vals[1]} ${vals[2]} 様`,
+    subject: `【${/samecall/.test(vals[6]) ? 'SameCall' : 'Rolebaton'}】${vals[0] || 'お問い合わせ'}：${vals[1]} ${vals[2]} 様`,
     body: `受付日時：${at}\n` + FIELDS.map(([, h], i) => `${h}：${vals[i] || '—'}`).join('\n') + '\n\n一覧：' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
     replyTo: vals[3],
-    name: 'Rolebaton サイト',
+    name: 'Webサイトのお問い合わせ',
   });
   return ok_();
 }
