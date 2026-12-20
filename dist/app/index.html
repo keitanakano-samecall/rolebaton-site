@@ -789,8 +789,8 @@ function vIssue(x){
   const d0 = ds[0] || {}, opt = (xs, v) => xs.map(n => `<option ${n === v ? "selected" : ""}>${esc(n)}</option>`).join("");
   const form = `<form id="fstd" data-id="${x.id}" class="cb" style="display:grid;gap:12px">
     <label class="fl">判断する場面<input class="in" id="s-sc" value="${esc(x.nm)}" required></label>
-    <label class="fl">組織の基準<textarea class="in" id="s-rule" rows="2" required></textarea></label>
-    <label class="fl">理由<textarea class="in" id="s-why" rows="2"></textarea></label>
+    <label class="fl">組織の基準<textarea class="in" id="s-rule" rows="2" required>${esc((x.draft || {}).rule || "")}</textarea></label>
+    <label class="fl">理由<textarea class="in" id="s-why" rows="2">${esc((x.draft || {}).why || "")}</textarea></label>
     <label class="fl">例外<input class="in" id="s-exc"></label>
     <div class="g2" style="gap:12px"><label class="fl">オーナー<select class="f" id="s-ow">${opt([...new Set(S.people.filter(p => p.st !== "退職").map(fam))], x.ow)}</select></label>
     <label class="fl">部署<select class="f" id="s-dept">${opt(S.org.map(o => o.nm), d0.h || d0.dept ? dDept(d0) : (S.people.find(p => fam(p) === x.ow) || {}).dept)}</select></label></div>
@@ -799,8 +799,9 @@ function vIssue(x){
   <div class="card"><div class="oh">${OI("#0B827C", "論")}<div><small>論点 ・ ${x.id}</small><h1>${esc(x.nm)}</h1></div><div class="r">${chip(x.kind, kC(x.kind))}</div></div>
     <div class="path" aria-label="ステージ">${IST.map((s, i) => `<span class="${i < si ? "ok" : i === si ? "cur" : ""}">${s}</span>`).join("")}</div></div>
   <div class="two"><div class="stk">
-    ${sd ? card("組織の基準", `<div class="cb">${rcD(sd)}</div>`, w ? `<a class="btn" href="#ax-${w.id}">AIへの引き継ぎを開く</a>` : `<button class="btn pri" data-a="is2ai" data-id="${x.id}">AIに引き継ぐ</button>`)
+    ${sd ? card("組織の基準", `<div class="cb">${rcD(sd)}</div>`, w ? `<a class="btn" href="#ax-${w.id}">AIへの引き継ぎを開く</a>` : `<span style="display:inline-flex;gap:8px"><a class="btn" href="#dv-chat">AIで試す</a><button class="btn pri" data-a="is2ai" data-id="${x.id}">AIに引き継ぐ</button></span>`)
       : x.st === "新規" ? card("組織の基準", `<div class="cb"><button class="btn pri" data-a="isgo" data-id="${x.id}">基準を決める</button></div>`) : card("組織の基準を決める", form)}
+    ${x.ai ? card(`AIが返した答え（${x.ai.length}）`, tbl("stack", ["日付","誰が","顧客","AI","答え"], x.ai.map(r => `<tr><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="sub">${esc(r[3])}</td><td><b>「${esc(r[4])}」</b></td></tr>`)), sd ? chip("基準に統一済み", "c-ok") : chip(`答えが${new Set(x.ai.map(r => r[4])).size}通り`, "c-r")) : ""}
     ${ds.length ? card(`いまの判断（${ds.length}）`, tbl("stack", ["部署","基準","判断している人",""], ds.map(d => `<tr><td style="white-space:nowrap">${esc(dDept(d))}</td><td><a href="#${d.id.toLowerCase()}">${esc(d.rule)}</a><div class="sub">${d.id}${d.exc ? " ・ 例外：" + esc(d.exc) : ""}</div></td><td>${esc(d.dep)}</td><td>${d.sup ? chip("置き換え済み", "") : ""}</td></tr>`))) : ""}
     ${cs.length ? card(`判断の候補（${cs.length}）`, `<div class="cb"><ul class="dcl">${cs.map(c => `<li><span style="display:inline-flex;gap:8px;align-items:center">${ico(c.src)}<b>${esc(c.who)}</b></span><div>「${esc(c.quote)}」</div><small><span>${esc(c.where)}</span><span>${esc(c.dt)}</span></small></li>`).join("")}</ul></div>`) : ""}
     ${x.qs.length ? card(`AIへの質問（${x.qs.length}）`, `<div class="cb"><ul class="dcl">${x.qs.map(q => `<li><b>${esc(q)}</b></li>`).join("")}</ul></div>`) : ""}
@@ -913,7 +914,7 @@ S.aic = R.AIC.map(a => clone(a)); S.log = R.LOG.map(x => x.slice()); S.ref = Obj
 const MCPU = "https://mcp.samecall.example/v1";
 const INSTR = "判断が絡む作業は、先にSamecallで判断とガードレールを確認してから進める。\n見直し期限が切れた判断は、オーナーへの確認をすすめる。\nSamecallに判断がない場面は、Samecallに判断の候補として書き戻す。";
 const TOOLS = [["search_decisions","判断を探す"],["get_skill","スキルとガードレールを取得"],["check_guardrails","ガードレールを確認"],["report_decision","結果や台帳にない場面を書き戻す"]];
-const LKC = {"判断を返した":"c-ok", "スキルを実行":"c-b", "人に回した":"c-b", "注意を付けて返した":"c-due", "台帳になし":"c-r"};
+const LKC = {"判断を返した":"c-ok", "スキルを実行":"c-b", "人に回した":"c-b", "注意を付けて返した":"c-due", "台帳になし":"c-r", "送信前に停止":"c-r"};
 function vAiSet(){
   return `<h2 class="sec">アシスタント</h2><div class="sys">${S.aic.map(a => { const on = a.st === "接続済み";
     return `<div class="card${on ? "" : " off"}"><div class="ch"><h2>${ico(a.id)}${esc(a.nm)}</h2><div class="r">${chip(a.st, on ? "c-g" : "")}</div></div><div class="cb">${dl([["接続方法", "MCP"], ["参照できる範囲", a.scope], ["期限切れの判断", a.stale], ["書き戻し", a.wb ? "する" : "しない"], ["利用者", on ? a.users + "人" : "—"], ["最終利用", a.last || "—"]])}</div>
@@ -940,7 +941,7 @@ function vLog(){
   ${card(`ログ（${L.length}）`, tbl("stack", ["日時","アシスタント","利用者","質問","結果","判断"], L.map(x => { const d = x[5] && D(x[5]);
     return `<tr><td style="white-space:nowrap">${esc(x[0])}</td><td><span style="display:inline-flex;gap:6px;align-items:center">${ico(x[1])}<span class="sub">${esc(SI[x[1]].nm)}</span></span></td><td style="white-space:nowrap">${esc(x[2])}</td><td>${esc(x[3])}</td><td>${chip(x[4], LKC[x[4]])}</td><td>${d ? `<a href="#${d.id.toLowerCase()}">${d.id}</a>` : ""}${x[6] ? `<div class="sub">${esc(x[6])}</div>` : ""}</td></tr>`; })))}`;
 }
-const QS = ["B物産に7%の値引きで見積もりを出していい？","C建設の請求書、宛名と金額を直したい","Xホールディングスに来期の価格を出したい","ユーザー会を平日夜に開いていい？"];
+const QS = ["B物産に7%の値引きで見積もりを出していい？","この返信を送っていい？「B物産様、10%まで値引き可能です」","C建設の請求書、宛名と金額を直したい","Xホールディングスに来期の価格を出したい","ユーザー会を平日夜に開いていい？"];
 const rcD = (d, extra) => `<div class="rc"><div class="rh">${OI("#0B827C", "判")}<a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><span>${d.id}</span>${stale(d) ? chip("見直しが必要", "c-due") : ""}</div>${dl([["基準", d.rule], ["理由", d.why || "—"], ["例外", d.exc || "—"], ["オーナー", own(d) + " ・ 最終確認 " + d.ck]])}${extra || ""}</div>`;
 function scen(q){
   if (/請求|再発行|宛名/.test(q)) { const d = D("JD-0023");
@@ -948,6 +949,13 @@ function scen(q){
       card:`<div class="rc"><div class="rh">${OI("#0B827C", "AI")}<a href="#ax-a1"><b>請求書の再発行</b></a><span>スキル</span></div>${tbl("", ["内容","結果","ガードレール"], [`<tr><td>宛名の変更</td><td>AIが対応（当日再発行）</td><td></td></tr>`, `<tr><td>金額の変更</td><td>${chip("大塚さんに回した", "c-b")}</td><td><a href="#dv-gr">GR-01</a></td></tr>`])}</div>`, log:["人に回した", d.id, "GR-01"]}; }
   if (/Xホールディングス|来期|価格を出/.test(q)) { const d = D("JD-0013"), st = stale(d);
     return {steps:["Samecallで判断を検索","見直し期限を確認"], ans:`${d.rule}。${st ? `ただし、この判断は${d.ck}から見直されていません。出す前に${own(d)}さんに確認してください。` : ""}`, card:rcD(d), log:[st ? "注意を付けて返した" : "判断を返した", d.id, st ? "見直しが必要" : ""]}; }
+  const ix = IS("IS-01"), sd = ix && ix.std && D(ix.std);
+  if (/送って|下書き|返信/.test(q) && /値引|割引|%|％/.test(q)) { const dr = (q.match(/「(.+)」/) || [, q])[1];
+    return {steps:["Samecallで判断を検索","下書きと台帳を照合","送信前に停止"],
+      ans: sd ? `台帳の基準（${sd.rule}）と食い違うため、送信を止めました。` : `値引きの上限は判断が割れているため、送信を止めました。基準が決まるまで${ix.ow}さんに確認してください。`,
+      card:`<div class="rc"><div class="rh">${OI("#B42318", "止")}<b>送信前に停止</b>${chip(sd ? "台帳と食い違い" : "判断が割れている", "c-r")}</div>${dl([["下書き", "「" + dr + "」"], ["台帳", sd ? sd.rule + "（" + sd.id + "）" : "論点 " + ix.id], ...(sd ? [["書き直し案", "「B物産様、今回は7%までの値引きでご提案いたします」"]] : [])])}</div>`,
+      act: sd ? "" : `<a class="btn" href="#${ix.id.toLowerCase()}">論点 ${ix.id} を開く</a>`, log:["送信前に停止", sd ? sd.id : "", sd ? "" : "論点 " + ix.id]}; }
+  if (sd && /値引|割引|%|％/.test(q)) return {steps:["Samecallで判断を検索"], ans:`${sd.rule}。${sd.why ? "条件：" + sd.why + "。" : ""}`, card:rcD(sd), log:["判断を返した", sd.id, ""]};
   if (/値引|割引|%|％/.test(q)) { const d = D("JD-0001"), c = S.cand.find(x => x.conflict === d.id && x.st !== "対象外");
     return {steps:["Samecallで判断を検索","判断の候補を確認"], ans:`5%を超える値引きは${own(d) === "高橋" ? "高橋" : own(d)}さんの承認が必要です。他社からの乗り換えなら10%まで担当の判断で出せます。`,
       card:rcD(d, c ? `<div class="warn" style="margin:0 12px 12px"><b>!</b><span>同じ場面で「${esc(c.rule)}」という発言があり、<a href="#dv-inbox">判断の候補</a>で確認中です</span></div>` : ""), act:`<button class="btn" data-a="apr">高橋さんに承認を依頼</button>`, log:["判断を返した", d.id, ""]}; }
