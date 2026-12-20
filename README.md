@@ -36,3 +36,5 @@
 | ドメイン（.com） | 約1,600円 | 約130円（年額を月割り） |
 | Cloudflare Pages / Analytics | 0円 | 0円 |
 | フォーム（Google Apps Script） | 0円 | 0円 |
+
+- 一番上の会社メニュー（メガメニュー）は `src/corp-nav.html` / `corp-nav.css` / `corp-nav.js.html`。samecall-site の `src/nav.*` と同じ内容なので、直すときは両方そろえる

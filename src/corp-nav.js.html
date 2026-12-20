@@ -1,0 +1,13 @@
+<script>(()=>{const h=document.querySelector(".gx");if(!h)return;const its=[...h.querySelectorAll(".gx-it")],bg=h.querySelector(".gx-bg"),mq=matchMedia("(min-width:901px)");let t;
+const set=(it,o)=>{it.classList.toggle("open",o);it.querySelector(".gx-tg").setAttribute("aria-expanded",o)};
+const closeAll=ex=>its.forEach(i=>{if(i!==ex)set(i,false)});
+const drawer=o=>{h.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"メニューを閉じる":"メニューを開く");if(o)h.style.setProperty("--gxh",h.getBoundingClientRect().bottom+"px");document.documentElement.style.overflow=o?"hidden":""};
+its.forEach(it=>{const b=it.querySelector(".gx-tg");
+b.addEventListener("click",()=>{const o=!it.classList.contains("open");if(mq.matches)closeAll(it);set(it,o)});
+it.addEventListener("mouseenter",()=>{if(!mq.matches)return;clearTimeout(t);t=setTimeout(()=>{closeAll(it);set(it,true)},60)});
+it.addEventListener("mouseleave",()=>{if(!mq.matches)return;clearTimeout(t);t=setTimeout(()=>set(it,false),180)})});
+bg.addEventListener("click",()=>drawer(!h.classList.contains("open")));
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=its.find(i=>i.classList.contains("open"));closeAll();if(o)o.querySelector(".gx-tg").focus();else if(h.classList.contains("open")){drawer(false);bg.focus()}});
+document.addEventListener("click",e=>{if(mq.matches&&!h.contains(e.target))closeAll()});
+h.querySelectorAll(".gx-nav a").forEach(a=>a.addEventListener("click",()=>{closeAll();drawer(false)}));
+mq.addEventListener("change",()=>{closeAll();drawer(false)})})();</script>

@@ -351,28 +351,10 @@ def prefix(text):
 
 CORP_SVG = open(os.path.join(SRC, "samecall-logo.svg")).read().replace("<svg ", '<svg class="cbl" aria-hidden="true" ', 1)
 G = f'https://{cfg["domain"]}'
-CORP = (f'<div class="gh"><div class="w"><a class="gl" href="{G}/" aria-label="Samecall トップ">{CORP_SVG}</a>'
-        f'<nav class="gn" aria-label="Samecall"><div class="gdd"><a href="{G}/#solution">ソリューション</a><div class="gmn"><ul>'
-        f'<li><a href="{G}{P}/samecall"><b>判断基準の管理</b><small>人とAIの答えを、一つの基準にそろえる</small></a></li>'
-        f'<li><a href="{G}{P}/spot"><b>引き継ぎ支援</b><small>前任者1名分から、最短5営業日でお渡し</small></a></li>'
-        f'</ul></div></div><a href="{G}/#company">会社概要</a><a href="{G}/news">お知らせ</a><a href="{G}/careers">採用</a></nav></div></div>\n'
-        '<style>'
-        '.gh{background:#fff;border-bottom:1px solid #E3E6EA}.gh .w{display:flex;align-items:center;gap:36px;height:64px}'
-        '.gl{display:flex;color:#15181E}.cbl{height:22px;width:auto}'
-        '.gn{display:flex;align-items:center;gap:28px}.gn a{color:#3A3F47;text-decoration:none;font-size:.9rem;font-weight:700}.gn a:hover{color:#15181E}'
-        '.gn a[aria-current]{color:#15181E;box-shadow:inset 0 -2px 0 #15181E;padding-bottom:4px}'
-        '.gdd{position:relative;display:flex;align-items:center;height:64px}.gdd>a::after{content:"";display:inline-block;width:5px;height:5px;margin-left:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}'
-        '.gmn{position:absolute;top:100%;left:-14px;z-index:60;visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}'
-        '.gdd:hover .gmn,.gdd:focus-within .gmn{visibility:visible;opacity:1;transform:none}'
-        '.gmn ul{list-style:none;margin:0;padding:8px;background:#fff;border:1px solid #E3E6EA;box-shadow:0 18px 40px rgba(21,24,30,.14);min-width:300px;display:grid;gap:2px}'
-        '.gmn a{display:grid;gap:2px;padding:10px 14px;font-weight:400}.gmn a:hover{background:#F3F5F8}'
-        '.gmn b{font-size:.92rem;color:#15181E}.gmn small{font-size:.76rem;color:#6B7079}'
-        '.hd{background:#F6F7F9;box-shadow:none;border-bottom:1px solid #E3E6EA}.hd>.w{min-height:56px}'
-        '.hd .logo{font-size:1.1rem}.hd .logo svg{width:22px;height:22px}'
-        '.hd .cnav>a{font-size:.85rem;font-weight:500;padding:8px 12px}.hd .acts .btn{min-height:36px;font-size:.82rem;padding:4px 16px}'
-        '@media(max-width:760px){.gn{display:none}.gh .w{height:52px}.cbl{height:19px}}'
-        '@media(max-width:400px){.hd .logo{font-size:1.05rem;gap:6px}}'
-        '</style>\n')
+# グローバルナビ（メガメニュー）。samecall-site の src/nav.* と同じ内容
+_rd = lambda n: open(os.path.join(SRC, n)).read()
+CORP = (_rd("corp-nav.html").replace("{{G}}", G).replace("{{MODS}}", " sub").replace("{{WM}}", CORP_SVG)
+        + "\n<style>" + _rd("corp-nav.css") + "</style>\n" + _rd("corp-nav.js.html") + "\n")
 
 
 WM_WHITE = CORP_SVG.replace('class="cbl"', 'class="cbl fwm"')
@@ -391,7 +373,7 @@ def brand(text, name):
     for a, z in PALETTE.items():
         text = re.sub(a, z, text, flags=re.I)
     if name in ("spot.html", "samecall.html"):
-        text = text.replace(f'href="{G}/#solution">', f'href="{G}/#solution" aria-current="page">', 1)
+        text = text.replace('aria-controls="gx-p1">', 'aria-controls="gx-p1" aria-current="true">', 1)
     return text.replace("</style>", ".hd .logo.sl{font:700 1rem var(--fh,inherit);color:#15181E;letter-spacing:.02em}.fwm{height:22px;color:#fff}footer .logo{display:inline-flex}.ftag{margin:14px 0 0;color:#fff;font-size:.95rem;font-weight:700;letter-spacing:.04em}</style>", 1)
 
 
