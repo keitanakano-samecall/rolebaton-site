@@ -340,9 +340,21 @@ def prefix(text):
 
 
 CORP_SVG = open(os.path.join(SRC, "samecall-logo.svg")).read().replace("<svg ", '<svg class="cbl" aria-hidden="true" ', 1)
-CORP = (f'<div class="corp"><div class="w"><a href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{CORP_SVG}</a></div></div>\n'
-        '<style>.corp{background:#fff;border-bottom:1px solid #E3E6EA}.corp .w{display:flex;align-items:center;height:40px}'
-        '.corp a{display:flex;color:#15181E}.cbl{height:17px;width:auto}@media(max-width:400px){.hd .logo{font-size:1.1rem;gap:6px}}</style>\n')
+G = f'https://{cfg["domain"]}'
+CORP = (f'<div class="gh"><div class="w"><a class="gl" href="{G}/" aria-label="Samecall トップ">{CORP_SVG}</a>'
+        f'<nav class="gn" aria-label="Samecall"><a href="{G}/#solution">ソリューション</a><a href="{G}/#rolebaton" aria-current="page">Rolebaton</a>'
+        f'<a href="{G}/#mission">ミッション</a><a href="{G}/#company">会社概要</a></nav></div></div>\n'
+        '<style>'
+        '.gh{background:#fff;border-bottom:1px solid #E3E6EA}.gh .w{display:flex;align-items:center;gap:36px;height:64px}'
+        '.gl{display:flex;color:#15181E}.cbl{height:22px;width:auto}'
+        '.gn{display:flex;gap:28px}.gn a{color:#3A3F47;text-decoration:none;font-size:.9rem;font-weight:700}.gn a:hover{color:#15181E}'
+        '.gn a[aria-current]{color:#15181E;box-shadow:inset 0 -2px 0 #15181E;padding-bottom:4px}'
+        '.hd{background:#F6F7F9;box-shadow:none;border-bottom:1px solid #E3E6EA}.hd>.w{min-height:56px}'
+        '.hd .logo{font-size:1.1rem}.hd .logo svg{width:22px;height:22px}'
+        '.hd .cnav>a{font-size:.85rem;font-weight:500;padding:8px 12px}.hd .acts .btn{min-height:36px;font-size:.82rem;padding:4px 16px}'
+        '@media(max-width:760px){.gn{display:none}.gh .w{height:52px}.cbl{height:19px}}'
+        '@media(max-width:400px){.hd .logo{font-size:1.05rem;gap:6px}}'
+        '</style>\n')
 
 
 def corp(text):
