@@ -355,7 +355,7 @@ CORP = (f'<div class="gh"><div class="w"><a class="gl" href="{G}/" aria-label="S
         f'<nav class="gn" aria-label="Samecall"><div class="gdd"><a href="{G}/#solution">ソリューション</a><div class="gmn"><ul>'
         f'<li><a href="{G}{P}/samecall"><b>組織判断基盤 Samecall</b><small>人とAIの判断基準を、一つにそろえる</small></a></li>'
         f'<li><a href="{G}{P}/spot"><b>引き継ぎ支援</b><small>前任者1名分から、最短5営業日でお渡し</small></a></li>'
-        f'</ul></div></div><a href="{G}/#company">会社概要</a></nav></div></div>\n'
+        f'</ul></div></div><a href="{G}/#company">会社概要</a><a href="{G}/news">お知らせ</a><a href="{G}/careers">採用</a></nav></div></div>\n'
         '<style>'
         '.gh{background:#fff;border-bottom:1px solid #E3E6EA}.gh .w{display:flex;align-items:center;gap:36px;height:64px}'
         '.gl{display:flex;color:#15181E}.cbl{height:22px;width:auto}'
