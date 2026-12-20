@@ -158,7 +158,7 @@ if "mailto:" in spot or "index.html" in spot:
 sc = open(os.path.join(SRC, "samecall.html")).read()
 sc = common(sc)
 sc = sub1(sc, "<head>\n", "<head>\n" + head_meta(
-    "組織判断基盤 Samecall｜AIの答えも、人の答えも、ひとつの基準に。",
+    "判断基準の管理｜AIの答えも、人の答えも、ひとつの基準に。",
     "人とAIのやり取りから判断を集め、食い違いを一つの基準に。決めた人と理由つきの判断台帳で、AIも人も同じ答えを返し、外れた回答は顧客に届く前に止めます。",
     "/samecall") + "\n")
 if "mailto:" in sc or "index.html" in sc:
@@ -353,7 +353,7 @@ CORP_SVG = open(os.path.join(SRC, "samecall-logo.svg")).read().replace("<svg ", 
 G = f'https://{cfg["domain"]}'
 CORP = (f'<div class="gh"><div class="w"><a class="gl" href="{G}/" aria-label="Samecall トップ">{CORP_SVG}</a>'
         f'<nav class="gn" aria-label="Samecall"><div class="gdd"><a href="{G}/#solution">ソリューション</a><div class="gmn"><ul>'
-        f'<li><a href="{G}{P}/samecall"><b>組織判断基盤 Samecall</b><small>人とAIの判断基準を、一つにそろえる</small></a></li>'
+        f'<li><a href="{G}{P}/samecall"><b>判断基準の管理</b><small>人とAIの答えを、一つの基準にそろえる</small></a></li>'
         f'<li><a href="{G}{P}/spot"><b>引き継ぎ支援</b><small>前任者1名分から、最短5営業日でお渡し</small></a></li>'
         f'</ul></div></div><a href="{G}/#company">会社概要</a><a href="{G}/news">お知らせ</a><a href="{G}/careers">採用</a></nav></div></div>\n'
         '<style>'
@@ -382,7 +382,7 @@ PALETTE = {"#032D60": "#15181E", "#0176D3": "#2D5B88", "#014486": "#1F4469", "#E
 
 def brand(text, name):
     """Rolebaton の表記をすべて Samecall に。ロゴは会社ロゴ、色は Samecall の配色"""
-    label = {"spot.html": "引き継ぎ支援", "samecall.html": "組織判断基盤 Samecall"}.get(name, "サービス紹介")
+    label = {"spot.html": "引き継ぎ支援", "samecall.html": "判断基準の管理"}.get(name, "サービス紹介")
     logo = re.compile(r'<a class="logo" href="([^"]*)"><svg.*?</svg>Rolebaton</a>', re.S)
     text = logo.sub(lambda m: f'<a class="logo sl" href="{m.group(1)}">{label}</a>', text, count=1)
     text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a><p class="ftag">仕事は、AIで終わらせる。</p>', text)
