@@ -582,6 +582,27 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
   </div>
 </section>
 
+<section class="sec dmo" id="demo"><div class="w">
+  <div class="ttl"><h2>引き継ぎ書ができるまで</h2></div>
+  <div class="dv">
+    <div class="vf"><video id="dmv" src="/demo.mp4" poster="/demo-poster.jpg" muted playsinline loop preload="metadata" aria-label="引き継ぎ書を作るデモ"></video><button class="vp" id="dmp" type="button" aria-pressed="false" aria-label="再生・一時停止"><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button></div>
+    <ol class="vch" id="dmc">
+      <li><button type="button" data-t="0"><small>1</small><b>前任者を選んで作成</b></button></li>
+      <li><button type="button" data-t="6.4"><small>2</small><b>メール・チャット・CRMから収集</b></button></li>
+      <li><button type="button" data-t="22.8"><small>3</small><b>AIが前任者に暗黙知を質問</b></button></li>
+      <li><button type="button" data-t="56.8"><small>4</small><b>引き継ぎ書が完成</b></button></li>
+    </ol>
+  </div>
+</div></section>
+<script>(()=>{const v=document.getElementById("dmv"),pb=document.getElementById("dmp"),bs=[...document.querySelectorAll("#dmc button")],T=bs.map(b=>+b.dataset.t);let user=false;
+const sync=()=>{const t=v.currentTime,d=v.duration||71;bs.forEach((b,i)=>{const a=T[i],z=i<T.length-1?T[i+1]:d,on=t>=a&&t<z;b.setAttribute("aria-current",on);b.style.setProperty("--p",(on?Math.min(100,(t-a)/(z-a)*100):0)+"%")});pb.setAttribute("aria-pressed",!v.paused)};
+v.addEventListener("timeupdate",sync);v.addEventListener("play",sync);v.addEventListener("pause",sync);
+const play=()=>{const p=v.play();p&&p.catch(()=>{})};
+pb.onclick=()=>{user=true;v.paused?play():v.pause()};v.style.cursor="zoom-in";v.onclick=()=>{const f=v.requestFullscreen||v.webkitEnterFullscreen;f&&f.call(v)};
+bs.forEach((b,i)=>b.onclick=()=>{v.currentTime=T[i];user=true;play()});
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!user||!v.paused)play()}else if(!v.paused)v.pause()}),{threshold:.35}).observe(v);
+sync();})();</script>
+
 <section class="sec" id="doc"><div class="w">
   <div class="ttl"><h2>お渡しする引き継ぎ書</h2></div>
   <div class="dg">

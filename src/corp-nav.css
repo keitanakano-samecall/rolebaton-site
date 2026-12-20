@@ -27,8 +27,6 @@
 .gx-ls b{display:flex;align-items:center;gap:8px;font-size:1rem;color:#15181E}
 .gx-ls small{display:block;margin-top:4px;font-size:.8rem;line-height:1.65;color:#6B7079}
 .gx-tag{font-size:.62rem;font-weight:700;line-height:1;letter-spacing:.04em;padding:4px 6px;border:1px solid #C9D3DF;color:#2D5B88}
-.gx-sub{display:flex;flex-wrap:wrap;gap:4px 16px;padding:2px 18px 6px}
-.gx-sub a{font-size:.78rem;color:#3A3F47;text-decoration:none}.gx-sub a:hover{color:#2D5B88;text-decoration:underline}
 .gx-ft{align-self:start;display:flex;flex-direction:column;gap:10px;padding:24px;background:#15181E;color:#fff}
 .gx-ft small{font-size:.7rem;font-weight:600;letter-spacing:.16em;color:#8FB3D9}
 .gx-ft b{font-size:1.02rem;line-height:1.5}
@@ -61,7 +59,7 @@
 .gx-ls{grid-template-columns:minmax(0,1fr);gap:0}
 .gx-ls>li>a{padding:10px 12px}
 .gx-ls small{font-size:.76rem}
-.gx-sub{padding:0 14px 8px}
+
 .gx-mcta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
 .gx-mcta .gx-cta{min-height:48px}
 }
