@@ -367,14 +367,14 @@ def brand(text, name):
     label = "引き継ぎ支援" if name == "spot.html" else "サービス紹介"
     logo = re.compile(r'<a class="logo" href="([^"]*)"><svg.*?</svg>Rolebaton</a>', re.S)
     text = logo.sub(lambda m: f'<a class="logo sl" href="{m.group(1)}">{label}</a>', text, count=1)
-    text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a>', text)
+    text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a><p class="ftag">仕事は、AIで終わらせる。</p>', text)
     text = text.replace("「Rolebaton」の企画・開発・提供", "判断基準管理SaaS「Samecall」の開発・提供<br>引き継ぎ書の作成支援")
     text = text.replace("Rolebaton", "Samecall")
     for a, z in PALETTE.items():
         text = re.sub(a, z, text, flags=re.I)
     if name == "spot.html":
         text = text.replace(f'{P}/spot">引き継ぎ支援</a>', f'{P}/spot" aria-current="page">引き継ぎ支援</a>', 1)
-    return text.replace("</style>", ".hd .logo.sl{font:700 1rem var(--fh,inherit);color:#15181E;letter-spacing:.02em}.fwm{height:22px;color:#fff}footer .logo{display:inline-flex}</style>", 1)
+    return text.replace("</style>", ".hd .logo.sl{font:700 1rem var(--fh,inherit);color:#15181E;letter-spacing:.02em}.fwm{height:22px;color:#fff}footer .logo{display:inline-flex}.ftag{margin:14px 0 0;color:#fff;font-size:.95rem;font-weight:700;letter-spacing:.04em}</style>", 1)
 
 
 def corp(text):
