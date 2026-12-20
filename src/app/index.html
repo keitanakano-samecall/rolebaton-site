@@ -645,7 +645,7 @@ const tabHref = k => "#settings" + (k === "org" ? "" : "-" + k);
 function vSet(t){
   const d = S.dir;
   return `<div class="card"><div class="oh">${OI("var(--sub)", "設")}<div><small>設定</small><h1>${TABS.find(x => x[0] === t)[1]}</h1></div>
-    <div class="r">${t === "sys" || t === "ai" ? "" : `<button class="btn" data-a="dirsync">${ico("gw")}Google Workspaceと同期</button><button class="btn" data-a="csv">CSVで取り込み</button><input type="file" id="csvf" accept=".csv,text/csv" hidden>`}</div></div>
+    <div class="r">${t === "sys" ? `<button class="btn" onclick="__resetDemo()">デモデータに戻す</button>` : t === "ai" ? "" : `<button class="btn" data-a="dirsync">${ico("gw")}Google Workspaceと同期</button><button class="btn" data-a="csv">CSVで取り込み</button><input type="file" id="csvf" accept=".csv,text/csv" hidden>`}</div></div>
     <div class="tabs" role="tablist">${TABS.map(([k, l]) => `<a role="tab" aria-selected="${k === t}" href="${tabHref(k)}">${l}</a>`).join("")}</div>
     ${t === "sys" || t === "ai" ? "" : `<div class="sync" style="border-top:0"><span>同期元 <b>${d.nm}</b></span><span>最終同期 <b>${esc(d.last)}</b></span><span>組織 <b>${S.org.length}</b></span><span>メンバー <b>${S.people.length}</b></span></div>`}</div>
   ${t === "org" ? vOrg() : t === "members" ? vMembers() : t === "ai" ? vAiSet() : vSys()}`;
@@ -1153,7 +1153,41 @@ document.addEventListener("submit", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("ov").innerHTML) $("ov").innerHTML = ""; });
 addEventListener("hashchange", () => { $("ov").innerHTML = ""; render(); window.scrollTo(0, 0); });
 window.claude?.hot?.snapshot?.(() => clone(Object.assign({}, S, {hs:S.hs.map(h => Object.assign({}, h, {_t:0}))})));
-const boot = d => { if (d && Array.isArray(d.hs) && Array.isArray(d.ds) && d.df) S = Object.assign(S, d); render(); };
+// ---- データの保存（samecall.ai/app/api → D1）。読み込み時にテーブルから取り、操作のたびに変わった行だけ送る ----
+const DBK = ["hs","ds","iss","cand","people","org","ai","wf","gr","aic"], DBM = ["seq","dseq","isseq","grseq","ref","prom","dir","src"];
+const dbOn = location.protocol.startsWith("http");
+let dbLast = null, dbTimer = 0;
+const dbRows = () => { const r = {};
+  DBK.forEach(k => r[k] = (S[k] || []).map((o, i) => ({id: k === "people" || k === "org" ? o.nm : o.id, ord: i, data: o})));
+  r.log = (S.log || []).map((x, i) => ({id: x[0] + "|" + x[3], ord: i, data: x}));
+  r.meta = DBM.filter(k => S[k] !== undefined).map((k, i) => ({id: k, ord: i, data: S[k]}));
+  return r; };
+const dbSnap = r => Object.fromEntries(Object.entries(r).map(([k, xs]) => [k, Object.fromEntries(xs.map(x => [x.id, JSON.stringify(x)]))]));
+const dbPost = (p, b) => fetch("/app/api" + p, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(b || {})});
+async function dbSync(){
+  if (!dbLast) return;
+  const r = dbRows(), now = dbSnap(r), up = {}, del = {}; let n = 0;
+  for (const k of Object.keys(r)) { const prev = dbLast[k] || {};
+    const u = r[k].filter(x => prev[x.id] !== now[k][x.id]); if (u.length) { up[k] = u; n += u.length; }
+    const d = Object.keys(prev).filter(id => !(id in now[k])); if (d.length) { del[k] = d; n += d.length; } }
+  if (!n) return;
+  const res = await dbPost("/sync", {upserts: up, deletes: del}).catch(() => null);
+  if (res && res.ok) dbLast = now;
+}
+const render0 = render;
+render = function(){ const v = render0(); if (dbOn) { clearTimeout(dbTimer); dbTimer = setTimeout(dbSync, 400); } return v; };
+async function dbLoad(){
+  if (!dbOn) return;
+  const st = await fetch("/app/api/state").then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!st) return;
+  if (!st.meta.length) { const r = dbRows(); const res = await dbPost("/sync", {upserts: r}).catch(() => null); if (res && res.ok) dbLast = dbSnap(r); return; }
+  DBK.forEach(k => { S[k] = st[k].map(x => x.data); });
+  S.log = st.log.map(x => x.data);
+  st.meta.forEach(x => { S[x.id] = x.data; });
+  dbLast = dbSnap(dbRows()); render0();
+}
+window.__resetDemo = async () => { await dbPost("/reset").catch(() => null); location.reload(); };
+const boot = d => { if (d && Array.isArray(d.hs) && Array.isArray(d.ds) && d.df) S = Object.assign(S, d); render(); dbLoad(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 }
 </script>

@@ -430,6 +430,7 @@ def app_page(text):
     for a, z in APP_PAL.items():
         text = re.sub(a, z, text, flags=re.I)
     text = text.replace("Samecall アプリ v2", "Samecall")
+    text = text.replace('<script src="data.js"></script>', '<script src="/app/data.js"></script>')
     return text.replace("<head>", '<head>\n<meta name="robots" content="noindex">\n<link rel="icon" href="/app/favicon.svg">', 1)
 
 
