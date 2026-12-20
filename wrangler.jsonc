@@ -3,6 +3,9 @@
   "name": "rolebaton-site",
   "compatibility_date": "2025-06-01",
   "workers_dev": true,
+  // /app/api/* だけ Worker が受けて D1 に読み書きする。ほかはすべて dist/ の静的ファイル
+  "main": "worker/index.js",
+  "d1_databases": [{ "binding": "DB", "database_name": "samecall-app", "database_id": "4e841472-5c94-4486-a894-e9a668fbcfa4", "migrations_dir": "migrations" }],
   // samecall.ai/service 配下で配信（ファイルは dist/service/ に置く）。旧URL /rolebaton は _redirects で転送
   "routes": [
     { "pattern": "samecall.ai/service*", "zone_name": "samecall.ai" },
@@ -12,6 +15,7 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
-    "html_handling": "drop-trailing-slash"
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/app/api/*"]
   }
 }
