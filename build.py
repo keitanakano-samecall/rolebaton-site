@@ -150,9 +150,19 @@ spot = sub1(spot, "<head>\n", "<head>\n" + head_meta(
     "/spot") + "\n")
 spot = sub1(spot, '<a class="btn" href="#contact">スポットで依頼する</a>', '<a class="btn" href="/contact?type=spot">スポットで依頼する</a>')
 spot = re.sub(r'href="mailto:keita\.nakano@rolebaton\.com\?subject=[^"]*"', 'href="/contact?type=spot"', spot)
-spot = spot.replace('href="index.html#', 'href="/#').replace('href="index.html"', 'href="/"')
+spot = spot.replace('href="samecall.html', 'href="/samecall').replace('href="index.html#', 'href="/#').replace('href="index.html"', 'href="/"')
 if "mailto:" in spot or "index.html" in spot:
     sys.exit("spot に古いリンクが残っています")
+
+# ---------- Samecall（SaaS） ----------
+sc = open(os.path.join(SRC, "samecall.html")).read()
+sc = common(sc)
+sc = sub1(sc, "<head>\n", "<head>\n" + head_meta(
+    "組織判断基盤 Samecall｜AIの答えも、人の答えも、ひとつの基準に。",
+    "人とAIのやり取りから判断を集め、食い違いを一つの基準に。決めた人と理由つきの判断台帳で、AIも人も同じ答えを返し、外れた回答は顧客に届く前に止めます。",
+    "/samecall") + "\n")
+if "mailto:" in sc or "index.html" in sc:
+    sys.exit("samecall に古いリンクが残っています")
 
 # ---------- 共通部品（お問い合わせ・個人情報ページ用） ----------
 style = re.search(r"<style>.*?</style>", idx, re.S).group(0)
@@ -342,13 +352,21 @@ def prefix(text):
 CORP_SVG = open(os.path.join(SRC, "samecall-logo.svg")).read().replace("<svg ", '<svg class="cbl" aria-hidden="true" ', 1)
 G = f'https://{cfg["domain"]}'
 CORP = (f'<div class="gh"><div class="w"><a class="gl" href="{G}/" aria-label="Samecall トップ">{CORP_SVG}</a>'
-        f'<nav class="gn" aria-label="Samecall"><a href="{G}/#solution">ソリューション</a><a href="{G}{P}/spot">引き継ぎ支援</a>'
-        f'<a href="{G}/#mission">ミッション</a><a href="{G}/#company">会社概要</a></nav></div></div>\n'
+        f'<nav class="gn" aria-label="Samecall"><div class="gdd"><a href="{G}/#solution">ソリューション</a><div class="gmn"><ul>'
+        f'<li><a href="{G}{P}/samecall"><b>組織判断基盤 Samecall</b><small>人とAIの判断基準を、一つにそろえる</small></a></li>'
+        f'<li><a href="{G}{P}/spot"><b>引き継ぎ支援</b><small>前任者1名分から、最短5営業日でお渡し</small></a></li>'
+        f'</ul></div></div><a href="{G}/#company">会社概要</a></nav></div></div>\n'
         '<style>'
         '.gh{background:#fff;border-bottom:1px solid #E3E6EA}.gh .w{display:flex;align-items:center;gap:36px;height:64px}'
         '.gl{display:flex;color:#15181E}.cbl{height:22px;width:auto}'
-        '.gn{display:flex;gap:28px}.gn a{color:#3A3F47;text-decoration:none;font-size:.9rem;font-weight:700}.gn a:hover{color:#15181E}'
+        '.gn{display:flex;align-items:center;gap:28px}.gn a{color:#3A3F47;text-decoration:none;font-size:.9rem;font-weight:700}.gn a:hover{color:#15181E}'
         '.gn a[aria-current]{color:#15181E;box-shadow:inset 0 -2px 0 #15181E;padding-bottom:4px}'
+        '.gdd{position:relative;display:flex;align-items:center;height:64px}.gdd>a::after{content:"";display:inline-block;width:5px;height:5px;margin-left:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}'
+        '.gmn{position:absolute;top:100%;left:-14px;z-index:60;visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}'
+        '.gdd:hover .gmn,.gdd:focus-within .gmn{visibility:visible;opacity:1;transform:none}'
+        '.gmn ul{list-style:none;margin:0;padding:8px;background:#fff;border:1px solid #E3E6EA;box-shadow:0 18px 40px rgba(21,24,30,.14);min-width:300px;display:grid;gap:2px}'
+        '.gmn a{display:grid;gap:2px;padding:10px 14px;font-weight:400}.gmn a:hover{background:#F3F5F8}'
+        '.gmn b{font-size:.92rem;color:#15181E}.gmn small{font-size:.76rem;color:#6B7079}'
         '.hd{background:#F6F7F9;box-shadow:none;border-bottom:1px solid #E3E6EA}.hd>.w{min-height:56px}'
         '.hd .logo{font-size:1.1rem}.hd .logo svg{width:22px;height:22px}'
         '.hd .cnav>a{font-size:.85rem;font-weight:500;padding:8px 12px}.hd .acts .btn{min-height:36px;font-size:.82rem;padding:4px 16px}'
@@ -364,7 +382,7 @@ PALETTE = {"#032D60": "#15181E", "#0176D3": "#2D5B88", "#014486": "#1F4469", "#E
 
 def brand(text, name):
     """Rolebaton の表記をすべて Samecall に。ロゴは会社ロゴ、色は Samecall の配色"""
-    label = "引き継ぎ支援" if name == "spot.html" else "サービス紹介"
+    label = {"spot.html": "引き継ぎ支援", "samecall.html": "組織判断基盤 Samecall"}.get(name, "サービス紹介")
     logo = re.compile(r'<a class="logo" href="([^"]*)"><svg.*?</svg>Rolebaton</a>', re.S)
     text = logo.sub(lambda m: f'<a class="logo sl" href="{m.group(1)}">{label}</a>', text, count=1)
     text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a><p class="ftag">仕事は、AIで終わらせる。</p>', text)
@@ -372,8 +390,8 @@ def brand(text, name):
     text = text.replace("Rolebaton", "Samecall")
     for a, z in PALETTE.items():
         text = re.sub(a, z, text, flags=re.I)
-    if name == "spot.html":
-        text = text.replace(f'{P}/spot">引き継ぎ支援</a>', f'{P}/spot" aria-current="page">引き継ぎ支援</a>', 1)
+    if name in ("spot.html", "samecall.html"):
+        text = text.replace(f'href="{G}/#solution">', f'href="{G}/#solution" aria-current="page">', 1)
     return text.replace("</style>", ".hd .logo.sl{font:700 1rem var(--fh,inherit);color:#15181E;letter-spacing:.02em}.fwm{height:22px;color:#fff}footer .logo{display:inline-flex}.ftag{margin:14px 0 0;color:#fff;font-size:.95rem;font-weight:700;letter-spacing:.04em}</style>", 1)
 
 
@@ -385,13 +403,14 @@ def corp(text):
 w = lambda name, text: open(os.path.join(D, name), "w").write(prefix(brand(corp(text), name)))
 w("index.html", idx)
 w("spot.html", spot)
+w("samecall.html", sc)
 w("contact.html", subpage("お問い合わせ｜Rolebaton", "Rolebatonへのお問い合わせ・資料請求・スポットのご依頼はこちらから。", "/contact", CONTACT, script=CONTACT_JS))
 w("privacy.html", subpage("個人情報の取り扱い｜Rolebaton", "Rolebatonの個人情報の取り扱いについて。", "/privacy", PRIVACY))
 w("404.html", subpage("ページが見つかりません｜Rolebaton", "", "/404", NOTFOUND, noindex=True))
 if not P:
     w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in ["/", "/spot", "/contact", "/privacy"]) + "</urlset>\n")
+  + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in ["/", "/samecall", "/spot", "/contact", "/privacy"]) + "</urlset>\n")
 open(os.path.join(OUT, "_redirects"), "w").write("/rolebaton " + P + " 301\n/rolebaton/* " + P + "/:splat 301\n")
 open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n"
   "  Strict-Transport-Security: max-age=31536000\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/app/*\n  X-Robots-Tag: noindex\n")
