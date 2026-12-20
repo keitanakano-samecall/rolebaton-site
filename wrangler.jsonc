@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers（静的サイト）の設定。dist/ をそのまま配信する
+  "name": "rolebaton-site",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  }
+}
