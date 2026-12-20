@@ -1,4 +1,4 @@
-# Rolebaton 公開サイト
+# Samecall サービスページ（samecall.ai/service）
 
 - `dist/` … 公開用一式（index / spot / contact / privacy / 404 / OGP画像 / favicon / robots.txt / sitemap.xml / _headers）
 - 元原稿は `src/`。直したら `python3 build.py` で `dist/` を作り直す

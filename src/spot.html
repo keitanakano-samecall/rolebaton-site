@@ -464,6 +464,38 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .ui .dk span{font-size:.62rem;color:var(--muted)}
 .ui h4{font-size:.78rem;color:var(--navy);padding:10px 16px 2px;border-top:1px solid var(--line)}
 .shu{max-width:520px;justify-self:end;width:100%}
+.lap{position:relative;max-width:560px;width:100%;justify-self:end;padding-bottom:56px}
+.lsc{background:#1B1E25;border-radius:16px 16px 4px 4px;padding:12px 12px 16px;box-shadow:0 30px 60px rgba(21,24,30,.18)}
+.lap-app{background:#fff;border-radius:4px;overflow:hidden;font-size:.74rem;line-height:1.5;color:#15181E;aspect-ratio:16/10.4;display:flex;flex-direction:column}
+.la-b{display:flex;align-items:center;gap:5px;padding:8px 12px;background:#15181E;color:#fff;font-weight:700;font-size:.66rem}
+.la-b i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3)}.la-b span{margin-left:6px}
+.la-b em{margin-left:auto;font-style:normal;font-weight:700;color:#15181E;background:#8FB3D9;padding:2px 8px}
+.la-m{display:flex;gap:18px;padding:8px 14px;border-bottom:1px solid #EDF0F3;font-size:.66rem;color:#6B7079}.la-m b{color:#15181E}
+.la-q{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:start;margin:8px 14px 0;padding:7px 10px;border:1px solid #EDF0F3}
+.la-q p{margin:0}
+.bq{font-size:.6rem;font-weight:700;text-align:center;padding:2px 0;background:#2D5B88;color:#fff}
+.la-q.a{background:#F6F7F9}.la-q.a .bq{background:#E3E6EA;color:#15181E}
+.ty i{display:inline-block;width:1px;height:1em;background:#15181E;margin-left:2px;vertical-align:-2px;animation:lpBlink 1s steps(1) infinite}
+.la-p{margin:auto 14px 10px;height:4px;background:#EDF0F3}.la-p i{display:block;height:100%;width:37.5%;background:#2D5B88}
+.lbs{position:relative;height:14px;margin:0 -6%;background:linear-gradient(#D4D8DE,#B9BEC6);border-radius:0 0 12px 12px}
+.lbs::before{content:"";position:absolute;left:50%;top:0;width:18%;height:5px;transform:translateX(-50%);background:#A9AEB6;border-radius:0 0 6px 6px}
+.hdoc{position:absolute;right:-4%;bottom:0;width:58%;background:#fff;border:1px solid #E3E6EA;box-shadow:0 24px 48px rgba(21,24,30,.2);font-size:.72rem;line-height:1.5;color:#15181E}
+.hd-h{position:relative;padding:12px 14px 10px;border-top:3px solid #2D5B88;border-bottom:1px solid #EDF0F3}
+.hd-h small{display:block;font-size:.62rem;color:#6B7079}.hd-h b{font-size:.86rem}
+.hd-h span{position:absolute;right:12px;top:12px;font-size:.6rem;font-weight:700;color:#fff;background:#15181E;padding:2px 8px}
+.hd-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #EDF0F3}
+.hd-k div{padding:8px 14px}.hd-k div+div{border-left:1px solid #EDF0F3}
+.hd-k small{display:block;font-size:.6rem;color:#6B7079}.hd-k b{font:700 1rem var(--fp)}.hd-k b.r{color:#B42318}
+.hd-r{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:8px 14px;border-bottom:1px solid #EDF0F3}.hd-r:last-child{border-bottom:0}
+.hd-r small{font-size:.62rem;font-weight:700;color:#2D5B88}.hd-r p{margin:0}.hd-r em{display:block;font-style:normal;font-size:.64rem;color:#6B7079}
+.l1,.l2,.l3,.l4{animation:lpIn .5s ease-out both}.l2{animation-delay:.6s}.l3{animation-delay:1.2s}.l4{animation-delay:1.8s}
+.hdoc{animation:lpDoc .8s cubic-bezier(.2,.7,.2,1) 2.4s both}
+@keyframes lpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes lpDoc{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes lpBlink{50%{opacity:0}}
+@media(max-width:900px){.lap{justify-self:center}}
+@media(max-width:520px){.lap{padding-bottom:190px}.hdoc{width:86%;right:-2%}.lap-app{font-size:.66rem}.la-q{margin:6px 10px 0;padding:5px 8px}}
+
 .dg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:clamp(20px,3vw,40px);align-items:start}
 .dsc{font-size:.82rem}
 .pdf{position:relative;padding:0 16px 16px 0}
@@ -517,14 +549,28 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
     <div>
       <span class="tag">スポット ・ 最短5営業日</span>
       <h1>引き継ぎ書に<br><em>書けないことまで</em>、<br>引き継ぐ。</h1>
-      <p class="ld">退職・担当替えする前任者1名分から、最短5営業日で。担当していた取引先ごとに、約束と判断をまとめた引き継ぎ書をお渡しします。</p>
+      <p class="ld">退職・担当替えする前任者1名分から、最短5営業日で。人のつながり、システムの依存、顧客との約束をまとめた引き継ぎ書をお渡しします。</p>
       <div class="btns"><a class="btn" href="#contact">スポットで依頼する</a><a class="btn ol" href="#price">料金を見る</a></div>
     </div>
-    <div class="ui shu" aria-hidden="true">
-      <div class="bar"><i></i><i></i><i></i><span>Rolebaton ・ 顧客の引き継ぎ書</span></div>
-      <div class="dh"><span class="oi">顧</span><div><small>顧客の引き継ぎ書</small><b>株式会社B物産</b></div><span class="pdfb">PDF出力</span></div>
-      <div class="dk"><div><small>契約更新まで</small><b class="y">104日</b></div><div><small>ヘルス</small><b class="g">良好</b></div><div><small>約束</small><b>4件</b></div><div><small>記載なし</small><b class="r">2件</b></div></div>
+    <div class="lap" aria-hidden="true">
+      <div class="lsc"><div class="lap-app">
+        <div class="la-b"><i></i><i></i><i></i><span>Samecall ・ ヒアリング</span><em>ヒアリング中 3 / 8</em></div>
+        <div class="la-m"><span>前任 <b>山本 健</b></span><span>後任 <b>中村 さくら</b></span></div>
+        <div class="la-q l1"><span class="bq">AI</span><p>夜間の請求連携が止まったら、最初に誰へ連絡しますか？</p></div>
+        <div class="la-q a l2"><span class="bq">山本</span><p>情シスの今井さん。ジョブは私の個人アカウントで動いています</p></div>
+        <div class="la-q l3"><span class="bq">AI</span><p>billing-api が使う会計SaaSのAPIキーは、誰の名義ですか？</p></div>
+        <div class="la-q a l4"><span class="bq">山本</span><p class="ty">私の個人名義です<i></i></p></div>
+        <div class="la-p"><i></i></div>
+      </div></div>
+      <div class="lbs"></div>
+      <div class="hdoc">
+        <div class="hd-h"><small>引き継ぎ書</small><b>山本 健 → 中村 さくら</b><span>完成</span></div>
+        <div class="hd-k"><div><small>関係者</small><b>4人</b></div><div><small>依存</small><b>3件</b></div><div><small>要対応</small><b class="r">2件</b></div></div>
+        <div class="hd-r"><small>人</small><p>今井（情報システム課）<em>夜間連携が止まったときの連絡先</em></p></div>
+        <div class="hd-r"><small>依存</small><p>billing-api → 会計SaaS<em>APIキーを組織名義へ移す</em></p></div>
+      </div>
     </div>
+</div>
   </div>
 </section>
 
@@ -553,47 +599,47 @@ sync();})();</script>
   <div class="ttl"><h2>お渡しする引き継ぎ書</h2></div>
   <div class="dg">
     <div class="ui dsc">
-      <div class="bar"><i></i><i></i><i></i><span>Rolebaton ・ 顧客の引き継ぎ書</span></div>
-      <div class="dh"><span class="oi">顧</span><div><small>顧客の引き継ぎ書</small><b>株式会社B物産</b></div><span class="pdfb">PDF出力</span></div>
-      <div class="dl2"><div><small>契約</small>年額 960万円</div><div><small>前任</small>山本 健</div><div><small>後任</small>中村 さくら</div></div>
-      <div class="dk"><div><small>契約更新まで</small><b class="y">104日</b><span>2027/03/31</span></div><div><small>ヘルス</small><b class="g">良好</b><span>ログイン率 82%</span></div><div><small>未解決の課題</small><b>3件</b><span>うち期限1月 1件</span></div></div>
+      <div class="bar"><i></i><i></i><i></i><span>Samecall ・ 引き継ぎ書</span></div>
+      <div class="dh"><span class="oi">引</span><div><small>引き継ぎ書</small><b>山本 健 → 中村 さくら</b></div><span class="pdfb">PDF出力</span></div>
+      <div class="dl2"><div><small>前任</small>山本 健（営業企画）</div><div><small>後任</small>中村 さくら</div><div><small>離任日</small>2027/01/15</div></div>
+      <div class="dk"><div><small>関係者</small><b>4人</b><span>社外2・社内2</span></div><div><small>システムの依存</small><b>3件</b><span>止まると困る順</span></div><div><small>要対応</small><b class="r">2件</b><span>離任日まで</span></div></div>
+      <h4>人のつながり</h4>
+      <div class="tw"><table>
+        <thead><tr><th>人</th><th>関係</th><th>こんなときに頼る</th></tr></thead>
+        <tbody>
+          <tr><td>長谷川 管理本部長<small>B物産</small></td><td>値引き・更新条件を実質決めている <span class="tg">実質の決定者</span></td><td>条件の相談は先にこの人へ</td></tr>
+          <tr><td>青木 社長<small>B物産</small></td><td>最終決裁。役員宛ての文書は社長名で</td><td>お詫び文の宛名</td></tr>
+          <tr><td>今井<small>情報システム課</small></td><td>夜間連携の運用を担当</td><td>連携が止まったとき</td></tr>
+          <tr><td>高橋 営業部長<small>社内</small></td><td>山本の承認者</td><td>5%を超える値引き</td></tr>
+        </tbody>
+      </table></div>
+      <h4>システムの依存</h4>
+      <div class="tw"><table>
+        <thead><tr><th>対象</th><th>つながり</th><th>注意</th></tr></thead>
+        <tbody>
+          <tr><td>billing-api</td><td>会計SaaSのAPIで請求データを送る</td><td><span class="tg">要対応</span> APIキーが山本の個人名義</td></tr>
+          <tr><td>月次照合バッチ</td><td>共有DriveのCSVを読み込む</td><td><span class="tg">要対応</span> 毎月3日に山本が手で配置</td></tr>
+          <tr><td>顧客ポータル</td><td>billing-api に依存</td><td>止まったら今井さんに連絡</td></tr>
+        </tbody>
+      </table></div>
       <h4>約束</h4>
       <div class="tw"><table>
-        <thead><tr><th>約束</th><th>決めた人</th><th>引き継ぎ書</th></tr></thead>
+        <thead><tr><th>約束</th><th>決めた人</th></tr></thead>
         <tbody>
-          <tr><td>更新時の値引き5%<small>3年契約と引き換え・2027年3月の1回のみ</small></td><td>営業部長</td><td><span class="tg">追加済み</span></td></tr>
-          <tr><td>月次レポートを毎月5日に送る<small>先方の管理本部長あて</small></td><td>管理本部長</td><td><span class="tg">追加済み</span></td></tr>
-          <tr><td>障害時は30分以内に電話<small>メールは後追い</small></td><td>高橋</td><td><span class="tg g">記載あり</span></td></tr>
-          <tr><td>照合の差異は1,000円未満なら翌月調整</td><td>山本</td><td><span class="tg">本人に確認済み</span></td></tr>
-        </tbody>
-      </table></div>
-      <h4>判断</h4>
-      <div class="tw"><table>
-        <thead><tr><th>判断</th><th>基準</th><th>判断していた人</th></tr></thead>
-        <tbody>
-          <tr><td>見積もりの値引き</td><td>年額の5%までは担当、超える場合は高橋が承認</td><td>山本</td></tr>
-          <tr><td>取引先へのお詫び文</td><td>障害で取引先に影響が出たら当社が文案を作り、B物産から配信</td><td>山本</td></tr>
-        </tbody>
-      </table></div>
-      <h4>関係者</h4>
-      <div class="tw"><table>
-        <thead><tr><th>氏名</th><th>役割</th><th>決める範囲</th></tr></thead>
-        <tbody>
-          <tr><td>青木 社長</td><td>最終決裁</td><td>契約の可否</td></tr>
-          <tr><td>長谷川 管理本部長</td><td>契約・予算の窓口</td><td>予算・更新条件 <span class="tg">実質の決定者</span></td></tr>
-          <tr><td>今井 情報システム課</td><td>システム管理者</td><td>設定変更・連携</td></tr>
+          <tr><td>更新時の値引き5%<small>3年契約と引き換え・2027年3月の1回のみ</small></td><td>高橋 営業部長</td></tr>
+          <tr><td>障害時は30分以内に電話<small>メールは後追い</small></td><td>山本</td></tr>
         </tbody>
       </table></div>
     </div>
     <div class="pdf" aria-hidden="true">
       <div class="pg">
         <small>引き継ぎ書</small>
-        <b class="pt">株式会社B物産</b>
+        <b class="pt">山本 健 → 中村 さくら</b>
         <div class="pm"><span>前任 山本 健</span><span>後任 中村 さくら</span><span>離任日 2027/01/15</span></div>
         <div class="pk"><i></i><i></i><i></i></div>
-        <b class="ps">約束</b><div class="pl"><i></i><i></i><i></i><i></i></div>
-        <b class="ps">判断</b><div class="pl"><i></i><i></i></div>
-        <b class="ps">関係者</b><div class="pl"><i></i><i></i><i></i></div>
+        <b class="ps">人のつながり</b><div class="pl"><i></i><i></i><i></i><i></i></div>
+        <b class="ps">システムの依存</b><div class="pl"><i></i><i></i><i></i></div>
+        <b class="ps">約束</b><div class="pl"><i></i><i></i></div>
         <div class="pf"><span>社外秘</span><span>1 / 3</span></div>
       </div>
       <div class="pg p2"></div>
@@ -604,9 +650,9 @@ sync();})();</script>
 <section class="sec ap"><div class="w">
   <div class="ttl"><h2>含まれるもの</h2></div>
   <div class="fx">
-    <div><b>顧客ごとの引き継ぎ書</b><span>契約・ヘルス・課題・関係者</span></div>
-    <div><b>約束の一覧</b><span>引き継ぎ書に書かれていない約束まで</span></div>
-    <div><b>判断の一覧</b><span>その顧客で決めてきたことと理由</span></div>
+    <div><b>人のつながり</b><span>誰が決めていて、困ったら誰を頼るか</span></div>
+    <div><b>システムの依存</b><span>コード・連携・手作業のつながりと、止まると困る順</span></div>
+    <div><b>約束と要対応</b><span>顧客との約束と、離任までに片付けること</span></div>
     <div><b>前任者へのインタビュー</b><span>記録にないことを本人に確認</span></div>
   </div>
 </div></section>
@@ -615,7 +661,7 @@ sync();})();</script>
   <div class="ttl"><h2>5営業日の流れ</h2></div>
   <ol class="stp">
     <li><small>DAY 1</small><b>お申し込み</b><span>対象の取引先と読み取る範囲を決めます</span></li>
-    <li><small>DAY 2</small><b>取り込み</b><span>Slack・メール・CRMから約束と判断を整理</span></li>
+    <li><small>DAY 2</small><b>取り込み</b><span>Slack・メール・リポジトリから人と依存を整理</span></li>
     <li><small>DAY 3–4</small><b>インタビュー</b><span>記録にないことを前任者に確認</span></li>
     <li><small>DAY 5</small><b>お渡し</b><span>引き継ぎ書を画面とPDFで</span></li>
   </ol>
@@ -625,7 +671,7 @@ sync();})();</script>
   <div class="ttl"><h2>ご用意いただくもの</h2></div>
   <div class="scn s3">
     <div><b>前任者と後任</b><span>対象の取引先・上長</span></div>
-    <div><b>読み取るツールの権限</b><span>Slackのチャンネル、メール、CRM</span></div>
+    <div><b>読み取るツールの権限</b><span>Slackのチャンネル、メール、リポジトリ</span></div>
     <div><b>前任者の時間</b><span>インタビュー 30分×2回</span></div>
   </div>
 </div></section>
@@ -633,7 +679,7 @@ sync();})();</script>
 <section class="sec" id="price"><div class="w">
   <div class="ttl"><h2>料金</h2></div>
   <div class="plans one">
-    <div class="plan"><h3>スポット</h3><p class="pz">10万円〜<small>／前任者1名分</small></p><ul class="gets"><li><b>担当していた取引先ごとの引き継ぎ書（画面・PDF）</b></li><li><b>約束と判断の一覧</b></li><li><b>前任者へのインタビュー</b></li></ul><a class="lk" href="index.html#plans">継続プランを見る</a></div>
+    <div class="plan"><h3>スポット</h3><p class="pz">10万円〜<small>／前任者1名分</small></p><ul class="gets"><li><b>引き継ぎ書（画面・PDF）</b></li><li><b>人のつながりとシステムの依存の一覧</b></li><li><b>前任者へのインタビュー</b></li></ul><a class="lk" href="index.html#plans">継続プランを見る</a></div>
   </div>
 </div></section>
 

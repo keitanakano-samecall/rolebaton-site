@@ -1,9 +1,9 @@
 /**
- * Rolebaton・Samecall 共通のお問い合わせフォームの受け口（Google Apps Script）
+ * Samecall のお問い合わせフォームの受け口（会社サイト・サービスページ共通）（Google Apps Script）
  * 届いた問い合わせをスプレッドシートに1行ずつ追加し、通知メールを送ります。無料・サーバー不要。
  *
  * 設定手順（約10分）
- *  1. Googleドライブで新しいスプレッドシートを作る（名前の例：Rolebaton 問い合わせ）
+ *  1. Googleドライブで新しいスプレッドシートを作る（名前の例：Samecall 問い合わせ）
  *  2. メニュー「拡張機能 → Apps Script」を開き、このファイルの中身をすべて貼り付けて保存
  *  3. 下の NOTIFY_TO を、通知を受けたいメールアドレスに書き換える
  *  4. 「デプロイ → 新しいデプロイ → 種類：ウェブアプリ」
@@ -33,7 +33,7 @@ function doPost(e) {
   } finally { lock.releaseLock(); }
   MailApp.sendEmail({
     to: NOTIFY_TO,
-    subject: `【${/samecall/.test(vals[6]) ? 'Samecall' : 'Rolebaton'}】${vals[0] || 'お問い合わせ'}：${vals[1]} ${vals[2]} 様`,
+    subject: `【Samecall】${vals[0] || 'お問い合わせ'}：${vals[1]} ${vals[2]} 様`,
     body: `受付日時：${at}\n` + FIELDS.map(([, h], i) => `${h}：${vals[i] || '—'}`).join('\n') + '\n\n一覧：' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
     replyTo: vals[3],
     name: 'Webサイトのお問い合わせ',

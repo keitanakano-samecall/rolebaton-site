@@ -1,0 +1,2 @@
+/rolebaton /service 301
+/rolebaton/* /service/:splat 301

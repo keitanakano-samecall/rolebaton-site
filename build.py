@@ -342,7 +342,7 @@ def prefix(text):
 CORP_SVG = open(os.path.join(SRC, "samecall-logo.svg")).read().replace("<svg ", '<svg class="cbl" aria-hidden="true" ', 1)
 G = f'https://{cfg["domain"]}'
 CORP = (f'<div class="gh"><div class="w"><a class="gl" href="{G}/" aria-label="Samecall トップ">{CORP_SVG}</a>'
-        f'<nav class="gn" aria-label="Samecall"><a href="{G}/#solution">ソリューション</a><a href="{G}/#rolebaton" aria-current="page">Rolebaton</a>'
+        f'<nav class="gn" aria-label="Samecall"><a href="{G}/#solution">ソリューション</a><a href="{G}{P}/spot">引き継ぎ支援</a>'
         f'<a href="{G}/#mission">ミッション</a><a href="{G}/#company">会社概要</a></nav></div></div>\n'
         '<style>'
         '.gh{background:#fff;border-bottom:1px solid #E3E6EA}.gh .w{display:flex;align-items:center;gap:36px;height:64px}'
@@ -357,12 +357,32 @@ CORP = (f'<div class="gh"><div class="w"><a class="gl" href="{G}/" aria-label="S
         '</style>\n')
 
 
+WM_WHITE = CORP_SVG.replace('class="cbl"', 'class="cbl fwm"')
+PALETTE = {"#032D60": "#15181E", "#0176D3": "#2D5B88", "#014486": "#1F4469", "#EAF5FE": "#E8EFF6", "#F3F8FD": "#F3F5F8",
+           "#9FCBF2": "#8FB3D9", "#0A3F7E": "#1E222B", "#0B4E9A": "#2A3A4E", "#EAF2FB": "#EEF2F6", "#D6E8FA": "#DFE8F1"}
+
+
+def brand(text, name):
+    """Rolebaton の表記をすべて Samecall に。ロゴは会社ロゴ、色は Samecall の配色"""
+    label = "引き継ぎ支援" if name == "spot.html" else "サービス紹介"
+    logo = re.compile(r'<a class="logo" href="([^"]*)"><svg.*?</svg>Rolebaton</a>', re.S)
+    text = logo.sub(lambda m: f'<a class="logo sl" href="{m.group(1)}">{label}</a>', text, count=1)
+    text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a>', text)
+    text = text.replace("「Rolebaton」の企画・開発・提供", "判断基準管理SaaS「Samecall」の開発・提供<br>引き継ぎ書の作成支援")
+    text = text.replace("Rolebaton", "Samecall")
+    for a, z in PALETTE.items():
+        text = re.sub(a, z, text, flags=re.I)
+    if name == "spot.html":
+        text = text.replace(f'{P}/spot">引き継ぎ支援</a>', f'{P}/spot" aria-current="page">引き継ぎ支援</a>', 1)
+    return text.replace("</style>", ".hd .logo.sl{font:700 1rem var(--fh,inherit);color:#15181E;letter-spacing:.02em}.fwm{height:22px;color:#fff}footer .logo{display:inline-flex}</style>", 1)
+
+
 def corp(text):
     """左上は会社ロゴ（samecall.ai へ）。Rolebaton のヘッダーはその一段下"""
     return text.replace('<header class="hd"', CORP + '<header class="hd"', 1)
 
 
-w = lambda name, text: open(os.path.join(D, name), "w").write(prefix(corp(text)))
+w = lambda name, text: open(os.path.join(D, name), "w").write(prefix(brand(corp(text), name)))
 w("index.html", idx)
 w("spot.html", spot)
 w("contact.html", subpage("お問い合わせ｜Rolebaton", "Rolebatonへのお問い合わせ・資料請求・スポットのご依頼はこちらから。", "/contact", CONTACT, script=CONTACT_JS))
@@ -372,6 +392,7 @@ if not P:
     w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in ["/", "/spot", "/contact", "/privacy"]) + "</urlset>\n")
+open(os.path.join(OUT, "_redirects"), "w").write("/rolebaton " + P + " 301\n/rolebaton/* " + P + "/:splat 301\n")
 open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n"
   "  Strict-Transport-Security: max-age=31536000\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n")
 for f in os.listdir(os.path.join(R, "assets")):
