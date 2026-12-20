@@ -1,1 +1,11 @@
-{"domain": "rolebaton.com", "form_endpoint": "https://script.google.com/a/macros/samecall.ai/s/AKfycbyHTexp0-mc6qIX0QIO8Es2fhFXJiFZs9cjX-s20TcnRpCVYH4e2b8Dkr8TFWvdXyza/exec", "company": "SameCall（創業準備中）", "copyright": "SameCall", "representative": "中野 景太", "privacy_date": "2026年12月20日", "x_url": "", "note_url": "", "cf_analytics_token": ""}
+{
+  "domain": "rolebaton.com",
+  "form_endpoint": "https://script.google.com/a/macros/samecall.ai/s/AKfycbyHTexp0-mc6qIX0QIO8Es2fhFXJiFZs9cjX-s20TcnRpCVYH4e2b8Dkr8TFWvdXyza/exec",
+  "company": "SameCall（創業準備中）",
+  "copyright": "SameCall",
+  "representative": "中野 景太",
+  "privacy_date": "2026年12月20日",
+  "x_url": "",
+  "note_url": "",
+  "cf_analytics_token": ""
+}
