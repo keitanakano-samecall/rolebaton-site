@@ -135,7 +135,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);flex:none}
 .org{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--blue)}
 .sync{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
 .sync b{color:var(--ink);font-family:var(--fp);font-weight:600}
-.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .dash .card{padding:12px 16px;display:grid;gap:2px}
 .dash span{font-size:12px;color:var(--sub)}
 .dash b{font:600 24px/1.25 var(--fp);color:var(--navy)}
@@ -497,7 +497,7 @@ const TG = (() => {
 const R = window.RB, TSUGU = "/app/tsugu";
 const {ME, CATS} = R;
 const CATC = ["#2D5B88","#0B827C","#2D5B88","#6B3FD1","#5C6670","#C23934"];
-const STAGES = ["基本情報","データ同期","整理","質問・回答","判断の登録","完了"];
+const STAGES = ["基本情報","データ同期","整理","質問・回答","引き継ぎ書の確認","完了"];
 const SI = Object.fromEntries(R.SRC.concat([R.DIR]).map(s => [s.id, s]));
 const clone = o => JSON.parse(JSON.stringify(o));
 const jid = n => "JD-" + String(n).padStart(4, "0");
@@ -550,8 +550,8 @@ const OI = (c, t) => `<span class="oi" style="--c:${/B42318/i.test(c) ? "#B42318
 /* ---------- 引き継ぎ 一覧 ---------- */
 function vList(){
   return `<div class="card"><div class="oh">${OI("var(--or)", "引")}<div><small>引き継ぎ</small><h1>すべての引き継ぎ</h1></div><div class="r"><a class="btn pri" href="#new">新規</a></div></div>
-  ${tbl("stack", ["前任者","部署","種別","離任日","ステージ",'<span class="n">担当業務</span>','<span class="n">不足情報</span>','<span class="n">質問</span>','<span class="n">判断</span>',"作成者"], S.hs.map(h => { const sg = stage(h), og = openGaps(h);
-    return `<tr><td><a href="#${h.id}"><b>${esc(h.nm)}</b></a>${h.title ? `<div class="sub">${esc(h.title)}</div>` : ""}</td><td>${esc(h.dept)}</td><td>${esc(h.kind)}</td><td>${esc(h.leave)}</td><td>${chip(STAGES[sg], sg === 5 ? "c-g" : sg === 2 ? "c-o" : "c-b")}</td><td class="n">${h.units.length}</td><td class="n">${og ? `<span style="color:var(--red)">${og}</span>` : 0}</td><td class="n">${h.qs.filter(q => q.st === "回答済み").length} / ${h.qs.length}</td><td class="n">${S.ds.filter(d => d.h === h.id).length}</td><td>${esc(h.by)}</td></tr>`; }))}</div>`;
+  ${tbl("stack", ["前任者","部署","種別","離任日","ステージ",'<span class="n">担当業務</span>','<span class="n">不足情報</span>','<span class="n">質問</span>',"作成者"], S.hs.map(h => { const sg = stage(h), og = openGaps(h);
+    return `<tr><td><a href="#${h.id}"><b>${esc(h.nm)}</b></a>${h.title ? `<div class="sub">${esc(h.title)}</div>` : ""}</td><td>${esc(h.dept)}</td><td>${esc(h.kind)}</td><td>${esc(h.leave)}</td><td>${chip(STAGES[sg], sg === 5 ? "c-g" : sg === 2 ? "c-o" : "c-b")}</td><td class="n">${h.units.length}</td><td class="n">${og ? `<span style="color:var(--red)">${og}</span>` : 0}</td><td class="n">${h.qs.filter(q => q.st === "回答済み").length} / ${h.qs.length}</td><td>${esc(h.by)}</td></tr>`; }))}</div>`;
 }
 
 /* ---------- 新規作成 ---------- */
@@ -622,12 +622,12 @@ function vRec(h){
     <div class="hl"><div><span>部署</span>${esc(h.dept)}${h.title ? ` ・ ${esc(h.title)}` : ""}</div><div><span>種別</span>${esc(h.kind)}</div><div><span>離任日</span>${esc(h.leave)}</div><div><span>退職日</span>${esc(h.retire || "—")}</div><div><span>離任後の連絡先</span>${esc(h.mail || "—")}${h.tel ? `<br>${esc(h.tel)}` : ""}</div><div><span>主な後任</span>${esc(h.lead || "未定")}</div>${S.wf.filter(w => w.h === h.id).map(w => `<div><span>AIへの引き継ぎ</span><a href="#ax-${w.id}">${esc(w.nm)}</a></div>`).join("")}<div><span>作成者</span>${esc(h.by)} ・ ${esc(h.created)}</div></div>
     <div class="path" aria-label="ステージ">${STAGES.map((s, i) => `<span class="${i < sg ? "ok" : i === sg ? "cur" : ""}">${s}</span>`).join("")}</div>
     <div class="sync">${Object.entries(h.sync).map(([k, n]) => `<span>${SI[k].nm} <b>${n.toLocaleString()}</b></span>`).join("")}<span>最終同期 <b>${esc(h.syncAt)}</b></span></div></div>
-  <div class="dash">${accts(h).length ? `<div class="card"><span>担当顧客</span><b>${accts(h).length}</b><span>業務 ${h.units.length} ・ 後任が決定 ${h.units.filter(u => u.as).length}</span></div>` : `<div class="card"><span>担当業務</span><b>${h.units.length}</b><span>後任が決定 ${h.units.filter(u => u.as).length}</span></div>`}<div class="card"><span>不足している情報</span><b class="${og ? "r" : "g"}">${org ? "—" : og}</b><span>質問で補う</span></div><div class="card"><span>質問の回答</span><b>${h.qs.filter(q => q.st === "回答済み").length} / ${h.qs.length}</b><span>依頼済み ${h.qs.filter(q => q.st === "依頼済み").length} ・ 暗黙知 ${tacitN(h)}</span></div><div class="card"><span>登録された判断</span><b>${S.ds.filter(d => d.h === h.id).length}</b><span><a href="#decisions" data-a="dfil" data-k="h" data-v="${h.id}">判断のリスト</a></span></div></div>
+  <div class="dash">${accts(h).length ? `<div class="card"><span>担当顧客</span><b>${accts(h).length}</b><span>業務 ${h.units.length} ・ 後任が決定 ${h.units.filter(u => u.as).length}</span></div>` : `<div class="card"><span>担当業務</span><b>${h.units.length}</b><span>後任が決定 ${h.units.filter(u => u.as).length}</span></div>`}<div class="card"><span>不足している情報</span><b class="${og ? "r" : "g"}">${org ? "—" : og}</b><span>質問で補う</span></div><div class="card"><span>質問の回答</span><b>${h.qs.filter(q => q.st === "回答済み").length} / ${h.qs.length}</b><span>依頼済み ${h.qs.filter(q => q.st === "依頼済み").length} ・ 暗黙知 ${tacitN(h)}</span></div></div>
   <div class="card"><div class="ch"><h2>${acv ? `担当顧客（${accts(h).length}）` : `担当業務（${h.units.length}）`}</h2>${org ? `<span class="org"><span class="spin"></span><span id="orgp">整理中 ${h.units.filter(u => u.stt === "済").length} / ${h.units.length}</span></span>` : ""}</div>
     ${accts(h).length ? `<div class="tabs" role="tablist">${[["ac","顧客"],["wk","業務"]].map(([k, t]) => `<button role="tab" aria-selected="${(S.hv === k) === true}" data-a="hv" data-k="${k}">${t}（${k === "ac" ? accts(h).length : h.units.length}）</button>`).join("")}</div>` : ""}
-    ${acv ? tbl("stack", ["顧客","更新・期限","ヘルス","業務",'<span class="n">約束</span>','<span class="n">判断</span>','<span class="n">不足情報</span>',"後任"], acRows(h)) : `<div class="tabs" role="tablist">${[["all","すべて"],["定型","定型ワーク"],["プロジェクト","プロジェクトワーク"]].map(([k, t]) => `<button role="tab" aria-selected="${S.filter === k}" data-a="filter" data-k="${k}">${t}（${k === "all" ? h.units.length : h.units.filter(u => u.k === k).length}）</button>`).join("")}</div>
-    ${tbl("stack", ["業務","種別","頻度・期限","関連データ","整理",'<span class="n">不足情報</span>','<span class="n">判断</span>',"後任"], list.map(u => { const g = gapsOf(h, u).filter(x => !x.done).length;
-      return `<tr><td><a href="#u-${h.id}-${u.id}"><b>${esc(u.nm)}</b></a></td><td>${kchip(u.k)}</td><td>${esc(u.fq)}</td><td><span style="display:inline-flex;gap:4px">${u.src.map(s => ico(s[0])).join("")}</span></td><td id="st-${u.id}">${u.stt === "済" ? chip("整理済み", "c-g") : `<span class="org"><span class="spin"></span>整理中</span>`}</td><td class="n">${g ? `<span style="color:var(--red)">${g}</span>` : 0}</td><td class="n">${S.ds.filter(d => d.h === h.id && d.u === u.id).length}</td><td style="min-width:150px">${memSel("as-" + u.id, u.as, `data-as="${u.id}"`)}</td></tr>`; }))}`}</div>
+    ${acv ? tbl("stack", ["顧客","更新・期限","ヘルス","業務",'<span class="n">約束</span>','<span class="n">不足情報</span>',"後任"], acRows(h)) : `<div class="tabs" role="tablist">${[["all","すべて"],["定型","定型ワーク"],["プロジェクト","プロジェクトワーク"]].map(([k, t]) => `<button role="tab" aria-selected="${S.filter === k}" data-a="filter" data-k="${k}">${t}（${k === "all" ? h.units.length : h.units.filter(u => u.k === k).length}）</button>`).join("")}</div>
+    ${tbl("stack", ["業務","種別","頻度・期限","関連データ","整理",'<span class="n">不足情報</span>',"後任"], list.map(u => { const g = gapsOf(h, u).filter(x => !x.done).length;
+      return `<tr><td><a href="#u-${h.id}-${u.id}"><b>${esc(u.nm)}</b></a></td><td>${kchip(u.k)}</td><td>${esc(u.fq)}</td><td><span style="display:inline-flex;gap:4px">${u.src.map(s => ico(s[0])).join("")}</span></td><td id="st-${u.id}">${u.stt === "済" ? chip("整理済み", "c-g") : `<span class="org"><span class="spin"></span>整理中</span>`}</td><td class="n">${g ? `<span style="color:var(--red)">${g}</span>` : 0}</td><td style="min-width:150px">${memSel("as-" + u.id, u.as, `data-as="${u.id}"`)}</td></tr>`; }))}`}</div>
   ${org ? "" : `<div class="card"><div class="ch"><h2>${esc(fam(h))}さんへの質問（${h.qs.length}）</h2>${tacitN(h) ? chip(`暗黙知 ${tacitN(h)}`, "c-o") : ""}<div class="r">${h.done ? "" : `<button class="btn pri" data-a="ask" ${nsel ? "" : "disabled"}>回答を依頼${nsel ? `（${nsel}）` : ""}</button>`}</div></div>
     ${tbl("stack", ["", "質問", "業務", "項目", "作成", "状態"], h.qs.map(q => { const u = h.units.find(x => x.id === q.u);
       return `<tr><td style="width:36px">${q.st === "未依頼" && !h.done ? `<input type="checkbox" data-qs="${q.id}" ${q.sel ? "checked" : ""} aria-label="依頼に含める">` : ""}</td><td>${esc(q.t)}${q.a ? ivw(h, q) : ""}</td><td>${u ? `<a href="#u-${h.id}-${u.id}">${esc(u.nm)}</a>` : ""}</td><td>${chip(q.sec)}</td><td>${q.by === "AI" ? `<span class="chip c-o">${AV(14)}tsugu</span>` : esc(q.by)}</td><td>${chip(q.st, q.st === "回答済み" ? "c-g" : q.st === "依頼済み" ? "c-b" : "")}${q.sent ? `<div class="sub">${esc(q.sent)} 依頼</div>` : ""}</td></tr>`; }))}
@@ -679,7 +679,6 @@ function blocks(h, u, pdf){
   const cau = has("cau") || sups(h, u, "注意点") ? card(`注意ポイント（${(u.cau || []).length}）`, (has("cau") ? `<div class="cb">${F.cau(u)}</div>` : "") + sups(h, u, "注意点")) : "";
   const tacit = [u.map ? card("関係図", `<div class="cb"><div class="tw">${F.map(u)}</div></div>`) : "", tkc, pair(qac, rel ? `<div class="stk">${rel}</div>` : ""), cau].filter(Boolean);
   if (tacit.length) { B.push(sec(4, "暗黙知") + `<div style="margin-top:10px">${tacit[0]}</div>`); tacit.slice(1).forEach(x => B.push(x)); }
-  if (pdf) { const ds = S.ds.filter(d => d.h === h.id && d.u === u.id); if (ds.length) B.push(card(`判断（${ds.length}）`, tbl("", ["番号","判断する場面","基準","依存"], ds.map(d => `<tr><td>${d.id}</td><td><b>${esc(d.sc)}</b></td><td>${esc(d.rule)}</td><td>${esc(d.dep)}${d.solo ? "（のみ）" : ""}</td></tr>`)))); }
   return B;
 }
 function kpis(h, u){
@@ -693,29 +692,26 @@ const PRC = {"記載なし":"c-r", "記載あり":"c-g", "インタビューで�
 const prom = ac => (S.prom[ac] = S.prom[ac] || (R.PROM[ac] || []).map(x => x.slice()));
 const acAs = (h, ac) => { const xs = [...new Set(acUs(h, ac).map(u => u.as))]; return xs.length === 1 ? xs[0] : ""; };
 const acRows = h => accts(h).map((ac, i) => { const us = acUs(h, ac), A = R.ACC[ac] || {}, ps = prom(ac), nd = ps.filter(p => p[3] === "記載なし").length, g = us.reduce((t, u) => t + gapsOf(h, u).filter(x => !x.done).length, 0);
-  return `<tr><td><a href="#c-${h.id}-${i}"><b>${esc(ac)}</b></a><div class="sub">${esc(A.amt || "")}</div></td><td style="white-space:nowrap">${esc(A.renew || "—")}</td><td>${chip(A.health, hpc(A.health))}</td><td>${us.map(u => `<div><a href="#u-${h.id}-${u.id}">${esc(u.nm)}</a></div>`).join("")}</td><td class="n">${ps.length}${nd ? `<div class="sub" style="color:var(--red)">記載なし ${nd}</div>` : ""}</td><td class="n">${S.ds.filter(d => d.h === h.id && us.some(u => u.id === d.u)).length}</td><td class="n">${g ? `<span style="color:var(--red)">${g}</span>` : 0}</td><td style="min-width:150px">${memSel("asc-" + i, acAs(h, ac), `data-asac="${esc(ac)}"`)}</td></tr>`; });
+  return `<tr><td><a href="#c-${h.id}-${i}"><b>${esc(ac)}</b></a><div class="sub">${esc(A.amt || "")}</div></td><td style="white-space:nowrap">${esc(A.renew || "—")}</td><td>${chip(A.health, hpc(A.health))}</td><td>${us.map(u => `<div><a href="#u-${h.id}-${u.id}">${esc(u.nm)}</a></div>`).join("")}</td><td class="n">${ps.length}${nd ? `<div class="sub" style="color:var(--red)">記載なし ${nd}</div>` : ""}</td><td class="n">${g ? `<span style="color:var(--red)">${g}</span>` : 0}</td><td style="min-width:150px">${memSel("asc-" + i, acAs(h, ac), `data-asac="${esc(ac)}"`)}</td></tr>`; });
 function vAcct(h, i){
-  const ac = accts(h)[i], us = acUs(h, ac), u0 = us[0], A = R.ACC[ac] || {}, ps = prom(ac), ds = S.ds.filter(d => d.h === h.id && us.some(u => u.id === d.u));
-  const iss = S.iss.filter(x => !x.std && x.ids.some(id => ds.some(d => d.id === id)));
+  const ac = accts(h)[i], us = acUs(h, ac), u0 = us[0], A = R.ACC[ac] || {}, ps = prom(ac);
   return `<div class="bc"><a href="#handovers">引き継ぎ</a><span>›</span><a href="#${h.id}">${esc(h.nm)}</a></div>
   <div class="card"><div class="oh">${OI("var(--blue)", "顧")}<div><small>顧客の引き継ぎ書</small><h1>${esc(A.nm || ac)}</h1></div><div class="r"><button class="btn" data-a="pdfac" data-i="${i}">PDF出力</button></div></div>
     <div class="hl"><div><span>契約</span>${esc(A.amt || "—")}</div><div><span>前任</span>${esc(h.nm)}</div><div style="min-width:180px"><span>後任</span>${memSel("asc1-" + i, acAs(h, ac), `data-asac="${esc(ac)}"`)}</div></div></div>
   ${kpis(h, u0)}
   <div class="two"><div class="stk">
     ${card(`約束（${ps.length}）`, tbl("stack", ["約束","決めた人","引き継ぎ書",""], ps.map((p, j) => `<tr><td><b>${esc(p[0])}</b>${p[1] ? `<div class="sub">${esc(p[1])}</div>` : ""}</td><td>${esc(p[2])}</td><td><span style="display:inline-flex;gap:6px;align-items:center">${p[4] ? ico(p[4]) : ""}${chip(p[3], PRC[p[3]])}</span></td><td>${p[3] === "記載なし" ? `<button class="btn" data-a="prm" data-ac="${esc(ac)}" data-j="${j}">引き継ぎ書に追加</button>` : ""}</td></tr>`)))}
-    ${card(`判断（${ds.length}）`, ds.length ? tbl("stack", ["判断","基準","依存",""], ds.map(d => `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${d.id}</div></td><td>${esc(d.rule)}</td><td>${d.solo ? chip(d.dep + "さんのみ", "c-r") : esc(d.dep)}</td><td>${d.sup ? chip("置き換え済み", "") : isOf(d.id) ? `<a href="#${isOf(d.id).id.toLowerCase()}">${chip("論点", "c-b")}</a>` : ""}</td></tr>`)) : `<div class="cb sub">まだありません</div>`)}
     ${u0.ppl ? card("関係者", F.ppl(u0)) : ""}
   </div><div class="stk">${card(`業務（${us.length}）`, `<div class="cb"><ul class="dcl">${us.map(u => `<li><a href="#u-${h.id}-${u.id}"><b>${esc(u.nm)}</b></a><small>${kchip(u.k)}<span>${esc(u.fq)}</span></small></li>`).join("")}</ul></div>`)}
-    ${iss.length ? card(`論点（${iss.length}）`, `<div class="cb"><ul class="dcl">${iss.map(x => `<li><a href="#${x.id.toLowerCase()}"><b>${esc(x.nm)}</b></a><small>${chip(x.st, isC(x.st))}<span>${esc(x.ow)}</span></small></li>`).join("")}</ul></div>`) : ""}</div></div>`;
+    </div></div>`;
 }
 function vUnit(h, u){
   const ds = S.ds.filter(d => d.h === h.id && d.u === u.id), gs = gapsOf(h, u);
   return `<div class="bc"><a href="#handovers">引き継ぎ</a><span>›</span><a href="#${h.id}">${esc(h.nm)}</a>${u.ac ? `<span>›</span><a href="#c-${h.id}-${accts(h).indexOf(u.ac)}">${esc(u.ac)}</a>` : ""}</div>
-  <div class="card"><div class="oh">${OI(u.k === "定型" ? "var(--blue)" : "var(--vio)", u.k === "定型" ? "定" : "PJ")}<div><small>引き継ぎ書</small><h1>${esc(u.nm)}</h1></div><div class="r"><button class="btn" data-a="pdf">PDF出力</button><button class="btn pri" data-a="dform">判断を登録</button></div></div>
+  <div class="card"><div class="oh">${OI(u.k === "定型" ? "var(--blue)" : "var(--vio)", u.k === "定型" ? "定" : "PJ")}<div><small>引き継ぎ書</small><h1>${esc(u.nm)}</h1></div><div class="r"><button class="btn" data-a="pdf">PDF出力</button></div></div>
     <div class="hl"><div><span>種別</span>${kchip(u.k)}</div><div><span>頻度・期限</span>${esc(u.fq)}</div><div><span>前任</span>${esc(h.nm)}</div><div style="min-width:180px"><span>後任</span>${memSel("as1-" + u.id, u.as, `data-as="${u.id}"`)}</div><div><span>最終更新</span>${esc(u.upd)}</div></div></div>
   ${kpis(h, u)}
   <div class="g2">${card(`不足している情報（${gs.filter(g => !g.done).length}）`, `<div class="cb">${gs.length ? `<ul class="gl">${gs.map(g => `<li class="${g.done ? "done" : ""}">${chip(g.sec)}<span>${esc(g.t)}</span>${g.done ? chip("補足済み", "c-g") : g.q ? chip(g.q.st, g.q.st === "依頼済み" ? "c-b" : "") : ""}</li>`).join("")}</ul>` : `<span class="sub">なし</span>`}</div>`, gs.some(g => !g.done && g.q && g.q.st === "未依頼") && !h.done ? `<a class="btn" href="#${h.id}">質問を依頼</a>` : "")}
-    ${card(`判断（${ds.length}）`, `<div class="cb">${ds.length ? `<ul class="dcl">${ds.map(d => `<li><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div>${esc(d.rule)}</div><small><span>${d.id}</span>${chip(d.cat)}${d.solo ? chip(d.dep + "さんのみ", "c-r") : `<span>${esc(d.dep)}さん</span>`}</small></li>`).join("")}</ul>` : `<span class="sub">まだありません</span>`}</div>`, `<button class="btn" data-a="dform">判断を登録</button>`)}</div>
   ${blocks(h, u).join("")}
   ${card("関連データ", `<div class="cb"><ul class="sl">${u.src.map(s => `<li>${ico(s[0])}${esc(s[1])}<span class="n">${s[2].toLocaleString()}</span></li>`).join("")}</ul></div>`)}`;
 }
@@ -896,7 +892,7 @@ const aiOf = id => S.ai.find(a => a.id === id);
 const lack = d => [d.why ? "" : "理由が未登録", stale(d) ? "見直しが必要" : ""].filter(Boolean);
 const hrs = a => Math.round(a.n * a.m / 6) / 10;
 const APPS = {
-  ho:{nm:"引き継ぎ", c:"var(--or)", i:"引", home:"handovers", nav:[["handovers","引き継ぎ","h"],["docs","引き継ぎ書","doc"],["decisions","判断","d"],["insights","判断の分析","i"],["settings","設定","s"]]},
+  ho:{nm:"引き継ぎ", c:"var(--or)", i:"引", home:"handovers", nav:[["handovers","引き継ぎ","h"],["docs","引き継ぎ書","doc"],["settings","設定","s"]]},
   dv:{nm:"判断の管理", c:"#0B827C", i:"判", home:"dv", nav:[["dv","ホーム","dv"],["dv-inbox","判断の候補","dvi"],["dv-issues","論点","dvs"],["decisions","判断","d"],["dv-ai","AI","dva"],["dv-risk","属人化リスク","dvr"],["settings","設定","s"]]}
 };
 const PF = f => S.people.find(p => fam(p) === f);
@@ -1191,7 +1187,7 @@ function vDoc(h, one){
   const tabs = `<div class="dtabs" role="tablist" aria-label="引き継ぎ書の範囲"><a role="tab" href="#doc-${h.id}" aria-selected="${!one}">すべて<span>${us.length}</span></a>${us.map(u => `<a role="tab" href="#u-${h.id}-${u.id}" aria-selected="${one === u}"><i class="${u.k === "定型" ? "k1" : "k2"}"></i>${esc(u.nm)}</a>`).join("")}</div>`;
   const title = one ? one.nm : h.nm;
   return `<div class="bc"><a href="#docs">引き継ぎ書</a><span>›</span><a href="#${h.id}">${esc(h.nm)}</a>${one ? `<span>›</span><span>${esc(one.nm)}</span>` : ""}</div>
-  <div class="card"><div class="oh">${OI("var(--blue)", one ? (one.k === "定型" ? "定" : "PJ") : "書")}<div><small>引き継ぎ書${one ? ` ・ ${esc(h.nm)}` : ""}</small><h1>${esc(title)}</h1></div><div class="r">${chip(st, c)}<button class="btn" data-a="dshare">リンクをコピー</button>${one ? `<button class="btn" data-a="dform">判断を登録</button><button class="btn" data-a="pdf">PDF出力</button>` : ""}<button class="btn${one ? "" : ""}" data-a="pdfall" ${org ? "disabled" : ""}>一括PDF出力</button><button class="btn pri" data-a="dreq" ${h.done || h.req ? "disabled" : ""}>${h.req ? "確認を依頼済み" : "後任に確認を依頼"}</button></div></div>${tabs}</div>
+  <div class="card"><div class="oh">${OI("var(--blue)", one ? (one.k === "定型" ? "定" : "PJ") : "書")}<div><small>引き継ぎ書${one ? ` ・ ${esc(h.nm)}` : ""}</small><h1>${esc(title)}</h1></div><div class="r">${chip(st, c)}<button class="btn" data-a="dshare">リンクをコピー</button>${one ? `<button class="btn" data-a="pdf">PDF出力</button>` : ""}<button class="btn${one ? "" : ""}" data-a="pdfall" ${org ? "disabled" : ""}>一括PDF出力</button><button class="btn pri" data-a="dreq" ${h.done || h.req ? "disabled" : ""}>${h.req ? "確認を依頼済み" : "後任に確認を依頼"}</button></div></div>${tabs}</div>
   <div class="dlay"><nav class="dtoc" aria-label="目次"><p>目次</p>${toc.map(([id, t, lv]) => `<button type="button" data-a="toc" data-t="${id}"${lv ? ' class="l1"' : ""}>${esc(t)}</button>`).join("")}</nav>
   <article class="doc">
     <header class="dcv" id="ds-0"><p class="dk">引き継ぎ書${one ? ` ・ ${one.k === "定型" ? "定型ワーク" : "プロジェクトワーク"}` : ""}</p><h1>${esc(title)}${!one && h.title ? `<small>${esc(h.title)}</small>` : ""}</h1>
@@ -1264,7 +1260,7 @@ function route(){
 function render(){
   const [v, n] = route();
   $("main").innerHTML = v();
-  if (/^dv/.test(n)) S.app = "dv"; else if (["h", "i", "doc"].includes(n)) S.app = "ho";
+  if (/^dv/.test(n)) S.app = "dv"; else if (["h", "doc"].includes(n)) S.app = "ho";
   const A = APPS[S.app], nb = S.cand.filter(c => c.st === "新着").length;
   $("appn").textContent = A.nm;
   $("nav").innerHTML = A.nav.map(([hh, l, k]) => `<a href="#${hh}" ${k === n ? 'aria-current="page"' : ""}${k === "s" ? ' style="margin-left:auto"' : ""}>${l}${k === "dvi" && nb ? `<span class="bdg">${nb}</span>` : ""}${k === "dvs" && S.iss.some(x => x.st === "新規") ? `<span class="bdg">${S.iss.filter(x => x.st === "新規").length}</span>` : ""}</a>`).join("");
