@@ -3,5 +3,7 @@
 /service/index.html https://samecall.ai/#solution 301
 /rolebaton https://samecall.ai/#solution 301
 /service/spot /service/tsugu 301
+/service/scenes https://samecall.ai/#solution 301
+/service/scenes.html https://samecall.ai/#solution 301
 /service/spot.html /service/tsugu 301
 /rolebaton/* /service/:splat 301
