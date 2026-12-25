@@ -647,7 +647,7 @@ const tabHref = k => "#settings" + (k === "org" ? "" : "-" + k);
 function vSet(t){
   const d = S.dir;
   return `<div class="card"><div class="oh">${OI("var(--sub)", "設")}<div><small>設定</small><h1>${TABS.find(x => x[0] === t)[1]}</h1></div>
-    <div class="r">${t === "sys" ? `<button class="btn" onclick="__resetDemo()">デモデータに戻す</button>` : t === "ai" ? "" : `<button class="btn" data-a="dirsync">${ico("gw")}Google Workspaceと同期</button><button class="btn" data-a="csv">CSVで取り込み</button><input type="file" id="csvf" accept=".csv,text/csv" hidden>`}</div></div>
+    <div class="r">${t === "sys" ? `<button class="btn" onclick="__resetDemo()">デモデータに戻す</button>` : t === "ai" ? "" : `<button class="btn" data-a="dirsync">Google Workspaceと同期</button><button class="btn" data-a="csv">CSVで取り込み</button><input type="file" id="csvf" accept=".csv,text/csv" hidden>`}</div></div>
     <div class="tabs" role="tablist">${TABS.map(([k, l]) => `<a role="tab" aria-selected="${k === t}" href="${tabHref(k)}">${l}</a>`).join("")}</div>
     ${t === "sys" || t === "ai" ? "" : `<div class="sync" style="border-top:0"><span>同期元 <b>${d.nm}</b></span><span>最終同期 <b>${esc(d.last)}</b></span><span>組織 <b>${S.org.length}</b></span><span>メンバー <b>${S.people.length}</b></span></div>`}</div>
   ${t === "org" ? vOrg() : t === "members" ? vMembers() : t === "ai" ? vAiSet() : vSys()}`;
@@ -667,11 +667,11 @@ function vMembers(){
   ${rows.length ? "" : `<div class="cb sub">該当するメンバーはいません</div>`}</div>`;
 }
 function vSys(){
-  const one = (s, dir) => { const on = s.st === "接続済み";
-    return `<div class="card${on ? "" : " off"}"><div class="ch"><h2>${ico(s.id)}${esc(s.nm)}</h2><div class="r">${chip(s.st, on ? "c-g" : "")}</div></div><div class="cb">${dl(dir ? [["用途", "組織・メンバーの同期"], ["接続アカウント", s.acct || "—"], ["同期", s.freq], ["最終同期", s.last || "—"]] : [["接続アカウント", s.acct || "—"], ["取り込み対象", s.it.filter(i => i[1]).map(i => i[0]).join("、") || "—"], ["同期", on ? s.freq : "—"], ["最終同期", s.last || "—"]])}</div>
-      <div class="ft">${on ? `<button class="btn" data-a="syscfg" data-id="${s.id}">設定</button>` : `<button class="btn pri" data-a="syscfg" data-id="${s.id}">接続</button>`}</div></div>`; };
-  return `<h2 class="sec">ディレクトリ</h2><div class="sys">${one(S.dir, true)}</div>
-  <h2 class="sec">データ</h2><div class="sys">${S.src.map(s => one(s)).join("")}</div>`;
+  const row = (s, dir) => { const on = s.st === "接続済み";
+    return `<tr><td><b>${esc(s.nm)}</b></td><td>${on ? chip("接続済み", "c-g") : `<span class="sub">未接続</span>`}</td><td>${esc(s.acct || "—")}</td><td>${dir ? "組織・メンバー" : esc(s.it.filter(i => i[1]).map(i => i[0]).join("、") || "—")}</td><td>${on ? esc(s.freq) : "—"}</td><td>${esc(s.last || "—")}</td><td class="n">${on ? `<button class="btn" data-a="syscfg" data-id="${s.id}">設定</button>` : `<button class="btn pri" data-a="syscfg" data-id="${s.id}">接続</button>`}</td></tr>`; };
+  const H6 = ["サービス","状況","接続アカウント","取り込み対象","同期","最終同期",""];
+  return `<div class="card"><div class="ch"><h2>ディレクトリ</h2></div>${tbl("stack", H6, [row(S.dir, true)])}</div>
+  <div class="card"><div class="ch"><h2>データ（${S.src.filter(s => s.st === "接続済み").length}／${S.src.length} 接続済み）</h2></div>${tbl("stack", H6, S.src.map(s => row(s)))}</div>`;
 }
 function sysModal(id){
   const dir = id === "gw", s = dir ? S.dir : S.src.find(x => x.id === id), on = s.st === "接続済み";
@@ -788,7 +788,7 @@ function vInbox(){
   return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1>AIに任せられそうな判断</h1></div></div></div>
   ${card(`おすすめ（${rec.length}）`, tbl("stack", ["判断","任せ方",'<span class="n">件数／月</span>','<span class="n">時間／月</span>',""], rec.map(([a, d]) => { const x = isOf(d.id);
       return `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${d.id} ・ ${esc(dDept(d))}</div></td><td>${chip(a.mode, modeC(a.mode))}</td><td class="n">${a.n}</td><td class="n">${hrs(a)}</td><td style="text-align:right;white-space:nowrap">${x ? `<a class="btn" href="#${x.id.toLowerCase()}">論点を開く</a>` : `<a class="btn" href="#dv-ai">スキルにする</a>`}</td></tr>`; })))}
-  <div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1 style="font-size:16px">会話から見つかった判断</h1></div><div class="r">${S.src.filter(x => x.st === "接続済み").map(x => ico(x.id)).join("")}</div></div>
+  <div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1 style="font-size:16px">会話から見つかった判断</h1></div></div>
     <div class="tabs" role="tablist">${CT.map(([k, l]) => `<button role="tab" aria-selected="${S.ct === k}" data-a="ctab" data-k="${k}">${l}（${S.cand.filter(c => c.st === k).length}）</button>`).join("")}</div>
     ${xs.map(c => { const cf = c.conflict && D(c.conflict), ci = S.iss.find(x => x.cand.includes(c.id));
       return `<div class="cand">${ico(c.src)}<div>
