@@ -364,8 +364,8 @@ CORP_SVG = open(os.path.join(SRC, "samecall-logo.svg")).read().replace("<svg ", 
 G = f'https://{cfg["domain"]}'
 # グローバルナビ（メガメニュー）。samecall-site の src/nav.* と同じ内容
 _rd = lambda n: open(os.path.join(SRC, n)).read()
-CORP = (_rd("corp-nav.html").replace("{{G}}", G).replace("{{MODS}}", " sub").replace("{{WM}}", CORP_SVG)
-        + "\n<style>" + _rd("corp-nav.css") + _rd("refine.css") + "</style>\n" + _rd("corp-nav.js.html") + "\n")
+CORP = (_rd("corp-nav.html").replace("{{G}}", G).replace("{{MODS}}", " st").replace("{{WM}}", CORP_SVG)
+        + "\n<style>" + _rd("corp-nav.css") + _rd("refine.css") + ".hd{display:none!important}</style>\n" + _rd("corp-nav.js.html") + "\n")
 
 
 WM_WHITE = CORP_SVG.replace('class="cbl"', 'class="cbl fwm"')
