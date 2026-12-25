@@ -65,4 +65,4 @@
 .gx-mcta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
 .gx-mcta .gx-cta{min-height:48px}
 }
-@media(max-width:560px){.gx-acts .gx-cta{display:none}}
+@media(max-width:560px){.gx-acts .gx-cta.ol{display:none}.gx-acts .gx-cta{height:36px;padding:0 14px;font-size:.78rem}}
