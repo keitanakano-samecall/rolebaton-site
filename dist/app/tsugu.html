@@ -91,6 +91,24 @@ h1{font:900 24px/1.4 var(--fr);color:var(--navy);margin:6px 0 4px;word-break:aut
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* 共通の基本（アプリ・tsugu）：カーソル、フォーカス、押したときの反応、動き */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--ring:0 0 0 3px rgba(45,91,136,.22)}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,.btn,.nav a,.tabs a,.tabs button,.chip,.appn,.drw a{font-feature-settings:"palt" 1}
+::selection{background:#D6E3F0;color:#15181E}
+a,button,summary,select,label[for],[role=button],[role=tab],[role=option],[data-a],input[type=checkbox],input[type=radio],input[type=file]{cursor:pointer}
+input[type=text],input[type=email],input[type=search],input:not([type]),textarea{cursor:text}
+:disabled,[aria-disabled=true],:disabled *{cursor:not-allowed!important}
+button,.btn,a,input,select,textarea{transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),box-shadow .15s var(--ease),transform .12s var(--ease),opacity .15s var(--ease)}
+button:not(:disabled):active,.btn:not(:disabled):active{transform:scale(.97)}
+:focus{outline:none}
+:focus-visible{outline:none;box-shadow:var(--ring);border-radius:10px}
+input[type=checkbox],input[type=radio]{accent-color:#2D5B88;width:16px;height:16px}
+*{scrollbar-width:thin;scrollbar-color:#CDD2D8 transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#CDD2D8;border-radius:99px;border:3px solid transparent;background-clip:content-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
 </head>
 <body>
 <div class="app" id="app"></div>
