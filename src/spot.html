@@ -536,8 +536,11 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .plans.one{grid-template-columns:minmax(0,1fr);max-width:520px}
 @media(max-width:900px){.shg,.dg{grid-template-columns:minmax(0,1fr)}.shu{justify-self:stretch}.pdf{max-width:300px;margin:0 auto}.scn.s3{grid-template-columns:minmax(0,1fr)}}
 .dmo .ttl{margin-bottom:clamp(24px,3vw,36px)}
-.tpd{max-width:920px;margin:0 auto;font-size:1rem}
-.tpd-cv{padding:26px 32px 22px;border-bottom:1px solid #EEF0F3}
+.tpd{position:relative;isolation:isolate;max-width:880px;margin:0 auto 14px;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(3,45,96,.08),0 14px 36px rgba(3,45,96,.12)}
+.tpd::before,.tpd::after{content:"";position:absolute;inset:0;z-index:-1;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(3,45,96,.08),0 8px 24px rgba(3,45,96,.08)}
+.tpd::before{transform:translate(7px,7px) rotate(.5deg)}.tpd::after{transform:translate(14px,13px) rotate(1deg);opacity:.7;z-index:-2}
+.tpd-hd{display:flex;justify-content:space-between;padding:18px 32px 0;font-size:.7rem;color:var(--muted);letter-spacing:.04em}
+.tpd-cv{padding:14px 32px 22px;border-bottom:1px solid #EEF0F3}
 .tpd-cv small{display:block;font-size:.7rem;font-weight:700;color:var(--blue);margin-bottom:6px}
 .tpd-cv b{font-size:1.4rem;color:var(--navy)}.tpd-cv b span{margin-left:10px;font-size:.78rem;font-weight:500;color:#5B6270}
 .tpd-mt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:16px}
@@ -618,8 +621,8 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 
 <section class="sec" id="doc"><div class="w">
   <div class="ttl"><h2>お渡しする引き継ぎ書</h2></div>
-<div class="ui tpd">
-    <div class="bar"><i></i><i></i><i></i><span>tsugu ・ 引き継ぎ書</span></div>
+<div class="tpd">
+    <div class="tpd-hd"><span>tsugu ・ 引き継ぎ書</span><span>1 / 6</span></div>
     <div class="tpd-cv"><small>引き継ぎ書</small><b>山本 健<span>シニアCSM</span></b><div class="tpd-mt"><i></i><i></i><i></i><i></i></div></div>
     <div class="tpd-g"><div class="tp"><div class="tp-h"><span class="tp-n">1</span><b>誰が決めているか</b><span class="tp-k">関係者</span></div><p>肩書きではなく、実際に決めている人と関わり方</p><i style="width:70%"></i><i style="width:45%"></i></div><div class="tp"><div class="tp-h"><span class="tp-n">2</span><b>今どうなっているか</b><span class="tp-k">ステータス</span></div><p>どこから手をつければいいか</p><i style="width:80%"></i><i style="width:55%"></i></div><div class="tp"><div class="tp-h"><span class="tp-n">3</span><b>なぜそうなったか</b><span class="tp-k">経緯</span></div><p>これまでの経緯と、つまずいたところ</p><i style="width:65%"></i><i style="width:85%"></i></div><div class="tp"><div class="tp-h"><span class="tp-n">4</span><b>本人しか知らないこと</b><span class="tp-k">暗黙知</span></div><p>記録に残らない暗黙知を、tsuguが前任者に聞いて残す</p><i style="width:75%"></i><i style="width:50%"></i></div></div>
   </div>
