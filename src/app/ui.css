@@ -305,3 +305,21 @@ main{align-content:start}
 .lk{gap:32px}
 .lk>div,.lk .p,.lk .n{background:none!important;border:0;border-radius:0;padding:0}
 .lk h4,.lk .p h4,.lk .n h4{color:#6B7079;font-size:12px;font-weight:600;margin-bottom:4px}
+/* 引き継ぎ書：元データへのリンク（イメージ） */
+.lnk{color:#2D5B88;text-decoration:underline;text-decoration-color:rgba(45,91,136,.4);text-underline-offset:3px;cursor:pointer}
+.lnk:hover{text-decoration-color:currentColor}
+.lnk b{color:inherit}
+.lsrc{margin-left:8px;font-size:11.5px;color:#6B7079}
+.srcl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #E9EBEE;font-size:13.5px}
+.srcl>span{color:#6B7079}
+.srcl>div{display:flex;flex-wrap:wrap;gap:4px 16px}
+/* 範囲 */
+.scp{padding:0 0 8px}
+.scp select{width:100%;height:36px;font-weight:600}
+@media(max-width:899px){.scp{flex:none;padding:6px 8px 6px 0}.scp select{width:auto}}
+.fp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:3px 0}
+.fp>span:first-child{min-width:9.5em;font-weight:600;color:#15181E}
+.fp small{flex-basis:100%;color:#6B7079;font-size:12px;padding-left:0}
+.fb{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.prm{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #E9EBEE;font-size:13px}
+.prm div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px}.prm span{color:#6B7079}
