@@ -542,6 +542,29 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .plans.one{grid-template-columns:minmax(0,1fr);max-width:520px}
 @media(max-width:900px){.shg,.dg{grid-template-columns:minmax(0,1fr)}.shu{justify-self:stretch}.pdf{max-width:300px;margin:0 auto}.scn.s3{grid-template-columns:minmax(0,1fr)}}
 .dmo .ttl{margin-bottom:clamp(24px,3vw,36px)}
+.tpd{max-width:920px;margin:0 auto;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(21,24,30,.05),0 18px 48px rgba(21,24,30,.10),0 0 0 1px #E3E6EA}
+.tpd-bar{display:flex;align-items:center;gap:6px;padding:11px 16px;background:#15181E;color:#fff;font-size:.74rem;font-weight:700}
+.tpd-bar i{width:8px;height:8px;border-radius:50%;background:#3A3F47}.tpd-bar span{margin-left:8px}
+.tpd-cv{padding:26px 32px 22px;border-bottom:1px solid #EEF0F3}
+.tpd-cv small{display:block;font-size:.7rem;font-weight:700;color:#2D5B88;margin-bottom:6px}
+.tpd-cv b{font-size:1.4rem;color:#15181E}.tpd-cv b span{margin-left:10px;font-size:.78rem;font-weight:500;color:#5B6270}
+.tpd-mt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:16px}
+.tpd-mt i,.tp>i{display:block;height:8px;border-radius:4px;background:#EEF0F3}
+.tpd-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tp{padding:26px 32px 28px;border-bottom:1px solid #EEF0F3}
+.tp:nth-child(odd){border-right:1px solid #EEF0F3}.tp:nth-last-child(-n+2){border-bottom:0}
+.tp-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tp-n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#15181E;color:#fff;font-size:.74rem;font-weight:700;flex:none}
+.tp-h b{font-size:1.06rem;color:#15181E}
+.tp-k{margin-left:auto;padding:2px 9px;border-radius:99px;background:#EEF3F8;color:#2D5B88;font-size:.68rem;font-weight:700;white-space:nowrap}
+.tp p{margin:0 0 16px;font-size:.86rem;line-height:1.8;color:#5B6270}
+.tp>i+i{margin-top:8px}
+@media(max-width:720px){.tpd-g{grid-template-columns:minmax(0,1fr)}.tp:nth-child(odd){border-right:0}.tp:nth-last-child(2){border-bottom:1px solid #EEF0F3}.tpd-cv,.tp{padding-inline:20px}.tpd-mt{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}}
+.prep{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px}
+.prep>div{padding:26px 26px 24px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #E3E6EA}
+.prep b{display:block;font-size:1.06rem;color:#15181E;margin-bottom:8px}.prep span{font-size:.88rem;line-height:1.8;color:#5B6270}
+.prep .prep-or{font-weight:700;color:#2D5B88;font-size:.9rem}
+@media(max-width:720px){.prep{grid-template-columns:minmax(0,1fr);gap:10px}.prep .prep-or{text-align:center}}
 .pbig{padding:clamp(36px,5vw,64px) clamp(24px,5vw,64px);border-radius:28px;background:#15181E;color:#fff}
 .pbig-ey{margin:0 0 18px;font-size:.82rem;font-weight:700;letter-spacing:.08em;color:#9DB4CC}
 .pbig-h{margin:0;font-size:clamp(1.6rem,4.2vw,3rem);line-height:1.45;font-weight:800;letter-spacing:.01em;color:#fff}
@@ -936,77 +959,10 @@ const sc=()=>document.documentElement.classList.toggle("scrolled",scrollY>8);add
 
 <section class="sec" id="doc"><div class="w">
   <div class="ttl"><h2>お渡しする引き継ぎ書</h2></div>
-<!-- 引き継ぎ書の注釈つきビュー（samecall-site の src/hdoc.html と rolebaton-site の src/hdoc.html は同じ内容） -->
-<div class="hdx" style="--hdx-top:72px">
-  <div class="hdx-st">
-    <div class="hdx-fr">
-      <div class="hdx-bar"><i></i><i></i><i></i><span>tsugu ・ 引き継ぎ書</span><em class="hdx-ct">01 / 04</em></div>
-      <div class="hdx-vp"><div class="hdx-doc"><img src="/service/handover-doc.jpg" alt="引き継ぎ書の画面（イメージ）。基本情報・ステータス・コンテキスト・暗黙知の順にまとまっている" width="1000" height="3441" loading="lazy"><i class="hdx-hl" style="left:4.06%;top:9.99%;width:91.79%;height:24.94%"></i><i class="hdx-hl" style="left:4.06%;top:34.90%;width:91.79%;height:13.09%"></i><i class="hdx-hl" style="left:4.06%;top:47.99%;width:91.79%;height:14.86%"></i><i class="hdx-hl" style="left:4.06%;top:62.85%;width:91.79%;height:35.61%"></i></div></div>
-    </div>
-    <ol class="hdx-cs"><li class="hdx-c" data-s="l"><span class="hdx-n">01</span><b>誰が決めているか</b><p>肩書きではなく、実際に決めている人と関わり方まで</p></li><li class="hdx-c" data-s="r"><span class="hdx-n">02</span><b>今どうなっているか</b><p>どこから手をつければいいかが、ひと目で分かる</p></li><li class="hdx-c" data-s="l"><span class="hdx-n">03</span><b>なぜそうなったか</b><p>経緯が分かるから、同じつまずきを繰り返さない</p></li><li class="hdx-c" data-s="r"><span class="hdx-n">04</span><b>本人しか知らないこと</b><p>記録に残らない暗黙知を、前任者に聞いて残す</p></li></ol>
-    <svg class="hdx-ln" aria-hidden="true"><path d=""/><circle r="5"/></svg>
-  </div>
-</div>
-<style>
-.hdx{--hdx-top:72px;position:relative}
-.hdx-st{position:relative;display:grid;place-items:center}
-.hdx-fr{position:relative;z-index:1;width:min(560px,100%);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(21,24,30,.05),0 28px 64px rgba(21,24,30,.14)}
-.hdx-bar{display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;background:#15181E;color:#fff;font-size:.78rem;font-weight:700}
-.hdx-bar i{width:8px;height:8px;border-radius:50%;background:#3A3F4A}.hdx-bar span{margin-left:10px}
-.hdx-ct{margin-left:auto;font:600 .72rem var(--fp,inherit);font-style:normal;letter-spacing:.12em;color:#8FB3D9}
-.hdx-vp{position:relative;height:560px;overflow:auto;background:#F6F8FA}
-.hdx-doc{position:relative;will-change:transform}
-.hdx-doc img{display:block;width:100%;height:auto}
-.hdx-hl{position:absolute;border:2px solid #2D5B88;border-radius:12px;background:rgba(45,91,136,.06);box-shadow:0 0 0 6px rgba(45,91,136,.12);opacity:0;transform:scale(.985);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
-.hdx-hl.on{opacity:1;transform:none}
-.hdx-cs{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px 28px;width:100%}
-.hdx-c{position:relative;padding-top:14px;border-top:1px solid #E3E6EA}
-.hdx-n{display:block;font:600 .72rem var(--fp,inherit);letter-spacing:.14em;color:#2D5B88;margin-bottom:6px}
-.hdx-c b{display:block;font-size:1.02rem;color:#15181E;margin-bottom:6px}
-.hdx-c p{margin:0;font-size:.86rem;line-height:1.8;color:#5B6270}
-.hdx-ln{display:none}
-/* スクロール連動（JSが動くときだけ） */
-.hdx.js{height:calc(4 * 28vh + 100vh);margin-inline:min(0px,calc((100% - min(1360px,100vw - 48px)) / 2))}
-.hdx.js .hdx-fr{width:min(680px,100%)}
-.hdx.js .hdx-st{position:sticky;top:var(--hdx-top);height:calc(100vh - var(--hdx-top));height:calc(100svh - var(--hdx-top))}
-.hdx.js .hdx-vp{overflow:hidden;height:min(640px,calc(100svh - var(--hdx-top) - 120px))}
-.hdx.js .hdx-cs{position:absolute;inset:0;margin:0;display:block;pointer-events:none}
-.hdx.js .hdx-c{position:absolute;top:50%;width:calc((100% - min(680px,100%)) / 2 - 64px);max-width:300px;border-top:0;padding:0;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .35s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
-.hdx.js .hdx-c[data-s="l"]{left:0;text-align:right}
-.hdx.js .hdx-c[data-s="r"]{right:0}
-.hdx.js .hdx-c.on{opacity:1;transform:translateY(-50%)}
-.hdx.js .hdx-c b{font-size:1.25rem}
-.hdx.js .hdx-ln{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
-.hdx-ln path{fill:none;stroke:#2D5B88;stroke-width:1.5;stroke-dasharray:4 4;transition:opacity .4s}
-.hdx-ln circle{fill:#2D5B88;stroke:#fff;stroke-width:2;transition:opacity .4s}
-@media(max-width:900px){
-  .hdx.js .hdx-c{top:auto;bottom:16px;left:50%!important;right:auto!important;width:min(520px,calc(100% - 32px));max-width:none;text-align:left!important;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(21,24,30,.18);transform:translate(-50%,16px);z-index:3}
-  .hdx.js .hdx-c.on{transform:translate(-50%,0)}
-  .hdx.js .hdx-c b{font-size:1.05rem}
-  .hdx.js .hdx-ln{display:none}
-  .hdx.js .hdx-vp{height:calc(100svh - var(--hdx-top) - 80px)}
-}
-@media (prefers-reduced-motion: reduce){.hdx-hl,.hdx-c{transition:none!important}}
-</style>
-<script>(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll(".hdx").forEach(x=>{
-x.classList.add("js");const setTop=()=>{const h=[...document.querySelectorAll("header")].filter(e=>{const p=getComputedStyle(e).position;return (p==="sticky"||p==="fixed")&&e.offsetHeight>0});if(h.length)x.style.setProperty("--hdx-top",Math.max(...h.map(e=>e.offsetHeight))+"px")};setTop();addEventListener("resize",setTop);const st=x.querySelector(".hdx-st"),vp=x.querySelector(".hdx-vp"),doc=x.querySelector(".hdx-doc"),img=doc.querySelector("img"),hl=[...x.querySelectorAll(".hdx-hl")],cs=[...x.querySelectorAll(".hdx-c")],ct=x.querySelector(".hdx-ct"),path=x.querySelector(".hdx-ln path"),dot=x.querySelector(".hdx-ln circle"),N=hl.length;let cur=-1,raf=0;
-const draw=()=>{raf=0;const r=x.getBoundingClientRect(),sh=st.offsetHeight,run=Math.max(1,r.height-sh),t=Math.min(1,Math.max(0,-r.top/run)),f=t*(N-1),i=Math.min(N-2,Math.floor(f)),e=f-i;
-const dh=doc.offsetHeight,vh=vp.clientHeight,c=k=>hl[k].offsetTop+hl[k].offsetHeight/2,center=c(i)+(c(i+1)-c(i))*e,ty=Math.min(0,Math.max(vh-dh,vh/2-center));doc.style.transform=`translateY(${ty}px)`;
-const a=e<.5?i:i+1;if(a!==cur){cur=a;hl.forEach((h,k)=>h.classList.toggle("on",k===a));cs.forEach((h,k)=>h.classList.toggle("on",k===a));ct.textContent=String(a+1).padStart(2,"0")+" / "+String(N).padStart(2,"0")}
-const sr=st.getBoundingClientRect(),cr=cs[a].getBoundingClientRect(),hr=hl[a].getBoundingClientRect(),vr=vp.getBoundingClientRect(),L=cs[a].dataset.s==="l";
-const ax=(L?cr.right+16:cr.left-16)-sr.left,ay=cr.top+cr.height/2-sr.top,bx=(L?hr.left:hr.right)-sr.left,by=Math.min(vr.bottom-12,Math.max(vr.top+12,hr.top+Math.min(hr.height/2,40)))-sr.top;
-path.setAttribute("d",`M${ax},${ay} L${bx+(L?-24:24)},${ay} L${bx},${by}`);dot.setAttribute("cx",bx);dot.setAttribute("cy",by);path.style.opacity=1;dot.style.opacity=1};
-const go=()=>{if(!raf)raf=requestAnimationFrame(draw)};addEventListener("scroll",go,{passive:true});addEventListener("resize",go);if(img.complete)go();else img.addEventListener("load",go);go()})})();</script>
-
-</div></section>
-
-<section class="sec ap"><div class="w">
-  <div class="ttl"><h2>含まれるもの</h2></div>
-  <div class="fx">
-    <div><b>誰が決めているか</b><span>肩書きではなく、実際に決めている人と関わり方</span></div>
-    <div><b>今どうなっているか</b><span>どこから手をつければいいか</span></div>
-    <div><b>なぜそうなったか</b><span>これまでの経緯と、つまずいたところ</span></div>
-    <div><b>本人しか知らないこと</b><span>記録に残らない暗黙知を、tsuguが前任者に聞いて残す</span></div>
+<div class="tpd">
+    <div class="tpd-bar"><i></i><i></i><i></i><span>tsugu ・ 引き継ぎ書</span></div>
+    <div class="tpd-cv"><small>引き継ぎ書</small><b>山本 健<span>シニアCSM</span></b><div class="tpd-mt"><i></i><i></i><i></i><i></i></div></div>
+    <div class="tpd-g"><div class="tp"><div class="tp-h"><span class="tp-n">1</span><b>誰が決めているか</b><span class="tp-k">関係者</span></div><p>肩書きではなく、実際に決めている人と関わり方</p><i style="width:70%"></i><i style="width:45%"></i></div><div class="tp"><div class="tp-h"><span class="tp-n">2</span><b>今どうなっているか</b><span class="tp-k">ステータス</span></div><p>どこから手をつければいいか</p><i style="width:80%"></i><i style="width:55%"></i></div><div class="tp"><div class="tp-h"><span class="tp-n">3</span><b>なぜそうなったか</b><span class="tp-k">経緯</span></div><p>これまでの経緯と、つまずいたところ</p><i style="width:65%"></i><i style="width:85%"></i></div><div class="tp"><div class="tp-h"><span class="tp-n">4</span><b>本人しか知らないこと</b><span class="tp-k">暗黙知</span></div><p>記録に残らない暗黙知を、tsuguが前任者に聞いて残す</p><i style="width:75%"></i><i style="width:50%"></i></div></div>
   </div>
 </div></section>
 
@@ -1022,10 +978,10 @@ const go=()=>{if(!raf)raf=requestAnimationFrame(draw)};addEventListener("scroll"
 
 <section class="sec ap"><div class="w">
   <div class="ttl"><h2>ご用意いただくもの</h2></div>
-  <div class="scn s3">
-    <div><b>前任者と後任</b><span>対象の取引先・上長</span></div>
-    <div><b>読み取るツールの権限</b><span>Slackのチャンネル、メール、リポジトリ</span></div>
-    <div><b>前任者の時間</b><span>インタビュー 30分×2回</span></div>
+  <div class="prep">
+    <div><b>ツールの閲覧権限</b><span>Slack・メール・CRMなど、前任者が使っていたツールの読み取り権限</span></div>
+    <span class="prep-or">または</span>
+    <div><b>データの書き出し</b><span>権限を渡せない場合は、やりとりのエクスポートでも対応します</span></div>
   </div>
 </div></section>
 

@@ -145,7 +145,6 @@ if "mailto:" in idx or "未定" in idx:
 spot = open(os.path.join(SRC, "spot.html")).read()
 spot = common(spot)
 spot = sub1(spot, "{{WORKFLOW}}", open(os.path.join(SRC, "workflow.html")).read())
-spot = sub1(spot, "{{HDOC}}", open(os.path.join(SRC, "hdoc.html")).read().replace("{{HDX_TOP}}", "72px").replace("{{HDX_IMG}}", "/handover-doc.jpg"))
 spot = sub1(spot, "<head>\n", "<head>\n" + head_meta(
     "tsugu｜AI引き継ぎサービス ― 引き継ぎ書に書けないことまで、引き継ぎ書よりも簡単に。",
     "退職・担当替えする前任者1名分から、最短5営業日で。担当していた取引先ごとに、約束と判断をまとめた引き継ぎ書をお渡しします。10万円〜／前任者1名分。",

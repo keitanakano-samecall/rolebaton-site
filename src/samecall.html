@@ -572,6 +572,71 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .pains-to{margin:clamp(32px,4vw,48px) 0 0;text-align:center;font-size:clamp(1.05rem,1.6vw,1.25rem);font-weight:700;color:#15181E}
 .pains-to::after{content:"";display:block;width:1px;height:40px;margin:18px auto 0;background:linear-gradient(#2D5B88,transparent)}
 @media(max-width:860px){.pains{grid-template-columns:minmax(0,1fr);gap:14px}.pain{padding:22px 20px}}
+
+/* しくみのフロー（トップから移設） */
+.wf,.wfs{--apr:#2D5B88}
+.md .mb{display:flex;align-items:center;gap:6px;padding:10px 16px;background:var(--navy);color:#fff;font-weight:700;font-size:.75rem}
+.md .mb i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
+.md .mb span{margin-left:8px}
+/* ソリューション */
+.wfs{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wfs li{position:relative;padding:16px 0 0;border-top:2px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;color:var(--muted);transition:color .4s}
+.wfs li::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--apr);transition:width .5s}
+.wfs li.on::before,.wfs li.dn::before{width:100%}
+.wfs li.dn::before{background:var(--ink)}
+.wfs b{font:600 .8rem/1.9 var(--fp);letter-spacing:.08em}
+.wfs span{font-weight:700;font-size:1.15rem;color:inherit}
+.wfs small{grid-column:2;font-size:.82rem;line-height:1.6}
+.wfs li.on,.wfs li.dn{color:var(--ink)}
+.wfs li.on b{color:var(--blue)}
+.wf{background:#fff;border:1px solid var(--line);box-shadow:var(--sh);font-size:.8rem;line-height:1.5;color:var(--ink)}
+.wf .mb{display:flex;align-items:center;gap:6px;padding:10px 16px;background:var(--ink);color:#fff;font-weight:700;font-size:.72rem}
+.wf .mb i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}
+.wf .mb span{margin-left:8px;font-family:var(--fp)}
+.xwg{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1.1fr) 36px minmax(0,1fr);padding:20px 16px 24px;min-height:330px}
+.xwg .xc{display:flex;flex-direction:column;gap:8px;min-width:0}
+.xwg h5{margin:0 0 4px;font-size:.72rem;color:var(--muted);display:flex;gap:8px;letter-spacing:.04em}
+.xwg h5 b{font-family:var(--fp);color:var(--blue)}
+.wf [data-k]{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s,background-color 1.2s}
+.wf [data-k].on{opacity:1;transform:none}
+.xfr{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid #EDF0F3;background:#fff}
+.xfr.on{animation:wfHi 1.6s ease-out}
+}
+.xtg{flex:none;width:44px;text-align:center;font:600 .6rem/1 var(--fp);padding:4px 6px;background:var(--pale);color:var(--ink);letter-spacing:.03em}
+.xfr p,.xar p{margin:0;min-width:0}
+.xfr small,.xar small{display:block;font-size:.66rem;color:var(--muted)}
+.xar small{margin-top:2px}
+.xjc{padding:10px 12px;border:1px solid #EDF0F3;border-left:3px solid var(--blue)}
+.xjc>b{display:block;font-size:.82rem}
+.xjf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:6px 0 0;font-size:.7rem}
+.xjf dt{color:var(--muted)}
+.xjf dd{margin:0}
+.xar{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border:1px solid #EDF0F3}
+.xbd{font-size:.62rem;font-weight:700;text-align:center;padding:3px 0;background:var(--pale)}
+.xar.a{border-color:#C9D9EA;background:#F4F8FC}
+.xar.a .xbd{background:var(--blue);color:#fff}
+.xar.h{border-color:var(--ink)}
+.xar.h .xbd{background:var(--ink);color:#fff}
+.xcn{position:relative}
+.xcn::before{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:1px dashed #C3CDD8}
+.xcn::after{content:"";position:absolute;right:6px;top:calc(50% - 4px);border:4px solid transparent;border-left:6px solid #C3CDD8;border-right:0}
+.xcn i{position:absolute;left:6px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--apr);opacity:0}
+.xcn.on i{animation:wfGo 1.4s ease-in-out}
+}
+@media(max-width:860px){
+.wfs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wfs small{display:none}
+.wfs li{grid-template-columns:minmax(0,1fr)}
+.xwg{grid-template-columns:minmax(0,1fr);min-height:0}
+.xcn{height:30px}
+.xcn::before{left:50%;right:auto;top:4px;bottom:4px;border-top:0;border-left:1px dashed #C3CDD8}
+.xcn::after{right:auto;left:calc(50% - 4px);top:auto;bottom:2px;border:4px solid transparent;border-top:6px solid #C3CDD8;border-bottom:0}
+.xcn i{left:calc(50% - 4px);top:2px}
+.xrb .wfs li.dn::before{background:var(--ink)}
+.xar .xbd{background:var(--pale)}
+.xjc.xng{border-left-color:#B42318}
+.xjc.xng>b{color:#B42318}
+@media(max-width:860px){.wfs{grid-template-columns:repeat(3,minmax(0,1fr))}.wfs small{display:none}.wfs li{grid-template-columns:minmax(0,1fr)}.xwg{grid-template-columns:minmax(0,1fr);min-height:0}.xcn{height:30px}.xcn::before{left:50%;right:auto;top:4px;bottom:4px;border-top:0;border-left:1px dashed #C3CDD8}.xcn::after{right:auto;left:calc(50% - 4px);top:auto;bottom:2px;border:4px solid transparent;border-top:6px solid #C3CDD8;border-bottom:0}.xcn i{left:calc(50% - 4px);top:2px}}
 </style>
 
 <header class="hd" id="top"><div class="w">
@@ -607,12 +672,36 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 
 <section class="sec" id="how"><div class="w">
   <div class="ttl"><h2>Samecallのしくみ</h2><p class="sc-ld">人とAIのやり取りから判断を集め、食い違いを一つの基準にそろえ、その基準から外れた回答を止めます。<br>基準は「判断台帳」に、決めた人・理由・見直し期限つきで残ります。</p></div>
-  <ol class="stp">
-    <li><small>STEP 1</small><b>集める</b><span>Slack・メール・CRM・AIとのやり取りから、誰が・いつ・何と答えたかを集める</span></li>
-    <li><small>STEP 2</small><b>そろえる</b><span>同じ論点で答えが割れている箇所を見つけ、決める人に届けて一つの基準に</span></li>
-    <li><small>STEP 3</small><b>守る</b><span>AIも人も基準を参照して答える。外れた回答は送信前に止めて確認へ</span></li>
-    <li><small>STEP 4</small><b>見直す</b><span>期限が来た基準はオーナーに通知。AIに任せる範囲も合わせて引き直す</span></li>
+  <ol class="wfs">
+    <li><b>1</b><span>集める</span><small>人とAIのやり取りを、誰が・いつ付きで集める</small></li>
+    <li><b>2</b><span>そろえる</span><small>食い違いを見つけ、決めた人と理由つきで一つにする</small></li>
+    <li><b>3</b><span>守る</span><small>AIも人も基準どおりに答え、違う回答は顧客に出る前に止める</small></li>
   </ol>
+  <div class="wf" aria-hidden="true">
+    <div class="mb"><i></i><i></i><i></i><span>Samecall</span></div>
+    <div class="xwg">
+      <div class="xc">
+        <h5><b>1</b>集める</h5>
+        <div class="xfr" data-k="1"><span class="xtg">AI</span><p><small>3/12 佐藤 → B物産</small>値引きは10%まで可能です</p></div>
+        <div class="xfr" data-k="2"><span class="xtg">AI</span><p><small>5/08 田中 → C建設</small>値引きは7%までです</p></div>
+        <div class="xfr" data-k="3"><span class="xtg">Slack</span><p><small>6/02 鈴木</small>長谷川さんは8%までと言っていた</p></div>
+      </div>
+      <div class="xcn" data-a="4"><i></i></div>
+      <div class="xc">
+        <h5><b>2</b>そろえる</h5>
+        <div class="xjc xng" data-k="5"><b>値引きの上限：答えが3通り</b><dl class="xjf"><dt>10%</dt><dd>佐藤（AI）3/12</dd><dt>7%</dt><dd>田中（AI）5/08</dd><dt>8%</dt><dd>鈴木 6/02</dd></dl></div>
+        <div class="xjc" data-k="7"><b>値引きは7%までに統一</b><dl class="xjf" data-k="8"><dt>理由</dt><dd>年間契約の顧客のみ</dd><dt>決めた人</dt><dd>長谷川 管理本部長 6/10</dd></dl></div>
+      </div>
+      <div class="xcn" data-a="9"><i></i></div>
+      <div class="xc">
+        <h5><b>3</b>守る</h5>
+        <div class="xar q" data-k="10"><span class="xbd">依頼</span><p>B物産から10%値引きの相談</p></div>
+        <div class="xar a" data-k="11"><span class="xbd">AI</span><p>7%までで回答<small>根拠：長谷川 管理本部長の判断（6/10）</small></p></div>
+        <div class="xar q" data-k="12"><span class="xbd">下書き</span><p>「10%まで可能です」</p></div>
+        <div class="xar h" data-k="13"><span class="xbd">停止</span><p>台帳と食い違うため送信前に停止<small>佐藤に確認を依頼</small></p></div>
+      </div>
+    </div>
+  </div>
   <div class="dg sc-dg">
     <div class="ui dsc">
       <div class="bar"><i></i><i></i><i></i><span>Samecall ・ 判断台帳</span></div>
@@ -744,3 +833,7 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
   </div>
   <div class="fb"><small>© Rolebaton</small><small>画面・人名・数値はイメージです。</small></div>
 </div></footer>
+<script>(()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll(".wf").forEach(w=>{const st=[...w.parentElement.querySelectorAll(".wfs li")],it=[...w.querySelectorAll("[data-k]")],cn=[...w.querySelectorAll(".xcn")],END=18;let k=0,t=null;
+const set=n=>{k=n;it.forEach(e=>e.classList.toggle("on",+e.dataset.k<=k));cn.forEach(e=>e.classList.toggle("on",k>=+e.dataset.a&&k<+e.dataset.a+2));const s=k<5?0:k<9?1:2;st.forEach((e,i)=>{e.classList.toggle("on",i===s);e.classList.toggle("dn",i<s)})};
+if(rm){set(14);cn.forEach(e=>e.classList.remove("on"));st.forEach(e=>{e.classList.remove("dn");e.classList.add("on")});return}
+set(0);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!t)t=setInterval(()=>set(k>=END?0:k+1),700)}else{clearInterval(t);t=null}}),{threshold:.3}).observe(w)})})();</script>
