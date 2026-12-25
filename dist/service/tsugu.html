@@ -542,6 +542,16 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .plans.one{grid-template-columns:minmax(0,1fr);max-width:520px}
 @media(max-width:900px){.shg,.dg{grid-template-columns:minmax(0,1fr)}.shu{justify-self:stretch}.pdf{max-width:300px;margin:0 auto}.scn.s3{grid-template-columns:minmax(0,1fr)}}
 .dmo .ttl{margin-bottom:clamp(24px,3vw,36px)}
+.pbig{padding:clamp(36px,5vw,64px) clamp(24px,5vw,64px);border-radius:28px;background:#15181E;color:#fff}
+.pbig-ey{margin:0 0 18px;font-size:.82rem;font-weight:700;letter-spacing:.08em;color:#9DB4CC}
+.pbig-h{margin:0;font-size:clamp(1.6rem,4.2vw,3rem);line-height:1.45;font-weight:800;letter-spacing:.01em;color:#fff}
+.pbig-h span{display:inline-block}.pbig-h em{font-style:normal;color:#9DB4CC}
+.pbig-f{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.16)}
+.pbig-f li{padding:22px 24px 0 0}
+.pbig-f li+li{padding-left:24px;border-left:1px solid rgba(255,255,255,.16)}
+.pbig-f b{display:block;font-size:1.02rem;margin-bottom:8px;color:#fff}
+.pbig-f span{font-size:.86rem;line-height:1.8;color:#B9C0CB}
+@media(max-width:860px){.pbig-f{grid-template-columns:minmax(0,1fr)}.pbig-f li,.pbig-f li+li{padding:18px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.12)}.pbig-f li:last-child{border-bottom:0}}
 .pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .pain{position:relative;display:flex;flex-direction:column;padding:28px 26px 26px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(21,24,30,.05),0 0 0 1px #E3E6EA}
 .pa{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;background:#EEF3F8;color:#2D5B88;font-size:.74rem;font-weight:700;margin-bottom:16px}
@@ -854,8 +864,15 @@ const sc=()=>document.documentElement.classList.toggle("scrolled",scrollY>8);add
 </section>
 
 <section class="sec ap" id="issues"><div class="w">
-  <div class="ttl"><h2>こんな課題、ありませんか？</h2></div>
-  <div class="pains"><div class="pain"><span class="pa">CS責任者</span><b>ベテランの退職が決まった。担当顧客の事情は、本人の頭の中にしかない</b><p>CRMに残っているのは、履歴と議事録だけ。約束や経緯は書かれていない</p></div><div class="pain"><span class="pa">CSマネージャー</span><b>休職や退職が急に決まり、引き継ぐ時間もないまま担当交代に</b><p>本人に聞けるのは残り数日。何から聞けばいいかも分からない</p></div><div class="pain"><span class="pa">事業責任者</span><b>担当が替わるたびに、更新や解約の判断が揺れる</b><p>引き継ぎ書を頼んでも、離任前の本人は通常業務で手が回らない</p></div></div>
+  <div class="pbig">
+    <p class="pbig-ey">こんな課題、ありませんか？</p>
+    <h2 class="pbig-h"><span>休職や退職が、</span><span>急に決まった。</span><br><em><span>引き継ぐ時間は、</span><span>もうない。</span></em></h2>
+    <ul class="pbig-f">
+      <li><b>本人に聞けるのは、残り数日</b><span>通常業務と最終調整で、引き継ぎ書を書く時間はとれない</span></li>
+      <li><b>CRMに残るのは、履歴だけ</b><span>顧客との約束や経緯は、本人の頭の中にしかない</span></li>
+      <li><b>後任は、顧客に言われて知る</b><span>「前の方はOKと言ってましたよ」から、関係の作り直しが始まる</span></li>
+    </ul>
+  </div>
   <p class="pains-to">tsuguなら、前任者がいるうちに、頭の中まで引き継げます。</p>
 </div></section>
 
