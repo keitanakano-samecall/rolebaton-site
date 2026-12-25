@@ -231,3 +231,74 @@ svg .ax{font:11px var(--fp);fill:#8A9099}
 .tdl li a>small{grid-column:2;color:#6B7079;font-size:12px}
 .tdl li a:not(:has(.chip))>b,.tdl li a:not(:has(.chip))>small{grid-column:1 / -1}
 .sv{padding:16px 20px;display:grid;gap:4px}.sv span{font-size:12.5px;color:#6B7079}.sv b{font:700 30px var(--fp);color:#15181E}.sv b small{font-size:13px;font-weight:600;margin-left:4px;color:#6B7079}
+
+/* ===== クリーン：海外B2B SaaS風（白地・枠なし・サイドバー） ===== */
+body{background:#fff}
+.gh{background:rgba(255,255,255,.92);border-bottom:1px solid #EEF0F2;height:52px}
+main{gap:36px}
+.ng{display:none}
+@media(min-width:900px){
+  body{display:grid;grid-template-columns:252px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+  .gh{grid-column:1/-1}
+  #ov,#pdfhost{grid-column:1/-1}
+  .nav{grid-column:1;grid-row:2;position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);display:flex;flex-direction:column;gap:1px;padding:20px 12px 16px;background:#FAFAFB;border:0;border-right:1px solid #EEF0F2;overflow-y:auto;align-items:stretch}
+  .nav a{height:34px;flex:none;justify-content:flex-start;padding:0 10px;border-radius:8px;font-size:14px;color:#3A3F47;white-space:normal;line-height:1.3}
+  .nav a:hover{background:#F0F1F3;color:#15181E}
+  .nav a[aria-current=page]{background:#ECEEF1;color:#15181E;font-weight:600}
+  .nav a[style]{margin-left:0!important;margin-top:auto}
+  .nav .bdg,.nav a[aria-current=page] .bdg{margin-left:auto;background:#fff;color:#B42318;border:1px solid #F1D5D1;height:20px;line-height:18px}
+  .ng{display:block;margin:20px 10px 6px;font-size:11.5px;font-weight:600;color:#8A9099;letter-spacing:.06em}
+  main{grid-column:2;grid-row:2;width:100%;max-width:1200px;margin:0;padding:32px 44px 72px;box-sizing:border-box;align-content:start}
+}
+/* 枠をなくす */
+.card{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.ch{padding:0 0 10px;border-bottom:1px solid #E9EBEE;min-height:0}
+.ch h2{font-size:15px;font-weight:600;letter-spacing:0}
+.cb{padding:14px 0}
+.oh{padding:0 0 4px;gap:12px;align-items:flex-end}
+.oh .oi{display:none}
+.oh h1{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.oh small{font-size:12px;color:#8A9099}
+table th{background:transparent!important;color:#8A9099;font-weight:500;font-size:12px;border-bottom:1px solid #E9EBEE}
+table th:first-child,table td:first-child{padding-left:0}
+table th:last-child,table td:last-child{padding-right:0}
+tbody tr:hover{background:#FAFAFB}
+.tabs{gap:20px;padding:0;border-bottom:1px solid #E9EBEE;background:transparent}
+.tabs button,.tabs a{height:40px;padding:0;border-radius:0;background:transparent!important;color:#6B7079;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs [aria-selected=true]{color:#15181E;border-bottom-color:#15181E;font-weight:600}
+/* 数字の列 */
+.kpi,.dash{gap:0;border-top:1px solid #E9EBEE;border-bottom:1px solid #E9EBEE}
+.kpi>.card,.dash>.card{padding:16px 24px;border-left:1px solid #E9EBEE}
+.kpi>.card:first-child,.dash>.card:first-child{border-left:0;padding-left:0}
+.kpi b,.dash b{font-size:28px;letter-spacing:-.02em}
+/* ボタン・入力・チップ */
+.btn{height:32px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:500;border:1px solid #E3E6EA;background:#fff;color:#15181E;box-shadow:0 1px 1px rgba(16,24,40,.04)}
+.btn:hover{background:#F6F7F8}
+.btn.pri{background:#15181E;border-color:#15181E;color:#fff}
+.btn.pri:hover{background:#2A2F37}
+.btn:disabled{opacity:.45}
+.in,select.in,.f{border-radius:8px;height:34px;border-color:#E3E6EA;font-size:13.5px}
+textarea.in{height:auto}
+.chip{border-radius:6px;font-weight:500;font-size:12px;padding:2px 8px}
+.path span{border-radius:6px;font-weight:500}
+.path{padding:12px 0}
+.hl{padding:12px 0}
+.sync{padding:10px 0;background:transparent}
+.lgd{margin-bottom:12px}
+.tdl li a{padding:12px 0}
+.tdl li a:hover{background:transparent}.tdl li a:hover b{color:#2D5B88}
+/* 引き継ぎ書の紙面は線だけ */
+.doc{box-shadow:none;border:1px solid #E9EBEE}
+.dpb,.dsel{padding-left:0;padding-right:0}
+.cfc{padding:14px 0}
+.cfm tbody td,.cfm thead th{padding-left:12px}.cfm tbody td:first-child,.cfm thead th:first-child{padding-left:0}.cfm tbody td.cfa{padding-right:0}
+.mdl .card{background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(16,24,40,.18)}
+.mdl .card .ch{padding:16px 20px}.mdl .card .cb{padding:16px 20px}
+.drw>div{background:#fff}
+
+main{align-content:start}
+.card .card{margin-top:28px}
+.kpi .card,.dash .card{margin-top:0}
+@media(max-width:899px){.kpi>.card,.dash>.card{border-left:0;padding:14px 12px 14px 0}main{padding-top:20px}}
+.card>*+.ch{margin-top:28px;border-top:0!important}
+.sync{border:0!important;padding:12px 0 4px;color:#6B7079}

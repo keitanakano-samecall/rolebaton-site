@@ -522,6 +522,77 @@ svg .ax{font:11px var(--fp);fill:#8A9099}
 .tdl li a>small{grid-column:2;color:#6B7079;font-size:12px}
 .tdl li a:not(:has(.chip))>b,.tdl li a:not(:has(.chip))>small{grid-column:1 / -1}
 .sv{padding:16px 20px;display:grid;gap:4px}.sv span{font-size:12.5px;color:#6B7079}.sv b{font:700 30px var(--fp);color:#15181E}.sv b small{font-size:13px;font-weight:600;margin-left:4px;color:#6B7079}
+
+/* ===== クリーン：海外B2B SaaS風（白地・枠なし・サイドバー） ===== */
+body{background:#fff}
+.gh{background:rgba(255,255,255,.92);border-bottom:1px solid #EEF0F2;height:52px}
+main{gap:36px}
+.ng{display:none}
+@media(min-width:900px){
+  body{display:grid;grid-template-columns:252px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+  .gh{grid-column:1/-1}
+  #ov,#pdfhost{grid-column:1/-1}
+  .nav{grid-column:1;grid-row:2;position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);display:flex;flex-direction:column;gap:1px;padding:20px 12px 16px;background:#FAFAFB;border:0;border-right:1px solid #EEF0F2;overflow-y:auto;align-items:stretch}
+  .nav a{height:34px;flex:none;justify-content:flex-start;padding:0 10px;border-radius:8px;font-size:14px;color:#3A3F47;white-space:normal;line-height:1.3}
+  .nav a:hover{background:#F0F1F3;color:#15181E}
+  .nav a[aria-current=page]{background:#ECEEF1;color:#15181E;font-weight:600}
+  .nav a[style]{margin-left:0!important;margin-top:auto}
+  .nav .bdg,.nav a[aria-current=page] .bdg{margin-left:auto;background:#fff;color:#B42318;border:1px solid #F1D5D1;height:20px;line-height:18px}
+  .ng{display:block;margin:20px 10px 6px;font-size:11.5px;font-weight:600;color:#8A9099;letter-spacing:.06em}
+  main{grid-column:2;grid-row:2;width:100%;max-width:1200px;margin:0;padding:32px 44px 72px;box-sizing:border-box;align-content:start}
+}
+/* 枠をなくす */
+.card{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.ch{padding:0 0 10px;border-bottom:1px solid #E9EBEE;min-height:0}
+.ch h2{font-size:15px;font-weight:600;letter-spacing:0}
+.cb{padding:14px 0}
+.oh{padding:0 0 4px;gap:12px;align-items:flex-end}
+.oh .oi{display:none}
+.oh h1{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.oh small{font-size:12px;color:#8A9099}
+table th{background:transparent!important;color:#8A9099;font-weight:500;font-size:12px;border-bottom:1px solid #E9EBEE}
+table th:first-child,table td:first-child{padding-left:0}
+table th:last-child,table td:last-child{padding-right:0}
+tbody tr:hover{background:#FAFAFB}
+.tabs{gap:20px;padding:0;border-bottom:1px solid #E9EBEE;background:transparent}
+.tabs button,.tabs a{height:40px;padding:0;border-radius:0;background:transparent!important;color:#6B7079;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs [aria-selected=true]{color:#15181E;border-bottom-color:#15181E;font-weight:600}
+/* 数字の列 */
+.kpi,.dash{gap:0;border-top:1px solid #E9EBEE;border-bottom:1px solid #E9EBEE}
+.kpi>.card,.dash>.card{padding:16px 24px;border-left:1px solid #E9EBEE}
+.kpi>.card:first-child,.dash>.card:first-child{border-left:0;padding-left:0}
+.kpi b,.dash b{font-size:28px;letter-spacing:-.02em}
+/* ボタン・入力・チップ */
+.btn{height:32px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:500;border:1px solid #E3E6EA;background:#fff;color:#15181E;box-shadow:0 1px 1px rgba(16,24,40,.04)}
+.btn:hover{background:#F6F7F8}
+.btn.pri{background:#15181E;border-color:#15181E;color:#fff}
+.btn.pri:hover{background:#2A2F37}
+.btn:disabled{opacity:.45}
+.in,select.in,.f{border-radius:8px;height:34px;border-color:#E3E6EA;font-size:13.5px}
+textarea.in{height:auto}
+.chip{border-radius:6px;font-weight:500;font-size:12px;padding:2px 8px}
+.path span{border-radius:6px;font-weight:500}
+.path{padding:12px 0}
+.hl{padding:12px 0}
+.sync{padding:10px 0;background:transparent}
+.lgd{margin-bottom:12px}
+.tdl li a{padding:12px 0}
+.tdl li a:hover{background:transparent}.tdl li a:hover b{color:#2D5B88}
+/* 引き継ぎ書の紙面は線だけ */
+.doc{box-shadow:none;border:1px solid #E9EBEE}
+.dpb,.dsel{padding-left:0;padding-right:0}
+.cfc{padding:14px 0}
+.cfm tbody td,.cfm thead th{padding-left:12px}.cfm tbody td:first-child,.cfm thead th:first-child{padding-left:0}.cfm tbody td.cfa{padding-right:0}
+.mdl .card{background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(16,24,40,.18)}
+.mdl .card .ch{padding:16px 20px}.mdl .card .cb{padding:16px 20px}
+.drw>div{background:#fff}
+
+main{align-content:start}
+.card .card{margin-top:28px}
+.kpi .card,.dash .card{margin-top:0}
+@media(max-width:899px){.kpi>.card,.dash>.card{border-left:0;padding:14px 12px 14px 0}main{padding-top:20px}}
+.card>*+.ch{margin-top:28px;border-top:0!important}
+.sync{border:0!important;padding:12px 0 4px;color:#6B7079}
 </style>
 </head>
 <body>
@@ -980,7 +1051,7 @@ const lack = d => [d.why ? "" : "理由が未登録", stale(d) ? "見直しが�
 const hrs = a => Math.round(a.n * a.m / 6) / 10;
 const APPS = {
   ho:{nm:"引き継ぎ", c:"var(--or)", i:"引", home:"handovers", nav:[["handovers","引き継ぎ","h"],["docs","引き継ぎ書","doc"],["settings","設定","s"]]},
-  dv:{nm:"判断台帳", c:"#0B827C", i:"判", home:"dv", nav:[["dv","ホーム","dv"],["dv-inbox","候補","dvi"],["dv-issues","論点","dvs"],["dv-ai","スキル","dva"],["dv-log","回答ログ","dvw"],["dv-review","見直し","dvv"],["decisions","基準","d"],["settings","設定","s"]]}
+  dv:{nm:"判断台帳", c:"#0B827C", i:"判", home:"dv", nav:[["dv","ホーム","dv"],["-","基準をつくる"],["dv-inbox","AIに任せられそうな判断","dvi"],["dv-issues","決める論点","dvs"],["-","AIに渡す"],["dv-ai","AIのスキル","dva"],["-","運用する"],["dv-log","AIの回答","dvw"],["dv-review","見直しが必要な基準","dvv"],["-","台帳"],["decisions","すべての基準","d"],["settings","設定","s"]]}
 };
 const PF = f => S.people.find(p => fam(p) === f);
 const impc = i => i === "高" ? "c-r" : i === "中" ? "c-due" : "";
@@ -1018,7 +1089,7 @@ function vDv(){
     ...miss.map(x => ["基準なし", x[3], `${x[2]} ・ ${x[0]}`, "#dv-log", "c-r"]),
     ...prep.map(w => ["スキル", w.nm, WST[w.sg], "#ax-" + w.id, "c-b"]),
     ...rv.slice(0, 3).map(x => ["見直し", x.d.sc, x.why.join(" ・ "), "#" + x.d.id.toLowerCase(), "c-mute"])];
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>${APPS.dv.nm}</small><h1>ホーム</h1></div><div class="r"><select class="in" aria-label="期間" style="width:auto"><option>過去30日</option><option>過去90日</option></select></div></div></div>
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1>ホーム</h1></div><div class="r"><select class="in" aria-label="期間" style="width:auto"><option>過去30日</option><option>過去90日</option></select></div></div></div>
   <div class="kpi"><div class="card"><span>基準で回答</span><b>${rate}%</b><span>AIの回答 ${tot}件のうち</span></div><div class="card"><span>送信前に止めた</span><b>${sum(2)}</b><span>決める人に戻した</span></div><div class="card"><span>食い違い</span><b class="r">${split}</b><span>答えが割れている論点</span></div><div class="card"><span>確認工数</span><b>−${saved}<small style="font-size:14px;margin-left:2px">時間／月</small></b><span>人が見るのは例外だけ</span></div></div>
   <div class="hg"><div class="stk">
     ${card("AIの回答（週ごと）", `<div class="cb">${aiChart()}</div>`, `<a href="#dv-log">回答ログ</a>`)}
@@ -1031,17 +1102,17 @@ function vDv(){
 }
 function vReview(){
   const xs = rvList();
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>${APPS.dv.nm}</small><h1>見直す基準</h1></div></div>
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1>見直しが必要な基準</h1></div></div>
     ${tbl("stack", ["基準","オーナー","理由","次回",""], xs.map(({d, why}) => `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${d.id} ・ ${esc(dDept(d))}</div></td><td>${esc(own(d))}</td><td>${why.map(w => `<div>${esc(w)}</div>`).join("")}</td><td style="white-space:nowrap${ago(nextRv(d)) > 0 ? ";color:var(--red)" : ""}">${nextRv(d)}</td><td style="text-align:right;white-space:nowrap"><button class="btn" data-a="ckok" data-id="${d.id}">このままでよい</button> <button class="btn" data-a="rvis" data-id="${d.id}">決め直す</button></td></tr>`))}
     ${xs.length ? "" : `<div class="cb sub">ありません</div>`}</div>`;
 }
 const CT = [["新着","新着"],["質問中","確認中"],["登録済み","登録済み"],["対象外","対象外"]];
 function vInbox(){
   const xs = S.cand.filter(c => c.st === S.ct), rec = recs();
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>${APPS.dv.nm}</small><h1>AIに渡す候補</h1></div></div></div>
-  ${card(`AIに任せられそうな判断（${rec.length}）`, tbl("stack", ["判断","任せ方",'<span class="n">件数／月</span>','<span class="n">時間／月</span>',""], rec.map(([a, d]) => { const x = isOf(d.id);
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1>AIに任せられそうな判断</h1></div></div></div>
+  ${card(`おすすめ（${rec.length}）`, tbl("stack", ["判断","任せ方",'<span class="n">件数／月</span>','<span class="n">時間／月</span>',""], rec.map(([a, d]) => { const x = isOf(d.id);
       return `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${d.id} ・ ${esc(dDept(d))}</div></td><td>${chip(a.mode, modeC(a.mode))}</td><td class="n">${a.n}</td><td class="n">${hrs(a)}</td><td style="text-align:right;white-space:nowrap">${x ? `<a class="btn" href="#${x.id.toLowerCase()}">論点を開く</a>` : `<a class="btn" href="#dv-ai">スキルにする</a>`}</td></tr>`; })))}
-  <div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1 style="font-size:16px">現場で見つかった判断</h1></div><div class="r">${S.src.filter(x => x.st === "接続済み").map(x => ico(x.id)).join("")}</div></div>
+  <div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1 style="font-size:16px">会話から見つかった判断</h1></div><div class="r">${S.src.filter(x => x.st === "接続済み").map(x => ico(x.id)).join("")}</div></div>
     <div class="tabs" role="tablist">${CT.map(([k, l]) => `<button role="tab" aria-selected="${S.ct === k}" data-a="ctab" data-k="${k}">${l}（${S.cand.filter(c => c.st === k).length}）</button>`).join("")}</div>
     ${xs.map(c => { const cf = c.conflict && D(c.conflict), ci = S.iss.find(x => x.cand.includes(c.id));
       return `<div class="cand">${ico(c.src)}<div>
@@ -1062,7 +1133,7 @@ const isDepts = x => [...new Set(x.ids.map(D).filter(Boolean).map(dDept))].join(
 function isNew(o){ const x = Object.assign({id:"IS-" + String(S.isseq++).padStart(2, "0"), ids:[], cand:[], qs:[], kw:[], st:"新規", dt:md(today())}, o); S.iss.unshift(x); return x; }
 const isRow = x => `<tr><td><a href="#${x.id.toLowerCase()}"><b>${esc(x.nm)}</b></a><div class="sub">${x.id} ・ ${esc(x.dt)}${isDepts(x) ? " ・ " + esc(isDepts(x)) : ""}</div></td><td>${chip(x.kind, kC(x.kind))}</td><td>${esc(x.ow)}</td><td>${chip(x.st, isC(x.st))}</td></tr>`;
 function vIssues(){
-  return `<div class="card"><div class="oh">${OI("#0B827C", "論")}<div><small>${APPS.dv.nm}</small><h1>論点</h1></div><div class="r"><button class="btn pri" data-a="isadd">論点を追加</button></div></div>
+  return `<div class="card"><div class="oh">${OI("#0B827C", "論")}<div><h1>決める論点</h1></div><div class="r"><button class="btn pri" data-a="isadd">論点を追加</button></div></div>
     <div class="tabs" role="tablist">${[["open","検討中"],["done","決定・スキル化"]].map(([k, l]) => `<button role="tab" aria-selected="${S.ist === k}" data-a="istab" data-k="${k}">${l}（${S.iss.filter(x => (k === "open") === !x.std).length}）</button>`).join("")}</div>
     ${tbl("stack", ["論点","出どころ","オーナー","状態"], S.iss.filter(x => (S.ist === "open") === !x.std).map(isRow))}</div>`;
 }
@@ -1099,7 +1170,7 @@ function isModal(){
 const aiTabs = k => `<div class="tabs" role="tablist">${[["dv-ai","スキル"],["dv-gr","ガードレール"]].map(([h, l]) => `<a role="tab" href="#${h}" aria-selected="${h === k}">${l}</a>`).join("")}</div>`;
 function vRisk(){
   const rk = risks();
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>${APPS.dv.nm}</small><h1>属人化リスク</h1></div></div></div>
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1>属人化リスク</h1></div></div></div>
   ${card(`人ごとのリスク（${rk.length}）`, tbl("stack", ["氏名","部署","状態",'<span class="n">判断</span>','<span class="n">1人に依存</span>','<span class="n">うち影響大</span>',"リスク",""], rk.map(r => `<tr><td><b>${esc(r.p.nm)}</b><div class="sub">${esc(r.p.title)}</div></td><td>${esc(r.p.dept)}</td><td>${chip(r.p.st, PST[r.p.st])}</td><td class="n"><a href="#decisions" data-a="dfil" data-k="dep" data-v="${esc(r.f)}">${r.ds.length}</a></td><td class="n">${r.solo.length}</td><td class="n">${r.hi.length}</td><td style="min-width:140px"><div style="display:flex;gap:8px;align-items:center"><span class="rb" style="flex:1"><i style="width:${r.sc}%;background:${rcol(r.sc)}"></i></span><span style="font:600 13px var(--fp)">${r.sc}</span></div></td><td style="white-space:nowrap">${r.p.hid && H(r.p.hid) ? `<a class="btn" href="#${r.p.hid}">引き継ぎを開く</a>` : r.solo.length ? `<button class="btn" data-a="alt" data-f="${esc(r.f)}">代替者を指名</button>` : ""}</td></tr>`)))}`;
 }
 function altModal(f){
@@ -1122,12 +1193,12 @@ const modeC = m => m === "AIが判断" ? "c-ok" : "c-v";
 const stC = t => t === "稼働中" ? "c-ok" : t === "進行中" ? "c-b" : "";
 function vAi(){
   const xs = S.ai.map(a => [a, D(a.id)]).filter(x => x[1]), tot = Math.round(xs.reduce((t, [a]) => t + hrs(a), 0));
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>${APPS.dv.nm}</small><h1>スキル</h1></div></div>${aiTabs("dv-ai")}
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1>AIのスキル</h1></div></div>${aiTabs("dv-ai")}
     <div class="sync" style="border-top:0;border-bottom:1px solid var(--line)"><span>AIに任せられる判断 <b>${xs.length}</b></span><span>月 <b>${tot}</b> 時間</span><span>稼働中 <b>${S.wf.filter(w => w.sg >= 3).length}</b></span></div>
     <div class="ch"><h2>引き継いだスキル（${S.wf.length}）</h2></div>
     ${tbl("stack", ["名前","部署","任せ方",'<span class="n">判断</span>','<span class="n">ガードレール</span>',"ステージ"], S.wf.map(w => { const d = wDs(w)[0], h = H(w.h);
       return `<tr><td><a href="#ax-${w.id}"><b>${esc(w.nm)}</b></a>${h ? `<div class="sub">引き継ぎ：${esc(h.nm)}（${esc(h.kind)}）</div>` : ""}</td><td>${esc(dDept(d))}</td><td>${chip(wMode(w), modeC(wMode(w)))}</td><td class="n">${w.ids.length}</td><td class="n">${wGr(w).length}</td><td>${chip(WST[w.sg], w.sg >= 3 ? "c-ok" : "c-b")}</td></tr>`; }))}
-    <div class="ch" style="border-top:1px solid var(--line)"><h2>候補</h2></div>
+    <div class="ch" style="border-top:1px solid var(--line)"><h2>スキルにできる判断</h2></div>
     ${tbl("stack", ["判断","任せ方","使うデータ",'<span class="n">件数／月</span>','<span class="n">時間／月</span>',"準備",""], xs.sort((x, y) => hrs(y[0]) - hrs(x[0])).map(([a, d]) => { const ms = lack(d), t = aiSt(a), w = wfOf(a.id), h = H(d.h);
       return `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${d.id} ・ ${esc(dDept(d))}${h ? ` ・ 引き継ぎ：${esc(h.nm)}` : ""}</div></td><td>${chip(a.mode, modeC(a.mode))}</td><td><span style="display:inline-flex;gap:6px;align-items:center">${ico(a.src)}<span class="sub">${esc(a.in)}</span></span></td><td class="n">${a.n}</td><td class="n">${hrs(a)}</td><td>${ms.length ? ms.map(m => chip(m, m === "理由が未登録" ? "c-r" : "c-due")).join(" ") : chip("そろっている", "c-ok")}</td><td style="white-space:nowrap">${w ? `<a class="btn" href="#ax-${w.id}">${t}</a>` : ms.length ? `<a class="btn" href="#${d.id.toLowerCase()}">判断を開く</a>` : `<button class="btn pri" data-a="wfnew" data-id="${a.id}">AIに引き継ぐ</button>`}</td></tr>`; }))}</div>`;
 }
@@ -1143,7 +1214,7 @@ function vWf(w){
   const nx = (lbl, dis) => `<div class="ac" style="padding:0 16px 16px"><button class="btn pri" data-a="wfnext" data-id="${w.id}" ${dis ? "disabled" : ""}>${lbl}</button></div>`;
   const T = w.test, R2 = w.run;
   return `<div class="bc"><a href="#dv-ai">AIスキル化</a><span>›</span><span>${esc(w.nm)}</span></div>
-  <div class="card"><div class="oh">${OI("#0B827C", "AI")}<div><small>${APPS.dv.nm}</small><h1>${esc(w.nm)}</h1></div><div class="r">${chip(m, modeC(m))}</div></div>
+  <div class="card"><div class="oh">${OI("#0B827C", "AI")}<div><h1>${esc(w.nm)}</h1></div><div class="r">${chip(m, modeC(m))}</div></div>
     <div class="hl"><div><span>部署</span>${esc(dDept(d0))}</div><div><span>オーナー</span>${esc(own(d0))}</div><div><span>判断</span>${ds.length}件</div><div><span>ガードレール</span>${gs.length}件</div>${h ? `<div><span>元の引き継ぎ</span><a href="#${h.id}">${esc(h.nm)}（${esc(h.kind)}）</a></div>` : ""}</div>
     <div class="path" aria-label="ステージ">${WST.map((x, i) => `<span class="${i < w.sg ? "ok" : i === w.sg ? "cur" : ""}">${x}</span>`).join("")}</div></div>
   <div class="two"><div class="stk">
@@ -1163,7 +1234,7 @@ function vWf(w){
 }
 function vGr(){
   const on = S.gr.filter(g => g.st === "有効");
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>${APPS.dv.nm}</small><h1>ガードレール</h1></div><div class="r"><button class="btn pri" data-a="gradd" data-w="">新規</button></div></div>${aiTabs("dv-gr")}
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1>ガードレール</h1></div><div class="r"><button class="btn pri" data-a="gradd" data-w="">新規</button></div></div>${aiTabs("dv-gr")}
     <div class="sync" style="border-top:0;border-bottom:1px solid var(--line)"><span>有効 <b>${on.length}</b></span><span>下書き <b>${S.gr.length - on.length}</b></span><span>発動（30日） <b>${S.gr.reduce((t, g) => t + g.hits, 0)}</b></span></div>
     ${tbl("stack", ["番号","内容","種類","適用先",'<span class="n">発動</span>',"状態",""], S.gr.map(g => `<tr><td style="white-space:nowrap">${g.id}</td><td><b>${esc(g.nm)}</b><div class="sub">${esc(g.base)}</div></td><td>${chip(g.kind, GK[g.kind])}</td><td>${g.sc.includes("*") ? "すべてのスキル" : g.sc.map(W).filter(Boolean).map(w => `<a href="#ax-${w.id}">${esc(w.nm)}</a>`).join("<br>") || `<span class="sub">—</span>`}</td><td class="n">${g.hits}</td><td>${chip(g.st, g.st === "有効" ? "c-ok" : "")}</td><td><button class="btn" data-a="grtog" data-id="${g.id}">${g.st === "有効" ? "止める" : "有効にする"}</button></td></tr>`))}</div>`;
 }
@@ -1216,7 +1287,7 @@ function vLog(){
   const tot = Object.values(S.ref).reduce((a, b) => a + b, 0), L = S.log, found = L.filter(x => x[4] !== "台帳になし").length;
   const top = Object.entries(S.ref).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id, n]) => [D(id), n]).filter(x => x[0]);
   const miss = L.filter(x => x[4] === "台帳になし");
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>${APPS.dv.nm}</small><h1>AIの回答</h1></div><div class="r"><a class="btn pri" href="#dv-chat">AIアシスタントで試す</a></div></div></div>
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1>AIの回答</h1></div><div class="r"><a class="btn pri" href="#dv-chat">AIアシスタントで試す</a></div></div></div>
   <div class="kpi"><div class="card"><span>参照（30日）</span><b>${tot}</b></div><div class="card"><span>基準が見つかった</span><b>${Math.round(found / L.length * 100)}%</b></div><div class="card"><span>基準になかった</span><b class="r">${miss.length}</b></div><div class="card"><span>人に回した</span><b>${L.filter(x => x[4] === "人に回した").length}</b></div></div>
   <div class="g2">${card("よく参照される基準", tbl("stack", ["判断",'<span class="n">参照</span>',"見直し","オーナー"], top.map(([d, n]) => `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${d.id} ・ ${esc(dDept(d))}</div></td><td class="n">${n}</td><td>${stale(d) ? chip("必要", "c-due") : chip(d.ck, "")}</td><td>${esc(own(d))}</td></tr>`)))}
     ${card(`基準になかった質問（${miss.length}）`, `<div class="cb"><ul class="dcl">${miss.map(x => `<li><span style="display:inline-flex;gap:8px;align-items:center">${ico(x[1])}<b>${esc(x[3])}</b></span><small><span>${esc(x[2])}</span><span>${esc(x[0])}</span>${/IS-\d+/.test(x[6]) ? `<a href="#${x[6].match(/IS-\d+/)[0].toLowerCase()}">${chip(x[6], "c-b")}</a>` : ""}</small></li>`).join("")}</ul></div>`, `<a href="#dv-issues">論点</a>`)}</div>
@@ -1380,7 +1451,7 @@ function render(){
   if (/^dv/.test(n)) S.app = "dv"; else if (["h", "doc"].includes(n)) S.app = "ho";
   const A = APPS[S.app], nb = S.cand.filter(c => c.st === "新着").length;
   $("appn").textContent = A.nm;
-  $("nav").innerHTML = A.nav.map(([hh, l, k]) => `<a href="#${hh}" ${k === n ? 'aria-current="page"' : ""}${k === "s" ? ' style="margin-left:auto"' : ""}>${l}${k === "dvi" && nb ? `<span class="bdg">${nb}</span>` : ""}${k === "dvs" && S.iss.some(x => x.st === "新規") ? `<span class="bdg">${S.iss.filter(x => x.st === "新規").length}</span>` : ""}</a>`).join("");
+  $("nav").innerHTML = A.nav.map(([hh, l, k]) => hh === "-" ? `<p class="ng">${l}</p>` : `<a href="#${hh}" ${k === n ? 'aria-current="page"' : ""}${k === "s" ? ' style="margin-left:auto"' : ""}>${l}${k === "dvi" && nb ? `<span class="bdg">${nb}</span>` : ""}${k === "dvs" && S.iss.some(x => x.st === "新規") ? `<span class="bdg">${S.iss.filter(x => x.st === "新規").length}</span>` : ""}</a>`).join("");
 }
 const cur = () => { const r = location.hash.slice(1); const m = r.match(/^u-(h\d+)-(\w+)$/), mc = r.match(/^c-(h\d+)-\d+$/), md = r.match(/^doc-(h\d+)$/); const h = H(m ? m[1] : mc ? mc[1] : md ? md[1] : r); return [h, m && h ? h.units.find(x => x.id === m[2]) : null]; };
 window.__rb = {S:() => S, render:() => render()};
