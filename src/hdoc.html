@@ -28,12 +28,12 @@
 .hdx-c p{margin:0;font-size:.86rem;line-height:1.8;color:#5B6270}
 .hdx-ln{display:none}
 /* スクロール連動（JSが動くときだけ） */
-.hdx.js{height:calc(8 * 42vh + 100vh);margin-inline:min(0px,calc((100% - min(1360px,100vw - 48px)) / 2))}
+.hdx.js{height:calc(8 * 20vh + 100vh);margin-inline:min(0px,calc((100% - min(1360px,100vw - 48px)) / 2))}
 .hdx.js .hdx-fr{width:min(680px,100%)}
 .hdx.js .hdx-st{position:sticky;top:var(--hdx-top);height:calc(100vh - var(--hdx-top));height:calc(100svh - var(--hdx-top))}
 .hdx.js .hdx-vp{overflow:hidden;height:min(640px,calc(100svh - var(--hdx-top) - 120px))}
 .hdx.js .hdx-cs{position:absolute;inset:0;margin:0;display:block;pointer-events:none}
-.hdx.js .hdx-c{position:absolute;top:50%;width:calc((100% - min(680px,100%)) / 2 - 64px);max-width:300px;border-top:0;padding:0;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.hdx.js .hdx-c{position:absolute;top:50%;width:calc((100% - min(680px,100%)) / 2 - 64px);max-width:300px;border-top:0;padding:0;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .35s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
 .hdx.js .hdx-c[data-s="l"]{left:0;text-align:right}
 .hdx.js .hdx-c[data-s="r"]{right:0}
 .hdx.js .hdx-c.on{opacity:1;transform:translateY(-50%)}
@@ -52,11 +52,10 @@
 </style>
 <script>(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll(".hdx").forEach(x=>{
 x.classList.add("js");const hd=document.querySelector("header.hd,.hd");const setTop=()=>{if(hd){const r=hd.getBoundingClientRect();if(getComputedStyle(hd).position!=="static")x.style.setProperty("--hdx-top",Math.round(r.height)+"px")}};setTop();addEventListener("resize",setTop);const st=x.querySelector(".hdx-st"),vp=x.querySelector(".hdx-vp"),doc=x.querySelector(".hdx-doc"),img=doc.querySelector("img"),hl=[...x.querySelectorAll(".hdx-hl")],cs=[...x.querySelectorAll(".hdx-c")],ct=x.querySelector(".hdx-ct"),path=x.querySelector(".hdx-ln path"),dot=x.querySelector(".hdx-ln circle"),N=hl.length;let cur=-1,raf=0;
-const sm=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
-const draw=()=>{raf=0;const r=x.getBoundingClientRect(),sh=st.offsetHeight,run=Math.max(1,r.height-sh),t=Math.min(1,Math.max(0,-r.top/run)),f=t*(N-1),i=Math.min(N-2,Math.floor(f)),e=sm((f-i-.3)/.4);
+const draw=()=>{raf=0;const r=x.getBoundingClientRect(),sh=st.offsetHeight,run=Math.max(1,r.height-sh),t=Math.min(1,Math.max(0,-r.top/run)),f=t*(N-1),i=Math.min(N-2,Math.floor(f)),e=f-i;
 const dh=doc.offsetHeight,vh=vp.clientHeight,c=k=>hl[k].offsetTop+hl[k].offsetHeight/2,center=c(i)+(c(i+1)-c(i))*e,ty=Math.min(0,Math.max(vh-dh,vh/2-center));doc.style.transform=`translateY(${ty}px)`;
 const a=e<.5?i:i+1;if(a!==cur){cur=a;hl.forEach((h,k)=>h.classList.toggle("on",k===a));cs.forEach((h,k)=>h.classList.toggle("on",k===a));ct.textContent=String(a+1).padStart(2,"0")+" / "+String(N).padStart(2,"0")}
 const sr=st.getBoundingClientRect(),cr=cs[a].getBoundingClientRect(),hr=hl[a].getBoundingClientRect(),vr=vp.getBoundingClientRect(),L=cs[a].dataset.s==="l";
 const ax=(L?cr.right+16:cr.left-16)-sr.left,ay=cr.top+cr.height/2-sr.top,bx=(L?hr.left:hr.right)-sr.left,by=Math.min(vr.bottom-12,Math.max(vr.top+12,hr.top+Math.min(hr.height/2,40)))-sr.top;
-path.setAttribute("d",`M${ax},${ay} L${bx+(L?-24:24)},${ay} L${bx},${by}`);dot.setAttribute("cx",bx);dot.setAttribute("cy",by);const vis=Math.abs(e-.5)>.25?1:0;path.style.opacity=vis;dot.style.opacity=vis};
+path.setAttribute("d",`M${ax},${ay} L${bx+(L?-24:24)},${ay} L${bx},${by}`);dot.setAttribute("cx",bx);dot.setAttribute("cy",by);path.style.opacity=1;dot.style.opacity=1};
 const go=()=>{if(!raf)raf=requestAnimationFrame(draw)};addEventListener("scroll",go,{passive:true});addEventListener("resize",go);if(img.complete)go();else img.addEventListener("load",go);go()})})();</script>

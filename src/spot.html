@@ -446,7 +446,15 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .sh{background:linear-gradient(180deg,#D9ECFC,#F3F8FD);padding:clamp(56px,8vw,96px) 0}
 .shg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
 .sh .tag{display:inline-block;background:var(--white);color:var(--navy);font-weight:700;font-size:.82rem;border-radius:99px;padding:4px 14px;box-shadow:var(--sh);margin-bottom:18px}
-.sh h1{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.3;letter-spacing:.02em}
+.shg>div:first-child{container-type:inline-size}
+.sh .shg h1{font-size:clamp(1.6rem,6.3cqi,2.7rem);line-height:1.45;letter-spacing:.01em}
+.sh h1 span{display:block;white-space:nowrap}
+.shg{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important}
+.lshot{display:block;width:100%;height:auto;border-radius:4px}
+.phn{position:absolute;right:0;bottom:-28px;width:30%;max-width:170px;padding:6px;border-radius:26px;background:#15181E;box-shadow:0 28px 56px rgba(21,24,30,.28);animation:lpDoc .8s cubic-bezier(.2,.7,.2,1) .6s both}
+.phn img{display:block;width:100%;height:auto;border-radius:20px}
+@media(max-width:900px){.shg{grid-template-columns:minmax(0,1fr)!important}.lap{margin-bottom:28px}}
+@media(max-width:560px){.sh .shg h1{font-size:clamp(1.7rem,8vw,2.2rem)}.sh h1 span{white-space:normal}.phn{width:32%;border-radius:20px;padding:4px}.phn img{border-radius:16px}}
 .sh h1 em{font-style:normal;color:var(--blue)}
 .sh .ld{margin:20px 0 28px;font-size:1.05rem}
 .ui .dh{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
@@ -550,58 +558,25 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
   <div class="w shg">
     <div>
       <span class="tag">スポット ・ 最短5営業日</span>
-      <h1>引き継ぎ書に<br><em>書けないことまで</em>、<br>引き継ぐ。</h1>
+      <h1><span class="h1a">引き継ぎ書に<em>書けないことまで</em>、</span><span class="h1b">引き継ぐ。</span></h1>
       <p class="ld">退職・担当替えする前任者1名分から、最短5営業日で。関係者、今の状況、これまでの経緯、前任者の頭の中にしかない暗黙知までまとめた引き継ぎ書をお渡しします。</p>
       <div class="btns"><a class="btn" href="#contact">スポットで依頼する</a><a class="btn ol" href="#price">料金を見る</a></div>
     </div>
     <div class="lap" aria-hidden="true">
       <div class="lpc">
-        <div class="lsc"><div class="lap-app">
-          <div class="ts-top"><span class="ts-bk">‹</span><b>Samecall</b><span class="ts-n">3 / 8</span></div>
-          <div class="ts-pg"><i></i></div>
-          <div class="ts-card"><div class="ts-who"><svg class="tg-svg tav" width="30" height="30" viewBox="22 18 80 92" aria-hidden="true" style="flex:none;overflow:visible"><defs><filter id="sptg" x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><g class="tg-back"><g transform="rotate(-10 46 63)"><rect x="30" y="24" width="32" height="78" rx="16" fill="#2D5B88"/><circle class="tg-led" cx="46" cy="34" r="3" fill="#8FB3D9"/></g></g><g class="tg-front"><g transform="rotate(6 73 68)"><rect x="54" y="30" width="38" height="76" rx="19" fill="#15181E"/><rect x="58" y="36" width="5" height="18" rx="2.5" fill="#fff" opacity=".08"/><rect x="58" y="52" width="30" height="12" rx="6" fill="#0B0D11"/><g class="tg-eye"><rect x="66" y="55" width="14" height="6" rx="3" fill="#8FB3D9" filter="url(#sptg)"/><rect x="67" y="56" width="12" height="4" rx="2" fill="#E1ECF7"/></g></g></g></svg><div><b>tsugu</b><small>billing-api の担当</small></div></div>
-            <p>夜間の請求連携が止まったら、<br>最初に誰へ連絡しますか？</p></div>
-          <div class="ts-in"><span class="ty">情シスの今井さんです<i></i></span></div>
-          <div class="ts-bt"><span>スキップ</span><b>送信</b></div>
-        </div></div>
+        <div class="lsc"><img class="lshot" src="/spot-pc.jpg" alt="" width="1280" height="800"></div>
         <div class="lbs"></div>
       </div>
-      <div class="hdoc">
-        <div class="hp-h"><div><small>引き継ぎ書 ・ 定型ワーク</small><b>B物産の担当（定例・問い合わせ）</b></div><span>完成</span></div>
-        <div class="hp-m"><span>前任 山本 健</span><span>後任 中村</span><span>離任日 2027/01/15</span><span class="r">課題 3件</span></div>
-        <h5>関係者</h5>
-        <div class="hp-r"><b>長谷川 管理本部長</b><span>予算・更新条件を実質決めている</span></div>
-        <div class="hp-r"><b>今井（情報システム課）</b><span>設定変更・連携の窓口</span></div>
-        <h5>注意ポイント</h5>
-        <div class="hp-r"><b>社長への連絡</b><span>必ず管理本部長を通す</span></div>
-        <div class="hp-r"><b>検証環境の二段階認証</b><span>山本の端末にある<em>要移管</em></span></div>
-        <div class="hp-f"><span>社外秘</span><span>1 / 3</span></div>
-      </div>
+      <div class="phn"><img src="/spot-phone.jpg" alt="" width="585" height="996"></div>
     </div>
 </div>
   </div>
 </section>
 
 <section class="sec dmo" id="demo"><div class="w">
-  <div class="ttl"><h2>引き継ぎ書ができるまで</h2></div>
-  <div class="dv">
-    <div class="vf"><video id="dmv" src="/demo.mp4" poster="/demo-poster.jpg" muted playsinline loop preload="metadata" aria-label="引き継ぎ書を作るデモ"></video><button class="vp" id="dmp" type="button" aria-pressed="false" aria-label="再生・一時停止"><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button></div>
-    <ol class="vch" id="dmc">
-      <li><button type="button" data-t="0"><small>1</small><b>前任者を選んで作成</b></button></li>
-      <li><button type="button" data-t="12.2"><small>2</small><b>メール・チャット・CRMから収集</b></button></li>
-      <li><button type="button" data-t="32.3"><small>3</small><b>AIが前任者に暗黙知を質問</b></button></li>
-      <li><button type="button" data-t="55.9"><small>4</small><b>引き継ぎ書が完成</b></button></li>
-    </ol>
-  </div>
+  <div class="ttl"><h2>引き継ぎ書ができるまで</h2><p>足りない情報は、AIが前任者に聞きに行く。確認が通るまで回るフローです。</p></div>
+{{WORKFLOW}}
 </div></section>
-<script>(()=>{const v=document.getElementById("dmv"),pb=document.getElementById("dmp"),bs=[...document.querySelectorAll("#dmc button")],T=bs.map(b=>+b.dataset.t);let user=false;
-const sync=()=>{const t=v.currentTime,d=v.duration||80;bs.forEach((b,i)=>{const a=T[i],z=i<T.length-1?T[i+1]:d,on=t>=a&&t<z;b.setAttribute("aria-current",on);b.style.setProperty("--p",(on?Math.min(100,(t-a)/(z-a)*100):0)+"%")});pb.setAttribute("aria-pressed",!v.paused)};
-v.addEventListener("timeupdate",sync);v.addEventListener("play",sync);v.addEventListener("pause",sync);
-const play=()=>{const p=v.play();p&&p.catch(()=>{})};
-pb.onclick=()=>{user=true;v.paused?play():v.pause()};v.style.cursor="zoom-in";v.onclick=()=>{const f=v.requestFullscreen||v.webkitEnterFullscreen;f&&f.call(v)};
-bs.forEach((b,i)=>b.onclick=()=>{v.currentTime=T[i];user=true;play()});
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!user||!v.paused)play()}else if(!v.paused)v.pause()}),{threshold:.35}).observe(v);
-sync();})();</script>
 
 <section class="sec" id="doc"><div class="w">
   <div class="ttl"><h2>お渡しする引き継ぎ書</h2></div>

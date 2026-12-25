@@ -452,7 +452,15 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .sh{background:linear-gradient(180deg,#D9ECFC,#F3F5F8);padding:clamp(56px,8vw,96px) 0}
 .shg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
 .sh .tag{display:inline-block;background:var(--white);color:var(--navy);font-weight:700;font-size:.82rem;border-radius:99px;padding:4px 14px;box-shadow:var(--sh);margin-bottom:18px}
-.sh h1{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.3;letter-spacing:.02em}
+.shg>div:first-child{container-type:inline-size}
+.sh .shg h1{font-size:clamp(1.6rem,6.3cqi,2.7rem);line-height:1.45;letter-spacing:.01em}
+.sh h1 span{display:block;white-space:nowrap}
+.shg{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important}
+.lshot{display:block;width:100%;height:auto;border-radius:4px}
+.phn{position:absolute;right:0;bottom:-28px;width:30%;max-width:170px;padding:6px;border-radius:26px;background:#15181E;box-shadow:0 28px 56px rgba(21,24,30,.28);animation:lpDoc .8s cubic-bezier(.2,.7,.2,1) .6s both}
+.phn img{display:block;width:100%;height:auto;border-radius:20px}
+@media(max-width:900px){.shg{grid-template-columns:minmax(0,1fr)!important}.lap{margin-bottom:28px}}
+@media(max-width:560px){.sh .shg h1{font-size:clamp(1.7rem,8vw,2.2rem)}.sh h1 span{white-space:normal}.phn{width:32%;border-radius:20px;padding:4px}.phn img{border-radius:16px}}
 .sh h1 em{font-style:normal;color:var(--blue)}
 .sh .ld{margin:20px 0 28px;font-size:1.05rem}
 .ui .dh{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
@@ -815,58 +823,70 @@ const sc=()=>document.documentElement.classList.toggle("scrolled",scrollY>8);add
   <div class="w shg">
     <div>
       <span class="tag">スポット ・ 最短5営業日</span>
-      <h1>引き継ぎ書に<br><em>書けないことまで</em>、<br>引き継ぐ。</h1>
+      <h1><span class="h1a">引き継ぎ書に<em>書けないことまで</em>、</span><span class="h1b">引き継ぐ。</span></h1>
       <p class="ld">退職・担当替えする前任者1名分から、最短5営業日で。関係者、今の状況、これまでの経緯、前任者の頭の中にしかない暗黙知までまとめた引き継ぎ書をお渡しします。</p>
       <div class="btns"><a class="btn" href="/service/contact?type=spot">スポットで依頼する</a><a class="btn ol" href="#price">料金を見る</a></div>
     </div>
     <div class="lap" aria-hidden="true">
       <div class="lpc">
-        <div class="lsc"><div class="lap-app">
-          <div class="ts-top"><span class="ts-bk">‹</span><b>Samecall</b><span class="ts-n">3 / 8</span></div>
-          <div class="ts-pg"><i></i></div>
-          <div class="ts-card"><div class="ts-who"><svg class="tg-svg tav" width="30" height="30" viewBox="22 18 80 92" aria-hidden="true" style="flex:none;overflow:visible"><defs><filter id="sptg" x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><g class="tg-back"><g transform="rotate(-10 46 63)"><rect x="30" y="24" width="32" height="78" rx="16" fill="#2D5B88"/><circle class="tg-led" cx="46" cy="34" r="3" fill="#8FB3D9"/></g></g><g class="tg-front"><g transform="rotate(6 73 68)"><rect x="54" y="30" width="38" height="76" rx="19" fill="#15181E"/><rect x="58" y="36" width="5" height="18" rx="2.5" fill="#fff" opacity=".08"/><rect x="58" y="52" width="30" height="12" rx="6" fill="#0B0D11"/><g class="tg-eye"><rect x="66" y="55" width="14" height="6" rx="3" fill="#8FB3D9" filter="url(#sptg)"/><rect x="67" y="56" width="12" height="4" rx="2" fill="#E1ECF7"/></g></g></g></svg><div><b>tsugu</b><small>billing-api の担当</small></div></div>
-            <p>夜間の請求連携が止まったら、<br>最初に誰へ連絡しますか？</p></div>
-          <div class="ts-in"><span class="ty">情シスの今井さんです<i></i></span></div>
-          <div class="ts-bt"><span>スキップ</span><b>送信</b></div>
-        </div></div>
+        <div class="lsc"><img class="lshot" src="/service/spot-pc.jpg" alt="" width="1280" height="800"></div>
         <div class="lbs"></div>
       </div>
-      <div class="hdoc">
-        <div class="hp-h"><div><small>引き継ぎ書 ・ 定型ワーク</small><b>B物産の担当（定例・問い合わせ）</b></div><span>完成</span></div>
-        <div class="hp-m"><span>前任 山本 健</span><span>後任 中村</span><span>離任日 2027/01/15</span><span class="r">課題 3件</span></div>
-        <h5>関係者</h5>
-        <div class="hp-r"><b>長谷川 管理本部長</b><span>予算・更新条件を実質決めている</span></div>
-        <div class="hp-r"><b>今井（情報システム課）</b><span>設定変更・連携の窓口</span></div>
-        <h5>注意ポイント</h5>
-        <div class="hp-r"><b>社長への連絡</b><span>必ず管理本部長を通す</span></div>
-        <div class="hp-r"><b>検証環境の二段階認証</b><span>山本の端末にある<em>要移管</em></span></div>
-        <div class="hp-f"><span>社外秘</span><span>1 / 3</span></div>
-      </div>
+      <div class="phn"><img src="/service/spot-phone.jpg" alt="" width="585" height="996"></div>
     </div>
 </div>
   </div>
 </section>
 
 <section class="sec dmo" id="demo"><div class="w">
-  <div class="ttl"><h2>引き継ぎ書ができるまで</h2></div>
-  <div class="dv">
-    <div class="vf"><video id="dmv" src="/service/demo.mp4" poster="/service/demo-poster.jpg" muted playsinline loop preload="metadata" aria-label="引き継ぎ書を作るデモ"></video><button class="vp" id="dmp" type="button" aria-pressed="false" aria-label="再生・一時停止"><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button></div>
-    <ol class="vch" id="dmc">
-      <li><button type="button" data-t="0"><small>1</small><b>前任者を選んで作成</b></button></li>
-      <li><button type="button" data-t="12.2"><small>2</small><b>メール・チャット・CRMから収集</b></button></li>
-      <li><button type="button" data-t="32.3"><small>3</small><b>AIが前任者に暗黙知を質問</b></button></li>
-      <li><button type="button" data-t="55.9"><small>4</small><b>引き継ぎ書が完成</b></button></li>
-    </ol>
-  </div>
+  <div class="ttl"><h2>引き継ぎ書ができるまで</h2><p>足りない情報は、AIが前任者に聞きに行く。確認が通るまで回るフローです。</p></div>
+<div class="wfx">
+  <div class="wfx-sc"><svg class="wfx-svg" viewBox="-2 0 1206 606" role="img" aria-label="引き継ぎ書ができるまでの業務フロー。後任・管理者が引き継ぎを作成すると、SamecallがSalesforce・Gmail・Slack・Googleドライブからデータを並行して集め、AIが整理して下書きする。不足情報があれば、tsuguが前任者に質問し、回答を反映して再整理する。不足がなければ後任が確認し、承認されると引き継ぎ書が完成してPDF出力と判断台帳への登録が行われる。差し戻しの場合は再整理に戻る。"><defs><pattern id="wd" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#E6E9EE"/></pattern><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#5B6270"/></marker></defs><rect x="0" y="30" width="1200" height="550" rx="14" fill="#fff" stroke="#D5D9E0"/><rect x="118" y="30" width="1082" height="180" fill="url(#wd)" class="ln"/><text class="lh" x="22" y="118.0">後任・管理者</text><text class="lt" x="22" y="136.0">HUMAN</text><rect x="118" y="210" width="1082" height="190" fill="url(#wd)" class="ln"/><path d="M0 210H1200" stroke="#E3E6EA"/><text class="lh" x="22" y="303.0">Samecall</text><text class="lt" x="22" y="321.0">AUTO / AI</text><rect x="118" y="400" width="1082" height="180" fill="url(#wd)" class="ln"/><path d="M0 400H1200" stroke="#E3E6EA"/><text class="lh" x="22" y="488.0">前任者</text><text class="lt" x="22" y="506.0">HUMAN</text><path d="M118 30V580" stroke="#E3E6EA"/><text class="hd" x="18" y="18">WORKFLOW ・ 引き継ぎ書の作成</text><text class="hd r" x="1182" y="18">avg. 5 business days</text><path class="e" style="--d:0.2s" d="M191 120H222" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:0.45s" d="M290 148V305H376" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:0.7s" d="M420 305H435V245H446" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:0.7s" d="M420 305H435V285H446" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:0.7s" d="M420 305H435V325H446" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:0.7s" d="M420 305H435V365H446" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:0.95s" d="M566 245H580V305H586" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:0.95s" d="M566 285H580V305H586" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:0.95s" d="M566 325H580V305H586" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:0.95s" d="M566 365H580V305H586" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:1.05s" d="M620 305H632" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:1.3s" d="M764 305H806" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:1.5s" d="M830 325V458" pathLength="1" marker-end="url(#wa)"/><text class="el" style="--d:1.5s" x="840" y="400" text-anchor="start">あり</text><path class="e dsh" style="--d:1.75s" d="M760 490H700V337" marker-end="url(#wa)"/><text class="el" style="--d:1.75s" x="692" y="430" text-anchor="end">回答を反映して再整理</text><path class="e" style="--d:1.6s" d="M850 305H950V152" pathLength="1" marker-end="url(#wa)"/><text class="el" style="--d:1.6s" x="872" y="296" text-anchor="start">なし</text><path class="e" style="--d:1.9s" d="M1010 120H1036" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:2.05s" d="M1080 120H1120" pathLength="1" marker-end="url(#wa)"/><text class="el" style="--d:2.05s" x="1100" y="110" text-anchor="middle">承認</text><path class="e dsh" style="--d:2.3s" d="M1060 100V56H700V273" marker-end="url(#wa)"/><text class="el" style="--d:2.3s" x="880" y="48" text-anchor="middle">差し戻し</text><path class="e" style="--d:2.4s" d="M1140 140V272" pathLength="1" marker-end="url(#wa)"/><path class="e" style="--d:2.5s" d="M1140 302V320" pathLength="1" marker-end="url(#wa)"/><g class="tk"><path id="wpm" d="M175 120H290V305H435V325H580V305H830H950V120H1140" fill="none"/><path id="wpl" d="M830 305V490H700V305" fill="none"/><circle r="5" class="t1"><animateMotion dur="7s" repeatCount="indefinite" rotate="0"><mpath href="#wpm"/></animateMotion></circle><circle r="5" class="t1"><animateMotion dur="7s" begin="3.5s" repeatCount="indefinite"><mpath href="#wpm"/></animateMotion></circle><circle r="4" class="t2"><animateMotion dur="4.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#wpl"/></animateMotion></circle></g><g class="n ev" style="--d:0.1s"><circle cx="175" cy="120" r="16" fill="#fff" stroke="#15181E" stroke-width="1.5"/><circle cx="175" cy="120" r="5" fill="#2D5B88"/><text class="evl" x="175" y="154">退職・異動が決定</text></g><g class="n" style="--d:0.3s"><text class="id" x="228.0" y="84">T-01</text><rect x="226.0" y="92" width="128" height="56" rx="10" fill="#fff" stroke="#C9CFD8"/><rect x="308.0" y="84" width="40" height="16" rx="8" fill="#fff" stroke="#15181E" stroke-width="1"/><text class="tg" x="328.0" y="95.5" fill="#15181E">HUMAN</text><text class="tt" x="290" y="117" fill="#15181E">引き継ぎを作成</text><text class="ts" x="290" y="135" fill="#6B7280">前任・後任・離任日</text></g><g class="n g" style="--d:0.6s"><polygon points="400,285 420,305 400,325 380,305"/><path d="M392 305H408M400 297V313"/></g><g class="n" style="--d:0.8s"><rect x="446.0" y="230" width="120" height="30" rx="15" fill="#fff" stroke="#C9CFD8"/><circle cx="461.0" cy="245" r="4" fill="#00A1E0"/><text class="ch" x="472.0" y="249">Salesforce</text></g><g class="n" style="--d:0.8s"><rect x="446.0" y="270" width="120" height="30" rx="15" fill="#fff" stroke="#C9CFD8"/><circle cx="461.0" cy="285" r="4" fill="#EA4335"/><text class="ch" x="472.0" y="289">Gmail</text></g><g class="n" style="--d:0.8s"><rect x="446.0" y="310" width="120" height="30" rx="15" fill="#fff" stroke="#C9CFD8"/><circle cx="461.0" cy="325" r="4" fill="#611F69"/><text class="ch" x="472.0" y="329">Slack</text></g><g class="n" style="--d:0.8s"><rect x="446.0" y="350" width="120" height="30" rx="15" fill="#fff" stroke="#C9CFD8"/><circle cx="461.0" cy="365" r="4" fill="#1FA463"/><text class="ch" x="472.0" y="369">Google ドライブ</text></g><g class="n g" style="--d:1.0s"><polygon points="600,285 620,305 600,325 580,305"/><path d="M592 305H608M600 297V313"/></g><g class="n" style="--d:1.15s"><text class="id" x="636.0" y="269">T-02</text><rect x="634.0" y="277" width="132" height="56" rx="10" fill="#fff" stroke="#C9CFD8"/><rect x="720.0" y="269" width="40" height="16" rx="8" fill="#2D5B88" stroke="#15181E" stroke-width="0"/><text class="tg" x="740.0" y="280.5" fill="#fff">AI</text><text class="tt" x="700" y="302" fill="#15181E">AIが整理・下書き</text><text class="ts" x="700" y="320" fill="#6B7280">関係者・状況・経緯</text></g><g class="n g" style="--d:1.4s"><polygon points="830,285 850,305 830,325 810,305"/><path d="M824 299L836 311M836 299L824 311"/><text class="gl" x="830" y="275">不足情報？</text></g><g class="n" style="--d:1.6s"><text class="id" x="758.0" y="454">T-03</text><rect x="756.0" y="462" width="148" height="56" rx="10" fill="#fff" stroke="#C9CFD8"/><rect x="858.0" y="454" width="40" height="16" rx="8" fill="#2D5B88" stroke="#15181E" stroke-width="0"/><text class="tg" x="878.0" y="465.5" fill="#fff">AI</text><text class="tt" x="830" y="487" fill="#15181E">tsuguが前任者に質問</text><text class="ts" x="830" y="505" fill="#6B7280">音声・テキストで回答</text></g><g class="n" style="--d:1.75s"><text class="id" x="892.0" y="84">T-04</text><rect x="890.0" y="92" width="120" height="56" rx="10" fill="#fff" stroke="#C9CFD8"/><rect x="964.0" y="84" width="40" height="16" rx="8" fill="#fff" stroke="#15181E" stroke-width="1"/><text class="tg" x="984.0" y="95.5" fill="#15181E">HUMAN</text><text class="tt" x="950" y="117" fill="#15181E">後任が確認</text><text class="ts" x="950" y="135" fill="#6B7280">内容・優先度</text></g><g class="n g" style="--d:2.0s"><polygon points="1060,100 1080,120 1060,140 1040,120"/><path d="M1054 114L1066 126M1066 114L1054 126"/><text class="gl" x="1060" y="90">OK？</text></g><g class="n ev" style="--d:2.2s"><circle cx="1140" cy="120" r="16" fill="#15181E" stroke="#15181E" stroke-width="3"/><path d="M1134 120l4 4 8-8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text class="evl" x="1140" y="154">引き継ぎ書 完成</text></g><g class="n" style="--d:2.45s"><rect x="1086" y="272" width="108" height="30" rx="6" fill="#F3F5F8" stroke="#C9CFD8"/><text class="ch c" x="1140" y="291">PDF出力</text><rect x="1086" y="320" width="108" height="30" rx="6" fill="#F3F5F8" stroke="#C9CFD8"/><text class="ch c" x="1140" y="339">判断台帳に登録</text></g><text class="hd" x="18" y="598">* 前任者が離任していても、記録とAIの質問で埋められる範囲で作成します</text></svg></div>
+  <p class="wfx-hint">横にスクロールできます</p>
+  <ul class="wfx-lg"><li><i class="lg-ev"></i>開始・完了</li><li><i class="lg-gw"></i>分岐</li><li><i class="lg-pl">+</i>並行処理</li><li><i class="lg-ds"></i>ループ・差し戻し</li><li><i class="lg-tk"></i>処理の流れ</li></ul>
+</div>
+<style>
+.wfx{position:relative}
+.wfx-sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.wfx-svg{display:block;width:100%;min-width:880px;height:auto;font-family:inherit}
+.wfx-svg text{font-family:inherit}
+.wfx-svg .hd{font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;fill:#8A93A3}.wfx-svg .hd.r{text-anchor:end}
+.wfx-svg .lh{font-size:13px;font-weight:700;fill:#15181E}
+.wfx-svg .lt{font:600 9.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;fill:#2D5B88}
+.wfx-svg .id{font:600 9.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;fill:#8A93A3}
+.wfx-svg .tg{font:700 8.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-anchor:middle}
+.wfx-svg .tt{font-size:13px;font-weight:700;text-anchor:middle}
+.wfx-svg .ts{font-size:10.5px;text-anchor:middle}
+.wfx-svg .ch{font-size:11px;font-weight:600;fill:#15181E}.wfx-svg .ch.c{text-anchor:middle}
+.wfx-svg .gl{font-size:11.5px;font-weight:700;fill:#15181E;text-anchor:middle}
+.wfx-svg .evl{font-size:11px;font-weight:700;fill:#15181E;text-anchor:middle}
+.wfx-svg .el{font-size:10.5px;font-weight:700;fill:#2D5B88;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.wfx-svg .g polygon{fill:#fff;stroke:#15181E;stroke-width:1.5}.wfx-svg .g path{stroke:#15181E;stroke-width:2;stroke-linecap:round}
+.wfx-svg .e{fill:none;stroke:#5B6270;stroke-width:1.4;stroke-linejoin:round}
+.wfx-svg .e.dsh{stroke:#2D5B88;stroke-dasharray:5 4}
+.wfx-svg .t1{fill:#2D5B88;filter:drop-shadow(0 0 4px rgba(45,91,136,.6))}.wfx-svg .t2{fill:#E0A100;filter:drop-shadow(0 0 4px rgba(224,161,0,.6))}
+.wfx-hint{display:none;margin:10px 0 0;font-size:.78rem;color:var(--muted,#6B7280)}
+.wfx-lg{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;font-size:.8rem;color:var(--muted,#5B6270)}
+.wfx-lg li{display:flex;align-items:center;gap:8px}.wfx-lg i{display:inline-grid;place-items:center;flex:none;font-style:normal}
+.lg-ev{width:12px;height:12px;border-radius:50%;border:1.5px solid #15181E}
+.lg-gw{width:10px;height:10px;border:1.5px solid #15181E;transform:rotate(45deg)}
+.lg-pl{width:14px;height:14px;font:700 13px/1 sans-serif;color:#15181E}
+.lg-ds{width:22px;border-top:1.5px dashed #2D5B88}
+.lg-tk{width:9px;height:9px;border-radius:50%;background:#2D5B88;box-shadow:0 0 6px rgba(45,91,136,.6)}
+@media(max-width:760px){.wfx-hint{display:block}}
+/* 表示アニメーション（JSが動くときだけ） */
+.wfx.js .n,.wfx.js .el{opacity:0;transform:translateY(6px);transform-box:fill-box;transition:opacity .5s cubic-bezier(.16,1,.3,1) var(--d),transform .6s cubic-bezier(.16,1,.3,1) var(--d)}
+.wfx.js .e{opacity:0;stroke-dashoffset:1;stroke-dasharray:1;transition:opacity .05s linear var(--d),stroke-dashoffset .45s cubic-bezier(.4,0,.2,1) var(--d)}
+.wfx.js .e.dsh{stroke-dasharray:5 4;stroke-dashoffset:0;transition:opacity .5s ease var(--d)}
+.wfx.js .tk{opacity:0;transition:opacity .6s ease 2.7s}
+.wfx.js.in .n,.wfx.js.in .el{opacity:1;transform:none}
+.wfx.js.in .e{opacity:1;stroke-dashoffset:0}
+.wfx.js.in .tk{opacity:1}
+@media (prefers-reduced-motion: reduce){.wfx .tk{display:none}}
+</style>
+<script>(()=>{const x=document.querySelector(".wfx");if(!x||matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver"in window))return;x.classList.add("js");new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){x.classList.add("in");ob.disconnect()}}),{threshold:.3}).observe(x)})();</script>
+
 </div></section>
-<script>(()=>{const v=document.getElementById("dmv"),pb=document.getElementById("dmp"),bs=[...document.querySelectorAll("#dmc button")],T=bs.map(b=>+b.dataset.t);let user=false;
-const sync=()=>{const t=v.currentTime,d=v.duration||80;bs.forEach((b,i)=>{const a=T[i],z=i<T.length-1?T[i+1]:d,on=t>=a&&t<z;b.setAttribute("aria-current",on);b.style.setProperty("--p",(on?Math.min(100,(t-a)/(z-a)*100):0)+"%")});pb.setAttribute("aria-pressed",!v.paused)};
-v.addEventListener("timeupdate",sync);v.addEventListener("play",sync);v.addEventListener("pause",sync);
-const play=()=>{const p=v.play();p&&p.catch(()=>{})};
-pb.onclick=()=>{user=true;v.paused?play():v.pause()};v.style.cursor="zoom-in";v.onclick=()=>{const f=v.requestFullscreen||v.webkitEnterFullscreen;f&&f.call(v)};
-bs.forEach((b,i)=>b.onclick=()=>{v.currentTime=T[i];user=true;play()});
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!user||!v.paused)play()}else if(!v.paused)v.pause()}),{threshold:.35}).observe(v);
-sync();})();</script>
 
 <section class="sec" id="doc"><div class="w">
   <div class="ttl"><h2>お渡しする引き継ぎ書</h2></div>
@@ -900,12 +920,12 @@ sync();})();</script>
 .hdx-c p{margin:0;font-size:.86rem;line-height:1.8;color:#5B6270}
 .hdx-ln{display:none}
 /* スクロール連動（JSが動くときだけ） */
-.hdx.js{height:calc(8 * 42vh + 100vh);margin-inline:min(0px,calc((100% - min(1360px,100vw - 48px)) / 2))}
+.hdx.js{height:calc(8 * 20vh + 100vh);margin-inline:min(0px,calc((100% - min(1360px,100vw - 48px)) / 2))}
 .hdx.js .hdx-fr{width:min(680px,100%)}
 .hdx.js .hdx-st{position:sticky;top:var(--hdx-top);height:calc(100vh - var(--hdx-top));height:calc(100svh - var(--hdx-top))}
 .hdx.js .hdx-vp{overflow:hidden;height:min(640px,calc(100svh - var(--hdx-top) - 120px))}
 .hdx.js .hdx-cs{position:absolute;inset:0;margin:0;display:block;pointer-events:none}
-.hdx.js .hdx-c{position:absolute;top:50%;width:calc((100% - min(680px,100%)) / 2 - 64px);max-width:300px;border-top:0;padding:0;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.hdx.js .hdx-c{position:absolute;top:50%;width:calc((100% - min(680px,100%)) / 2 - 64px);max-width:300px;border-top:0;padding:0;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .35s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
 .hdx.js .hdx-c[data-s="l"]{left:0;text-align:right}
 .hdx.js .hdx-c[data-s="r"]{right:0}
 .hdx.js .hdx-c.on{opacity:1;transform:translateY(-50%)}
@@ -924,13 +944,12 @@ sync();})();</script>
 </style>
 <script>(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll(".hdx").forEach(x=>{
 x.classList.add("js");const hd=document.querySelector("header.hd,.hd");const setTop=()=>{if(hd){const r=hd.getBoundingClientRect();if(getComputedStyle(hd).position!=="static")x.style.setProperty("--hdx-top",Math.round(r.height)+"px")}};setTop();addEventListener("resize",setTop);const st=x.querySelector(".hdx-st"),vp=x.querySelector(".hdx-vp"),doc=x.querySelector(".hdx-doc"),img=doc.querySelector("img"),hl=[...x.querySelectorAll(".hdx-hl")],cs=[...x.querySelectorAll(".hdx-c")],ct=x.querySelector(".hdx-ct"),path=x.querySelector(".hdx-ln path"),dot=x.querySelector(".hdx-ln circle"),N=hl.length;let cur=-1,raf=0;
-const sm=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
-const draw=()=>{raf=0;const r=x.getBoundingClientRect(),sh=st.offsetHeight,run=Math.max(1,r.height-sh),t=Math.min(1,Math.max(0,-r.top/run)),f=t*(N-1),i=Math.min(N-2,Math.floor(f)),e=sm((f-i-.3)/.4);
+const draw=()=>{raf=0;const r=x.getBoundingClientRect(),sh=st.offsetHeight,run=Math.max(1,r.height-sh),t=Math.min(1,Math.max(0,-r.top/run)),f=t*(N-1),i=Math.min(N-2,Math.floor(f)),e=f-i;
 const dh=doc.offsetHeight,vh=vp.clientHeight,c=k=>hl[k].offsetTop+hl[k].offsetHeight/2,center=c(i)+(c(i+1)-c(i))*e,ty=Math.min(0,Math.max(vh-dh,vh/2-center));doc.style.transform=`translateY(${ty}px)`;
 const a=e<.5?i:i+1;if(a!==cur){cur=a;hl.forEach((h,k)=>h.classList.toggle("on",k===a));cs.forEach((h,k)=>h.classList.toggle("on",k===a));ct.textContent=String(a+1).padStart(2,"0")+" / "+String(N).padStart(2,"0")}
 const sr=st.getBoundingClientRect(),cr=cs[a].getBoundingClientRect(),hr=hl[a].getBoundingClientRect(),vr=vp.getBoundingClientRect(),L=cs[a].dataset.s==="l";
 const ax=(L?cr.right+16:cr.left-16)-sr.left,ay=cr.top+cr.height/2-sr.top,bx=(L?hr.left:hr.right)-sr.left,by=Math.min(vr.bottom-12,Math.max(vr.top+12,hr.top+Math.min(hr.height/2,40)))-sr.top;
-path.setAttribute("d",`M${ax},${ay} L${bx+(L?-24:24)},${ay} L${bx},${by}`);dot.setAttribute("cx",bx);dot.setAttribute("cy",by);const vis=Math.abs(e-.5)>.25?1:0;path.style.opacity=vis;dot.style.opacity=vis};
+path.setAttribute("d",`M${ax},${ay} L${bx+(L?-24:24)},${ay} L${bx},${by}`);dot.setAttribute("cx",bx);dot.setAttribute("cy",by);path.style.opacity=1;dot.style.opacity=1};
 const go=()=>{if(!raf)raf=requestAnimationFrame(draw)};addEventListener("scroll",go,{passive:true});addEventListener("resize",go);if(img.complete)go();else img.addEventListener("load",go);go()})})();</script>
 
 </div></section>
