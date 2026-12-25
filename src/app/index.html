@@ -727,7 +727,7 @@ const lack = d => [d.why ? "" : "理由が未登録", stale(d) ? "見直しが�
 const hrs = a => Math.round(a.n * a.m / 6) / 10;
 const APPS = {
   ho:{nm:"引き継ぎ", c:"var(--or)", i:"引", home:"handovers", nav:[["handovers","引き継ぎ","h"],["docs","引き継ぎ書","doc"],["settings","設定","s"]]},
-  dv:{nm:"判断の管理", c:"#0B827C", i:"判", home:"dv", nav:[["dv","ホーム","dv"],["dv-inbox","判断の候補","dvi"],["dv-issues","論点","dvs"],["decisions","判断","d"],["dv-ai","AI","dva"],["dv-risk","属人化リスク","dvr"],["settings","設定","s"]]}
+  dv:{nm:"AIへの引き継ぎ", c:"#0B827C", i:"判", home:"dv", nav:[["dv","ホーム","dv"],["dv-inbox","見つける","dvi"],["dv-issues","そろえる","dvs"],["dv-ai","渡す","dva"],["dv-log","見張る","dvw"],["dv-review","見直す","dvv"],["decisions","基準","d"],["settings","設定","s"]]}
 };
 const PF = f => S.people.find(p => fam(p) === f);
 const impc = i => i === "高" ? "c-r" : i === "中" ? "c-due" : "";
@@ -743,23 +743,34 @@ function heat(){
     ${ds.map(dp => `<div class="hr"><span class="rl">${esc(dp)}</span>${CATS.map(c => { const xs = cell(dp, c), n = xs.length, so = xs.filter(d => d.solo).length;
       return `<button data-a="dfil2" data-dept="${esc(dp)}" data-cat="${c}" style="background:${n ? `rgba(1,118,211,${(.1 + .55 * n / mx).toFixed(2)})` : "var(--head)"}${n / mx > .55 ? ";color:#fff" : ""}" aria-label="${esc(dp)} ${c} ${n}件">${n || ""}${so ? `<small style="${n / mx > .55 ? "color:#fff" : ""}">1人依存 ${so}</small>` : ""}</button>`; }).join("")}</div>`).join("")}</div></div>`;
 }
+const recs = () => S.ai.filter(a => aiSt(a) === "候補").map(a => [a, D(a.id)]).filter(x => x[1]).sort((x, y) => hrs(y[0]) - hrs(x[0]));
+const rvList = () => S.ds.map(d => { const n = S.log.filter(x => x[5] === d.id && x[4] === "人に回した").length, why = [stale(d) ? `最終確認 ${d.ck}` : "", n ? `AIが人に回した ${n}件` : ""].filter(Boolean); return {d, n, why}; }).filter(x => x.why.length && !x.d.sup).sort((a, b) => b.n - a.n || a.d.ck.localeCompare(b.d.ck));
 function vDv(){
-  const ds = S.ds, solo = ds.filter(d => d.solo).length, nw = S.cand.filter(c => c.st === "新着"), rk = risks();
-  const pct = ds.length ? Math.round(solo / ds.length * 100) : 0;
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>ホーム</small><h1>判断の${pct}%が1人に依存しています</h1></div><div class="r"><a class="btn pri" href="#dv-inbox">判断の候補（${nw.length}）</a></div></div></div>
-  <div class="kpi"><div class="card"><span>判断</span><b>${ds.length}</b></div><div class="card"><span>検討中の論点</span><b>${S.iss.filter(x => !x.std).length}</b></div><div class="card"><span>見直しが必要</span><b style="color:var(--due)">${ds.filter(stale).length}</b></div><div class="card"><span>AIに任せられる判断</span><b>${S.ai.length}</b></div></div>
-  ${card("判断マップ", `<div class="cb">${heat()}</div>`, `<a href="#decisions" data-a="dfil" data-k="" data-v="">判断のリスト</a>`)}
-  <div class="g2">${card(`判断の候補（新着 ${nw.length}）`, `<div class="cb"><ul class="dcl">${nw.slice(0, 4).map(c => `<li><span style="display:inline-flex;gap:8px;align-items:center">${ico(c.src)}<b>${esc(c.sc)}</b></span><div>${esc(c.rule)}</div><small><span>${esc(c.who)}</span><span>${esc(c.dt)}</span>${c.conflict ? chip("既存の判断と違う", "c-r") : ""}</small></li>`).join("") || `<li class="sub">新着はありません</li>`}</ul></div>`, `<a href="#dv-inbox">すべて</a>`)}
-    ${card(`論点（${S.iss.filter(x => !x.std).length}）`, tbl("stack", ["論点","出どころ","オーナー","状態"], S.iss.filter(x => !x.std).slice(0, 5).map(isRow)), `<a href="#dv-issues">すべて</a>`)}</div>
-  <div class="g2">${card(`見直しが必要な判断（${ds.filter(stale).length}）`, tbl("stack", ["判断","オーナー","最終確認",""], ds.filter(stale).sort((a, b) => a.ck.localeCompare(b.ck)).slice(0, 5).map(d => `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${esc(dDept(d))}</div></td><td>${esc(own(d))}</td><td style="white-space:nowrap">${esc(d.ck)}</td><td><button class="btn" data-a="ckok" data-id="${d.id}">確認した</button></td></tr>`)), `<a href="#decisions" data-a="dview" data-v="stale">すべて</a>`)}
-    ${card("AIスキル化", `<div class="cb"><ul class="dcl">${S.ai.slice().sort((a, b) => hrs(b) - hrs(a)).slice(0, 4).map(a => { const d = D(a.id); return `<li><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><small><span>${esc(dDept(d))}</span>${chip(a.mode, a.mode === "AIが判断" ? "c-ok" : "c-v")}<span>月 ${hrs(a)} 時間</span></small></li>`; }).join("")}</ul></div>`, `<a href="#dv-ai">すべて</a>`)}</div>
-  <div class="g2">${card("属人化リスク", tbl("", ["氏名","1人に依存","リスク"], rk.slice(0, 5).map(r => `<tr><td><b>${esc(r.p.nm)}</b> ${r.leave ? chip(r.p.st, PST[r.p.st]) : ""}<div class="sub">${esc(r.p.dept)}</div></td><td class="n">${r.solo.length} / ${r.ds.length}</td><td style="width:38%"><div style="display:flex;gap:8px;align-items:center"><span class="rb" style="flex:1"><i style="width:${r.sc}%;background:${rcol(r.sc)}"></i></span><span class="n" style="font-family:var(--fp);font-size:13px">${r.sc}</span></div></td></tr>`)), `<a href="#dv-risk">すべて</a>`)}
-    ${card("権限と実態のズレ", tbl("stack", ["判断","規程上の決裁者","実際に決めている人","件数"], R.GAPS.map(g => `<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td><td>${chip(g[2], "c-r")}</td><td>${esc(g[3])}</td></tr>`)))}</div>`;
+  const rec = recs(), nw = S.cand.filter(c => c.st === "新着"), op = S.iss.filter(x => !x.std), on = S.wf.filter(w => w.sg >= 3), prep = S.wf.filter(w => w.sg < 3), miss = S.log.filter(x => x[4] === "台帳になし"), rv = rvList();
+  const st = [["dv-inbox","見つける", rec.length + nw.length, `AIに任せられそう ${rec.length} ・ 新着 ${nw.length}`], ["dv-issues","そろえる", op.length, "決める論点"], ["dv-ai","渡す", S.wf.length, `稼働 ${on.length} ・ 準備中 ${prep.length}`], ["dv-log","見張る", miss.length, "基準になかった質問"], ["dv-review","見直す", rv.length, "見直す基準"]];
+  const todo = [
+    ...rec.slice(0, 2).map(([a, d]) => ["見つける", `「${d.sc}」はAIに任せられそうです（月 ${hrs(a)} 時間）`, "#dv-ai"]),
+    ...op.slice(0, 2).map(x => ["そろえる", `${x.nm}：${x.st}`, "#" + x.id.toLowerCase()]),
+    ...prep.slice(0, 1).map(w => ["渡す", `${w.nm}：${WST[w.sg]}`, "#ax-" + w.id]),
+    ...miss.slice(0, 1).map(x => ["見張る", `基準になかった質問「${x[3]}」`, "#dv-log"]),
+    ...rv.slice(0, 2).map(x => ["見直す", `「${x.d.sc}」${x.why.join(" ・ ")}`, "#" + x.d.id.toLowerCase()])];
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>AIへの引き継ぎ</small><h1>ホーム</h1></div></div></div>
+  <ol class="loop">${st.map(([h, l, n, sub], i) => `<li><a href="#${h}"><span class="ln">${i + 1}</span><b>${l}</b><strong>${n}</strong><small>${esc(sub)}</small></a></li>`).join("")}</ol>
+  ${card("次にやること", `<div class="cb"><ul class="todo">${todo.map(([k, t, h]) => `<li><span class="lk2">${k}</span><a href="${h}">${esc(t)}</a></li>`).join("")}</ul></div>`)}`;
+}
+function vReview(){
+  const xs = rvList();
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>見直す</small><h1>見直す基準</h1></div></div>
+    ${tbl("stack", ["基準","オーナー","理由","次回",""], xs.map(({d, why}) => `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${d.id} ・ ${esc(dDept(d))}</div></td><td>${esc(own(d))}</td><td>${why.map(w => `<div>${esc(w)}</div>`).join("")}</td><td style="white-space:nowrap${ago(nextRv(d)) > 0 ? ";color:var(--red)" : ""}">${nextRv(d)}</td><td style="text-align:right;white-space:nowrap"><button class="btn" data-a="ckok" data-id="${d.id}">このままでよい</button> <button class="btn" data-a="rvis" data-id="${d.id}">決め直す</button></td></tr>`))}
+    ${xs.length ? "" : `<div class="cb sub">ありません</div>`}</div>`;
 }
 const CT = [["新着","新着"],["質問中","確認中"],["登録済み","登録済み"],["対象外","対象外"]];
 function vInbox(){
-  const xs = S.cand.filter(c => c.st === S.ct);
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>判断の管理</small><h1>判断の候補</h1></div><div class="r">${S.src.filter(x => x.st === "接続済み").map(x => ico(x.id)).join("")}</div></div>
+  const xs = S.cand.filter(c => c.st === S.ct), rec = recs();
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>見つける</small><h1>AIに渡す候補</h1></div></div></div>
+  ${card(`AIに任せられそうな判断（${rec.length}）`, tbl("stack", ["判断","任せ方",'<span class="n">件数／月</span>','<span class="n">時間／月</span>',""], rec.map(([a, d]) => { const x = isOf(d.id);
+      return `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${d.id} ・ ${esc(dDept(d))}</div></td><td>${chip(a.mode, modeC(a.mode))}</td><td class="n">${a.n}</td><td class="n">${hrs(a)}</td><td style="text-align:right;white-space:nowrap">${x ? `<a class="btn" href="#${x.id.toLowerCase()}">論点を開く</a>` : `<a class="btn" href="#dv-ai">スキルにする</a>`}</td></tr>`; })))}
+  <div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1 style="font-size:16px">現場で見つかった判断</h1></div><div class="r">${S.src.filter(x => x.st === "接続済み").map(x => ico(x.id)).join("")}</div></div>
     <div class="tabs" role="tablist">${CT.map(([k, l]) => `<button role="tab" aria-selected="${S.ct === k}" data-a="ctab" data-k="${k}">${l}（${S.cand.filter(c => c.st === k).length}）</button>`).join("")}</div>
     ${xs.map(c => { const cf = c.conflict && D(c.conflict), ci = S.iss.find(x => x.cand.includes(c.id));
       return `<div class="cand">${ico(c.src)}<div>
@@ -780,7 +791,7 @@ const isDepts = x => [...new Set(x.ids.map(D).filter(Boolean).map(dDept))].join(
 function isNew(o){ const x = Object.assign({id:"IS-" + String(S.isseq++).padStart(2, "0"), ids:[], cand:[], qs:[], kw:[], st:"新規", dt:md(today())}, o); S.iss.unshift(x); return x; }
 const isRow = x => `<tr><td><a href="#${x.id.toLowerCase()}"><b>${esc(x.nm)}</b></a><div class="sub">${x.id} ・ ${esc(x.dt)}${isDepts(x) ? " ・ " + esc(isDepts(x)) : ""}</div></td><td>${chip(x.kind, kC(x.kind))}</td><td>${esc(x.ow)}</td><td>${chip(x.st, isC(x.st))}</td></tr>`;
 function vIssues(){
-  return `<div class="card"><div class="oh">${OI("#0B827C", "論")}<div><small>判断の管理</small><h1>論点</h1></div><div class="r"><button class="btn pri" data-a="isadd">論点を追加</button></div></div>
+  return `<div class="card"><div class="oh">${OI("#0B827C", "論")}<div><small>そろえる</small><h1>論点</h1></div><div class="r"><button class="btn pri" data-a="isadd">論点を追加</button></div></div>
     <div class="tabs" role="tablist">${[["open","検討中"],["done","決定・スキル化"]].map(([k, l]) => `<button role="tab" aria-selected="${S.ist === k}" data-a="istab" data-k="${k}">${l}（${S.iss.filter(x => (k === "open") === !x.std).length}）</button>`).join("")}</div>
     ${tbl("stack", ["論点","出どころ","オーナー","状態"], S.iss.filter(x => (S.ist === "open") === !x.std).map(isRow))}</div>`;
 }
@@ -814,10 +825,10 @@ function isModal(){
   </div><footer><button class="btn" type="button" data-a="close">キャンセル</button><button class="btn pri" type="submit">追加</button></footer></form></div>`;
   $("i-nm").focus();
 }
-const aiTabs = k => `<div class="tabs" role="tablist">${[["dv-ai","AIスキル化"],["dv-gr","ガードレール"],["dv-log","参照ログ"]].map(([h, l]) => `<a role="tab" href="#${h}" aria-selected="${h === k}">${l}</a>`).join("")}</div>`;
+const aiTabs = k => `<div class="tabs" role="tablist">${[["dv-ai","スキル"],["dv-gr","ガードレール"]].map(([h, l]) => `<a role="tab" href="#${h}" aria-selected="${h === k}">${l}</a>`).join("")}</div>`;
 function vRisk(){
   const rk = risks();
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>判断の管理</small><h1>属人化リスク</h1></div></div></div>
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>AIへの引き継ぎ</small><h1>属人化リスク</h1></div></div></div>
   ${card(`人ごとのリスク（${rk.length}）`, tbl("stack", ["氏名","部署","状態",'<span class="n">判断</span>','<span class="n">1人に依存</span>','<span class="n">うち影響大</span>',"リスク",""], rk.map(r => `<tr><td><b>${esc(r.p.nm)}</b><div class="sub">${esc(r.p.title)}</div></td><td>${esc(r.p.dept)}</td><td>${chip(r.p.st, PST[r.p.st])}</td><td class="n"><a href="#decisions" data-a="dfil" data-k="dep" data-v="${esc(r.f)}">${r.ds.length}</a></td><td class="n">${r.solo.length}</td><td class="n">${r.hi.length}</td><td style="min-width:140px"><div style="display:flex;gap:8px;align-items:center"><span class="rb" style="flex:1"><i style="width:${r.sc}%;background:${rcol(r.sc)}"></i></span><span style="font:600 13px var(--fp)">${r.sc}</span></div></td><td style="white-space:nowrap">${r.p.hid && H(r.p.hid) ? `<a class="btn" href="#${r.p.hid}">引き継ぎを開く</a>` : r.solo.length ? `<button class="btn" data-a="alt" data-f="${esc(r.f)}">代替者を指名</button>` : ""}</td></tr>`)))}`;
 }
 function altModal(f){
@@ -840,9 +851,9 @@ const modeC = m => m === "AIが判断" ? "c-ok" : "c-v";
 const stC = t => t === "稼働中" ? "c-ok" : t === "進行中" ? "c-b" : "";
 function vAi(){
   const xs = S.ai.map(a => [a, D(a.id)]).filter(x => x[1]), tot = Math.round(xs.reduce((t, [a]) => t + hrs(a), 0));
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>判断の管理</small><h1>AIスキル化</h1></div></div>${aiTabs("dv-ai")}
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>渡す</small><h1>スキル</h1></div></div>${aiTabs("dv-ai")}
     <div class="sync" style="border-top:0;border-bottom:1px solid var(--line)"><span>AIに任せられる判断 <b>${xs.length}</b></span><span>月 <b>${tot}</b> 時間</span><span>稼働中 <b>${S.wf.filter(w => w.sg >= 3).length}</b></span></div>
-    <div class="ch"><h2>AIへの引き継ぎ（${S.wf.length}）</h2></div>
+    <div class="ch"><h2>引き継いだスキル（${S.wf.length}）</h2></div>
     ${tbl("stack", ["名前","部署","任せ方",'<span class="n">判断</span>','<span class="n">ガードレール</span>',"ステージ"], S.wf.map(w => { const d = wDs(w)[0], h = H(w.h);
       return `<tr><td><a href="#ax-${w.id}"><b>${esc(w.nm)}</b></a>${h ? `<div class="sub">引き継ぎ：${esc(h.nm)}（${esc(h.kind)}）</div>` : ""}</td><td>${esc(dDept(d))}</td><td>${chip(wMode(w), modeC(wMode(w)))}</td><td class="n">${w.ids.length}</td><td class="n">${wGr(w).length}</td><td>${chip(WST[w.sg], w.sg >= 3 ? "c-ok" : "c-b")}</td></tr>`; }))}
     <div class="ch" style="border-top:1px solid var(--line)"><h2>候補</h2></div>
@@ -881,7 +892,7 @@ function vWf(w){
 }
 function vGr(){
   const on = S.gr.filter(g => g.st === "有効");
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>判断の管理</small><h1>ガードレール</h1></div><div class="r"><button class="btn pri" data-a="gradd" data-w="">新規</button></div></div>${aiTabs("dv-gr")}
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>AIへの引き継ぎ</small><h1>ガードレール</h1></div><div class="r"><button class="btn pri" data-a="gradd" data-w="">新規</button></div></div>${aiTabs("dv-gr")}
     <div class="sync" style="border-top:0;border-bottom:1px solid var(--line)"><span>有効 <b>${on.length}</b></span><span>下書き <b>${S.gr.length - on.length}</b></span><span>発動（30日） <b>${S.gr.reduce((t, g) => t + g.hits, 0)}</b></span></div>
     ${tbl("stack", ["番号","内容","種類","適用先",'<span class="n">発動</span>',"状態",""], S.gr.map(g => `<tr><td style="white-space:nowrap">${g.id}</td><td><b>${esc(g.nm)}</b><div class="sub">${esc(g.base)}</div></td><td>${chip(g.kind, GK[g.kind])}</td><td>${g.sc.includes("*") ? "すべてのスキル" : g.sc.map(W).filter(Boolean).map(w => `<a href="#ax-${w.id}">${esc(w.nm)}</a>`).join("<br>") || `<span class="sub">—</span>`}</td><td class="n">${g.hits}</td><td>${chip(g.st, g.st === "有効" ? "c-ok" : "")}</td><td><button class="btn" data-a="grtog" data-id="${g.id}">${g.st === "有効" ? "止める" : "有効にする"}</button></td></tr>`))}</div>`;
 }
@@ -934,10 +945,10 @@ function vLog(){
   const tot = Object.values(S.ref).reduce((a, b) => a + b, 0), L = S.log, found = L.filter(x => x[4] !== "台帳になし").length;
   const top = Object.entries(S.ref).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id, n]) => [D(id), n]).filter(x => x[0]);
   const miss = L.filter(x => x[4] === "台帳になし");
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>判断の管理</small><h1>AIの参照</h1></div><div class="r"><a class="btn pri" href="#dv-chat">AIアシスタントで試す</a></div></div>${aiTabs("dv-log")}</div>
-  <div class="kpi"><div class="card"><span>参照（30日）</span><b>${tot}</b></div><div class="card"><span>判断が見つかった</span><b>${Math.round(found / L.length * 100)}%</b></div><div class="card"><span>台帳になかった</span><b class="r">${miss.length}</b></div><div class="card"><span>人に回した</span><b>${L.filter(x => x[4] === "人に回した").length}</b></div></div>
-  <div class="g2">${card("よく参照される判断", tbl("stack", ["判断",'<span class="n">参照</span>',"見直し","オーナー"], top.map(([d, n]) => `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${d.id} ・ ${esc(dDept(d))}</div></td><td class="n">${n}</td><td>${stale(d) ? chip("必要", "c-due") : chip(d.ck, "")}</td><td>${esc(own(d))}</td></tr>`)))}
-    ${card(`台帳になかった質問（${miss.length}）`, `<div class="cb"><ul class="dcl">${miss.map(x => `<li><span style="display:inline-flex;gap:8px;align-items:center">${ico(x[1])}<b>${esc(x[3])}</b></span><small><span>${esc(x[2])}</span><span>${esc(x[0])}</span>${/IS-\d+/.test(x[6]) ? `<a href="#${x[6].match(/IS-\d+/)[0].toLowerCase()}">${chip(x[6], "c-b")}</a>` : ""}</small></li>`).join("")}</ul></div>`, `<a href="#dv-issues">論点</a>`)}</div>
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>見張る</small><h1>AIの回答</h1></div><div class="r"><a class="btn pri" href="#dv-chat">AIアシスタントで試す</a></div></div></div>
+  <div class="kpi"><div class="card"><span>参照（30日）</span><b>${tot}</b></div><div class="card"><span>基準が見つかった</span><b>${Math.round(found / L.length * 100)}%</b></div><div class="card"><span>基準になかった</span><b class="r">${miss.length}</b></div><div class="card"><span>人に回した</span><b>${L.filter(x => x[4] === "人に回した").length}</b></div></div>
+  <div class="g2">${card("よく参照される基準", tbl("stack", ["判断",'<span class="n">参照</span>',"見直し","オーナー"], top.map(([d, n]) => `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${d.id} ・ ${esc(dDept(d))}</div></td><td class="n">${n}</td><td>${stale(d) ? chip("必要", "c-due") : chip(d.ck, "")}</td><td>${esc(own(d))}</td></tr>`)))}
+    ${card(`基準になかった質問（${miss.length}）`, `<div class="cb"><ul class="dcl">${miss.map(x => `<li><span style="display:inline-flex;gap:8px;align-items:center">${ico(x[1])}<b>${esc(x[3])}</b></span><small><span>${esc(x[2])}</span><span>${esc(x[0])}</span>${/IS-\d+/.test(x[6]) ? `<a href="#${x[6].match(/IS-\d+/)[0].toLowerCase()}">${chip(x[6], "c-b")}</a>` : ""}</small></li>`).join("")}</ul></div>`, `<a href="#dv-issues">論点</a>`)}</div>
   ${card(`ログ（${L.length}）`, tbl("stack", ["日時","アシスタント","利用者","質問","結果","判断"], L.map(x => { const d = x[5] && D(x[5]);
     return `<tr><td style="white-space:nowrap">${esc(x[0])}</td><td><span style="display:inline-flex;gap:6px;align-items:center">${ico(x[1])}<span class="sub">${esc(SI[x[1]].nm)}</span></span></td><td style="white-space:nowrap">${esc(x[2])}</td><td>${esc(x[3])}</td><td>${chip(x[4], LKC[x[4]])}</td><td>${d ? `<a href="#${d.id.toLowerCase()}">${d.id}</a>` : ""}${x[6] ? `<div class="sub">${esc(x[6])}</div>` : ""}</td></tr>`; })))}`;
 }
@@ -1078,7 +1089,8 @@ function route(){
   if (r === "dv-risk") return [vRisk, "dvr"];
   if (r === "dv-ai") return [vAi, "dva"];
   if (r === "dv-gr") return [vGr, "dva"];
-  if (r === "dv-log") return [vLog, "dva"];
+  if (r === "dv-log") return [vLog, "dvw"];
+  if (r === "dv-review") return [vReview, "dvv"];
   if (r === "dv-chat") return [vChat, "dva"];
   if (r === "dv-issues") return [vIssues, "dvs"];
   if ((m = r.match(/^is-(\d{2})$/)) && IS("IS-" + m[1])) return [() => vIssue(IS("IS-" + m[1])), "dvs"];
@@ -1135,6 +1147,7 @@ document.addEventListener("click", e => {
   if (k === "is2ai") { const x = IS(b.dataset.id), d = D(x.std), w = {id:"a" + (S.wf.length + 1), nm:d.sc, ids:[d.id], sg:0, h:"", test:{n:24, ok:22, hand:2, miss:[]}}; S.wf.push(w); x.wf = w.id; x.st = "スキル化"; location.hash = "ax-" + w.id; }
   if (k === "cskip") { S.cand.find(c => c.id === b.dataset.id).st = "対象外"; render(); toast("対象外にしました"); }
   if (k === "cask") confModal(b.dataset.id);
+  if (k === "rvis") { const d = D(b.dataset.id), x = isOf(d.id) || isNew({nm:d.sc, kind:"見直し", ids:[d.id], ow:own(d)}); location.hash = x.id.toLowerCase(); }
   if (k === "ckok") { const d = D(b.dataset.id); d.ck = today(); render(); toast(`${d.id} を確認済みにしました`); }
   if (k === "dview") { e.preventDefault(); S.df = {}; S.dv = b.dataset.v; S.dq = ""; location.hash = "decisions"; }
   if (k === "wfnew") { const d = D(b.dataset.id), w = {id:"a" + (S.wf.length + 1), nm:d.sc, ids:[d.id], sg:0, h:d.h || "", test:{n:24, ok:22, hand:2, miss:[]}}; S.wf.push(w); location.hash = "ax-" + w.id; }
