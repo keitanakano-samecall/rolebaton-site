@@ -994,7 +994,7 @@ function vDoc(h, one){
   if (one) body = unit(one);
   else if (acs.length) body = acs.map(ac => acHead(ac) + acUs(h, ac).map(unit).join("")).join("") + us.filter(u => !u.ac).map(unit).join("");
   else body = us.map(unit).join("");
-  const tabs = `<div class="dtabs" role="tablist" aria-label="引き継ぎ書の範囲"><a role="tab" href="#doc-${h.id}" aria-selected="${!one}">すべて<span>${us.length}</span></a>${us.map(u => `<a role="tab" href="#u-${h.id}-${u.id}" aria-selected="${one === u}"><i class="${u.k === "定型" ? "k1" : "k2"}"></i>${esc(u.nm)}</a>`).join("")}</div>`;
+  const tabs = `<div class="dsel"><select class="in" aria-label="引き継ぎ書の範囲" onchange="location.hash=this.value"><option value="#doc-${h.id}"${one ? "" : " selected"}>すべての業務（${us.length}）</option>${us.map(u => `<option value="#u-${h.id}-${u.id}"${one === u ? " selected" : ""}>${esc(u.nm)}</option>`).join("")}</select></div>`;
   const title = one ? one.nm : h.nm;
   return `<div class="bc"><a href="#docs">引き継ぎ書</a><span>›</span><a href="#${h.id}">${esc(h.nm)}</a>${one ? `<span>›</span><span>${esc(one.nm)}</span>` : ""}</div>
   <div class="card"><div class="oh">${OI("var(--blue)", one ? (one.k === "定型" ? "定" : "PJ") : "書")}<div><small>引き継ぎ書${one ? ` ・ ${esc(h.nm)}` : ""}</small><h1>${esc(title)}</h1></div><div class="r">${chip(st, c)}<button class="btn" data-a="dshare">リンクをコピー</button>${one ? `<button class="btn" data-a="pdf">PDF出力</button>` : ""}<button class="btn${one ? "" : ""}" data-a="pdfall" ${org ? "disabled" : ""}>一括PDF出力</button><button class="btn pri" data-a="dreq" ${h.done || h.req ? "disabled" : ""}>${h.req ? "確認を依頼済み" : "後任に確認を依頼"}</button></div></div>${tabs}</div>

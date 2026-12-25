@@ -168,3 +168,25 @@ ol.tl{display:block;min-height:0}
 .dtabs a[aria-selected=true] i.k1{background:#8FB3D9}.dtabs a[aria-selected=true] i.k2{background:#fff}
 .doc h2.sec{scroll-margin-top:84px}
 .dsec.d1{padding-top:24px}
+
+/* 引き継ぎ書：範囲の選択と、紙面の中の枠をなくす */
+.dsel{padding:0 20px 16px}.dsel .in{width:auto;min-width:260px;max-width:100%}
+.doc .card{border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+.doc .card .ch{padding:0 0 10px;border-bottom:2px solid #15181E;min-height:0}
+.doc .card .cb{padding:14px 0 0}
+.doc .card table th{background:transparent}
+.doc .card th:first-child,.doc .card td:first-child{padding-left:0}
+.doc .card th:last-child,.doc .card td:last-child{padding-right:0}
+.doc .card tbody tr:hover{background:transparent}
+.doc .g2{gap:20px 40px}
+.doc .stk{gap:32px}
+.doc .card{margin-top:32px}.doc .card:first-child,.doc .g2>*,.doc .stk>*{margin-top:0}
+.doc .inc{border:0;border-radius:0}
+.doc .inc .ih{background:transparent;padding:0 0 6px}
+.doc .inc .dl{padding:0}
+.doc .inc+.inc{margin-top:20px;padding-top:20px;border-top:1px solid #E3E6EA}
+.doc .cau{gap:0}
+.doc .cau li{border:0;border-radius:0;background:transparent;padding:10px 0;border-top:1px solid #E3E6EA}
+.doc .cau li:first-child{border-top:0;padding-top:0}
+.doc .map{border:0;border-radius:12px}
+.doc .stk:not(:first-child),.doc .g2:not(:first-child){margin-top:32px}

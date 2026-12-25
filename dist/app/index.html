@@ -459,6 +459,28 @@ ol.tl{display:block;min-height:0}
 .dtabs a[aria-selected=true] i.k1{background:#8FB3D9}.dtabs a[aria-selected=true] i.k2{background:#fff}
 .doc h2.sec{scroll-margin-top:84px}
 .dsec.d1{padding-top:24px}
+
+/* 引き継ぎ書：範囲の選択と、紙面の中の枠をなくす */
+.dsel{padding:0 20px 16px}.dsel .in{width:auto;min-width:260px;max-width:100%}
+.doc .card{border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+.doc .card .ch{padding:0 0 10px;border-bottom:2px solid #15181E;min-height:0}
+.doc .card .cb{padding:14px 0 0}
+.doc .card table th{background:transparent}
+.doc .card th:first-child,.doc .card td:first-child{padding-left:0}
+.doc .card th:last-child,.doc .card td:last-child{padding-right:0}
+.doc .card tbody tr:hover{background:transparent}
+.doc .g2{gap:20px 40px}
+.doc .stk{gap:32px}
+.doc .card{margin-top:32px}.doc .card:first-child,.doc .g2>*,.doc .stk>*{margin-top:0}
+.doc .inc{border:0;border-radius:0}
+.doc .inc .ih{background:transparent;padding:0 0 6px}
+.doc .inc .dl{padding:0}
+.doc .inc+.inc{margin-top:20px;padding-top:20px;border-top:1px solid #E3E6EA}
+.doc .cau{gap:0}
+.doc .cau li{border:0;border-radius:0;background:transparent;padding:10px 0;border-top:1px solid #E3E6EA}
+.doc .cau li:first-child{border-top:0;padding-top:0}
+.doc .map{border:0;border-radius:12px}
+.doc .stk:not(:first-child),.doc .g2:not(:first-child){margin-top:32px}
 </style>
 </head>
 <body>
@@ -1184,7 +1206,7 @@ function vDoc(h, one){
   if (one) body = unit(one);
   else if (acs.length) body = acs.map(ac => acHead(ac) + acUs(h, ac).map(unit).join("")).join("") + us.filter(u => !u.ac).map(unit).join("");
   else body = us.map(unit).join("");
-  const tabs = `<div class="dtabs" role="tablist" aria-label="引き継ぎ書の範囲"><a role="tab" href="#doc-${h.id}" aria-selected="${!one}">すべて<span>${us.length}</span></a>${us.map(u => `<a role="tab" href="#u-${h.id}-${u.id}" aria-selected="${one === u}"><i class="${u.k === "定型" ? "k1" : "k2"}"></i>${esc(u.nm)}</a>`).join("")}</div>`;
+  const tabs = `<div class="dsel"><select class="in" aria-label="引き継ぎ書の範囲" onchange="location.hash=this.value"><option value="#doc-${h.id}"${one ? "" : " selected"}>すべての業務（${us.length}）</option>${us.map(u => `<option value="#u-${h.id}-${u.id}"${one === u ? " selected" : ""}>${esc(u.nm)}</option>`).join("")}</select></div>`;
   const title = one ? one.nm : h.nm;
   return `<div class="bc"><a href="#docs">引き継ぎ書</a><span>›</span><a href="#${h.id}">${esc(h.nm)}</a>${one ? `<span>›</span><span>${esc(one.nm)}</span>` : ""}</div>
   <div class="card"><div class="oh">${OI("var(--blue)", one ? (one.k === "定型" ? "定" : "PJ") : "書")}<div><small>引き継ぎ書${one ? ` ・ ${esc(h.nm)}` : ""}</small><h1>${esc(title)}</h1></div><div class="r">${chip(st, c)}<button class="btn" data-a="dshare">リンクをコピー</button>${one ? `<button class="btn" data-a="pdf">PDF出力</button>` : ""}<button class="btn${one ? "" : ""}" data-a="pdfall" ${org ? "disabled" : ""}>一括PDF出力</button><button class="btn pri" data-a="dreq" ${h.done || h.req ? "disabled" : ""}>${h.req ? "確認を依頼済み" : "後任に確認を依頼"}</button></div></div>${tabs}</div>
