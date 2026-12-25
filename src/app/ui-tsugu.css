@@ -6,18 +6,27 @@ body{background:radial-gradient(120% 60% at 50% -10%,#E6EEF6 0%,rgba(230,238,246
 .ib[aria-pressed=true]{background:#fff;color:#2D5B88;box-shadow:0 1px 2px rgba(21,24,30,.06)}
 .req{font-size:13px;color:#6B7079}
 /* キャラクターの動き */
-.tg-float{animation:tgf 3.2s ease-in-out infinite}
-.tg-back{animation:tgb 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes tgb{50%{transform:rotate(-4deg) translateY(1px)}}
-.tg.talk .tg-front{animation:tgt .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes tgt{to{transform:translateY(-2.5px) rotate(1.5deg)}}
+.tg-float{animation:tgf 3.4s ease-in-out infinite}
+.tg-back{animation:tgb 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes tgb{50%{transform:rotate(-3deg)}}
+.tg-led{animation:tgl 2.4s ease-in-out infinite}@keyframes tgl{50%{opacity:.25}}
+.tg-eye{transform-box:fill-box;transform-origin:center;animation:tgscan 4s ease-in-out infinite}
+@keyframes tgscan{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(-5px)}60%{transform:translateX(5px)}80%{transform:translateX(5px)}}
+.tg.talk .tg-eye{animation:tgtalk .32s ease-in-out infinite alternate}
+@keyframes tgtalk{from{transform:scaleX(1)}to{transform:scaleX(.55) scaleY(1.25)}}
 .tg.talk>svg{animation:none}
+.tg-f-listen .tg-eye,.qh .tg-eye{animation:tgbreath 2.4s ease-in-out infinite}
+@keyframes tgbreath{50%{opacity:.6}}
+.tg-f-think .tg-eye{animation:none}
+.tg-f-spark .tg-eye,.tg-f-happy .tg-eye{animation:tghop 1.2s ease-in-out infinite}
+@keyframes tghop{50%{transform:translateY(-2px)}}
 .tg-wave .tg-front{animation:tgw 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes tgw{50%{transform:rotate(6deg)}}
-.tg-baton .tg-back{animation:tgp 2.4s ease-in-out infinite}
-@keyframes tgp{0%,100%{transform:none}50%{transform:translateX(-3px) rotate(-6deg)}}
-.tg-mouth{transform-box:fill-box;transform-origin:center}
+@keyframes tgw{50%{transform:rotate(5deg)}}
+.tg-baton .tg-back{animation:tgp 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes tgp{50%{transform:translateX(-3px) rotate(-6deg)}}
 .tg-dots circle{animation:tga 1.2s ease-in-out infinite}.tg-dots circle+circle{animation-delay:.3s}
+@keyframes tga{50%{opacity:.35}}
+.qh .tg{background:#EEF1F5}
 /* 最初の画面 */
 .hero{gap:22px}
 .hero .say{border:1px solid #ECEEF1;border-radius:24px;padding:20px 22px;box-shadow:0 1px 2px rgba(21,24,30,.04),0 12px 32px rgba(21,24,30,.07)}
