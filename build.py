@@ -147,7 +147,7 @@ spot = common(spot)
 spot = sub1(spot, "{{WORKFLOW}}", open(os.path.join(SRC, "workflow.html")).read())
 spot = sub1(spot, "{{HDOC}}", open(os.path.join(SRC, "hdoc.html")).read().replace("{{HDX_TOP}}", "72px").replace("{{HDX_IMG}}", "/handover-doc.jpg"))
 spot = sub1(spot, "<head>\n", "<head>\n" + head_meta(
-    "急ぎの引き継ぎ（スポット）｜Rolebaton",
+    "tsugu｜AI引き継ぎサービス ― 引き継ぎ書に書けないことまで、引き継ぐ。",
     "退職・担当替えする前任者1名分から、最短5営業日で。担当していた取引先ごとに、約束と判断をまとめた引き継ぎ書をお渡しします。10万円〜／前任者1名分。",
     "/spot") + "\n")
 spot = sub1(spot, '<a class="btn" href="#contact">スポットで依頼する</a>', '<a class="btn" href="/contact?type=spot">スポットで依頼する</a>')
@@ -160,7 +160,7 @@ if "mailto:" in spot or "index.html" in spot:
 sc = open(os.path.join(SRC, "samecall.html")).read()
 sc = common(sc)
 sc = sub1(sc, "<head>\n", "<head>\n" + head_meta(
-    "判断基準の管理｜AIの答えも、人の答えも、ひとつの基準に。",
+    "Samecall｜判断ナレッジ管理 ― AIの答えも、人の答えも、ひとつの基準に。",
     "人とAIのやり取りから判断を集め、食い違いを一つの基準に。決めた人と理由つきの判断台帳で、AIも人も同じ答えを返し、外れた回答は顧客に届く前に止めます。",
     "/samecall") + "\n")
 if "mailto:" in sc or "index.html" in sc:
@@ -375,11 +375,11 @@ PALETTE = {"#032D60": "#15181E", "#0176D3": "#2D5B88", "#014486": "#1F4469", "#E
 
 def brand(text, name):
     """Rolebaton の表記をすべて Samecall に。ロゴは会社ロゴ、色は Samecall の配色"""
-    label = {"spot.html": "引き継ぎ支援", "samecall.html": "判断基準の管理", "scenes.html": "活用シーン"}.get(name, "サービス紹介")
+    label = {"spot.html": "tsugu", "samecall.html": "Samecall", "scenes.html": "活用シーン"}.get(name, "サービス紹介")
     logo = re.compile(r'<a class="logo" href="([^"]*)"><svg.*?</svg>Rolebaton</a>', re.S)
     text = logo.sub(lambda m: f'<a class="logo sl" href="{m.group(1)}">{label}</a>', text, count=1)
     text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a><p class="ftag">人に残すのは、決めることだけ。</p>', text)
-    text = text.replace("「Rolebaton」の企画・開発・提供", "判断基準管理SaaS「Samecall」の開発・提供<br>引き継ぎ書の作成支援")
+    text = text.replace("「Rolebaton」の企画・開発・提供", "判断ナレッジ管理「Samecall」の開発・提供<br>AI引き継ぎサービス「tsugu」の開発・提供")
     text = text.replace("Rolebaton", "Samecall")
     for a, z in PALETTE.items():
         text = re.sub(a, z, text, flags=re.I)
@@ -398,7 +398,7 @@ def corp(text):
 # フッターの列は会社サイト（samecall-site）と同じ並び
 FOOT_COLS = (f'<div><h4>会社</h4><ul><li><a href="{G}/#solution">ソリューション</a></li><li><a href="{G}/#company">会社概要</a></li>'
              f'<li><a href="{G}/mission">ミッション・ビジョン</a></li><li><a href="{G}/news">お知らせ</a></li><li><a href="{G}/careers">採用</a></li></ul></div>\n'
-             '<div><h4>ソリューション</h4><ul><li><a href="/samecall">判断基準の管理</a></li><li><a href="/spot">引き継ぎ支援</a></li><li><a href="/scenes">活用シーン</a></li></ul></div>\n'
+             '<div><h4>ソリューション</h4><ul><li><a href="/samecall">Samecall（判断ナレッジ管理）</a></li><li><a href="/spot">tsugu（AI引き継ぎ）</a></li><li><a href="/scenes">活用シーン</a></li></ul></div>\n'
              '<div><h4>お問い合わせ</h4><ul><li><a href="/contact?type=doc">資料請求</a></li><li><a href="/contact">お問い合わせ</a></li><li><a href="/privacy">個人情報の取り扱い</a></li></ul></div>\n')
 
 
