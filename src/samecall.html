@@ -786,24 +786,34 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 </div></section>
 
 <section class="sec" id="flow"><div class="w">
-  <div class="ttl"><h2>導入の流れ</h2></div>
+  <div class="ttl"><h2>有償PoCの進め方</h2><p class="sc-ld">1部署・6週間で、判断をそろえてAIに渡すところまでを実際の業務で試し、効果を前後で比べます。</p></div>
   <ol class="stp">
-    <li><small>STEP 1</small><b>お問い合わせ</b><span>課題と対象の業務をお聞きします</span></li>
-    <li><small>STEP 2</small><b>範囲の決定</b><span>読み取るツールと部署を決めます</span></li>
-    <li><small>STEP 3</small><b>連携・取り込み</b><span>最短5営業日で、最初の判断台帳と食い違いの一覧をお渡し</span></li>
-    <li><small>STEP 4</small><b>運用開始</b><span>定例で基準とAIに任せる範囲を見直します</span></li>
+    <li><small>STEP 1 ・ 第1週</small><b>測って、決める</b><span>対象の業務と論点を決め、いまの確認工数と食い違いの件数を測ります</span></li>
+    <li><small>STEP 2 ・ 第2〜3週</small><b>見つけて、そろえる</b><span>過去のやり取りから食い違いと1人に偏った判断を洗い出し、決める人が基準を確定します</span></li>
+    <li><small>STEP 3 ・ 第4〜5週</small><b>渡して、見張る</b><span>任せる範囲と止める条件を決めてAIに渡し、送信前チェックを実際の業務で動かします</span></li>
+    <li><small>STEP 4 ・ 第6週</small><b>比べて、判断する</b><span>前後比較のレポートをもとに、本導入するかを一緒に判断します</span></li>
   </ol>
 </div></section>
 
-<section class="sec ap" id="price"><div class="w">
+<section class="sec ap" id="measure"><div class="w">
+  <div class="ttl"><h2>PoCで測ること</h2><p class="sc-ld">AIの利用量ではなく、見直しと食い違いがどれだけ減ったかで効果を示します。</p></div>
+  <div class="fx">
+    <div><b>確認工数</b><span>AIや担当者の回答を、人が見直している時間（1件あたり）</span></div>
+    <div><b>食い違いの件数</b><span>同じ論点で答えが割れた件数と、送信前に止めた件数</span></div>
+    <div><b>AIに任せられる範囲</b><span>判断台帳に基準がある論点の割合</span></div>
+    <div><b>判断の残り方</b><span>決めた人・理由・見直し期限が残っている論点の数</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="price"><div class="w">
   <div class="ttl"><h2>料金</h2></div>
   <div class="plans">
-    <div class="plan"><h3>有償PoC</h3><p class="pz">お見積り<small>／1部署から</small></p><ul class="gets"><li><b>1部署分のやり取りを取り込み</b></li><li><b>最初の判断台帳と食い違いの一覧</b></li><li><b>本導入の判断に使える効果のレポート</b></li></ul><a class="lk" href="/contact?type=poc">PoCを相談する</a></div>
+    <div class="plan"><h3>有償PoC</h3><p class="pz">お見積り<small>／1部署・6週間</small></p><ul class="gets"><li><b>食い違いの一覧と、最初の判断台帳</b></li><li><b>AIに任せる範囲と止める条件</b></li><li><b>確認工数・食い違い件数の前後比較レポート</b></li></ul><a class="lk" href="/contact?type=poc">PoCを相談する</a></div>
     <div class="plan c"><h3>継続</h3><p class="pz">月額<small>／お見積り</small></p><ul class="gets"><li><b>判断台帳と食い違いの検出</b></li><li><b>送信前チェック・見直し期限</b></li><li><b>AI連携・ガードレール</b></li></ul></div>
   </div>
 </div></section>
 
-<section class="sec" id="faq"><div class="w">
+<section class="sec ap" id="faq"><div class="w">
   <div class="ttl"><h2>よくある質問</h2></div>
   <div class="faq">
     <details><summary>どのデータを読み取りますか？</summary><p>お客様が指定したSlackのチャンネル、メール、CRM、ドライブのフォルダだけを読み取ります。</p></details>
@@ -811,7 +821,7 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
     <details><summary>いま使っているAIはそのまま使えますか？</summary><p>使えるようにします。Claude・ChatGPT・Microsoft Copilotから判断台帳を参照する連携を準備中です。</p></details>
     <details><summary>基準は誰が決めるのですか？</summary><p>お客様の決める人が決めます。Samecallは食い違いを見つけて決める人に届け、決まった内容を理由と一緒に残します。</p></details>
     <details><summary>Salesforce以外のCRMでも使えますか？</summary><p>ご相談ください。</p></details>
-    <details><summary>PoCは無料ですか？</summary><p>SamecallのPoCは有償です。対象の部署・ツール・期間をうかがい、お見積りします。</p></details>
+    <details><summary>PoCは無料ですか？</summary><p>SamecallのPoCは有償です。1部署・6週間を基本に、対象の業務とツールをうかがってお見積りします。</p></details><details><summary>PoCで、こちらの負担はどのくらいですか？</summary><p>責任者の方は週30分の定例、決める人は週2回・30分ほどの確認です。ほかに、対象ツールの閲覧権限の設定（またはやり取りのエクスポート）をお願いします。現場の方の業務は変わりません。</p></details><details><summary>PoCのあと、どう判断すればいいですか？</summary><p>第1週に測った確認工数と食い違いの件数を、第6週と比べたレポートをお渡しします。その数字をもとに、本導入するか・どの部署に広げるかを一緒に判断します。</p></details>
     <details><summary>tsuguとは何が違いますか？</summary><p>tsuguは、前任者1名分の引き継ぎ書を最短5営業日でお渡しするスポットのサービスです。Samecallは、日々の判断を台帳にためて、人とAIの答えをそろえ続けるSaaSです。</p></details>
   </div>
 </div></section>
