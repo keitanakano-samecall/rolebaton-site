@@ -112,7 +112,6 @@ BGB = '<div class="bgb" aria-hidden="true"><i></i><i></i></div>'
 
 
 def theme(s):
-    s = sub1(s, "family=Poppins:wght@600;700", "family=Inter+Tight:wght@500;600;700")
     s = re.sub(r'<svg class="land".*?</svg>', "", s, flags=re.S)
     s = sub1(s, "</style>", THEME_CSS + "</style>")
     for tag in ('<section class="hero">', '<section class="sh">', '<section class="cta" id="contact">'):

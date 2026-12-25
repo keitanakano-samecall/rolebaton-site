@@ -81,3 +81,9 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
 /* 製品名の横の分類（例：Samecall 判断ナレッジ管理） */
 .pcat{display:inline-block;margin-left:.55em;font-size:.56em;font-weight:600;letter-spacing:.04em;color:#5B6270;vertical-align:.12em}
+
+/* 書体：Inter＋Noto Sans JP。見出しと太字を一段細くして、モダンに */
+:root{--fh:"Inter","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;--fp:"Inter Tight","Inter","Noto Sans JP",sans-serif}
+body{font-family:var(--fh);font-feature-settings:"palt" 0}
+h1,h2,h3{font-weight:600!important;letter-spacing:.01em}
+b,strong,h4,h5,h6,summary,th{font-weight:600!important}

@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Inter+Tight:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
 <style>
 /* LAYOUT  v1 の明るい企業サイトを継承。中心に「判断レコード」という共通基盤を置き、その上に3つのモジュールが載る積み木の構図
    COLOUR  navy 文字 / blue 操作 / モジュール色: Story=blue, Skill=teal, AI=violet / baton orange は一度だけ
@@ -768,6 +768,12 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
 /* 製品名の横の分類（例：Samecall 判断ナレッジ管理） */
 .pcat{display:inline-block;margin-left:.55em;font-size:.56em;font-weight:600;letter-spacing:.04em;color:#5B6270;vertical-align:.12em}
+
+/* 書体：Inter＋Noto Sans JP。見出しと太字を一段細くして、モダンに */
+:root{--fh:"Inter","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;--fp:"Inter Tight","Inter","Noto Sans JP",sans-serif}
+body{font-family:var(--fh);font-feature-settings:"palt" 0}
+h1,h2,h3{font-weight:600!important;letter-spacing:.01em}
+b,strong,h4,h5,h6,summary,th{font-weight:600!important}
 .hd{display:none!important}</style>
 <script>(()=>{const h=document.querySelector(".gx");if(!h)return;const its=[...h.querySelectorAll(".gx-it")],bg=h.querySelector(".gx-bg"),mq=matchMedia("(min-width:901px)");let t;
 const set=(it,o)=>{it.classList.toggle("open",o);it.querySelector(".gx-tg").setAttribute("aria-expanded",o)};
