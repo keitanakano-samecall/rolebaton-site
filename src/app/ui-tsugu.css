@@ -1,0 +1,61 @@
+/* tsugu 回答画面 */
+:root{--bg:#F5F6F8;--ink:#15181E;--navy:#15181E;--sub:#6B7079;--line:#E7E9EC;--blue:#2D5B88;--sky:#EAF0F6;--fr:var(--fh)}
+body{background:radial-gradient(120% 60% at 50% -10%,#E6EEF6 0%,rgba(230,238,246,0) 60%),#F5F6F8;font-size:15.5px}
+.top{min-height:60px}.top .lg svg{height:17px!important;width:auto}
+.ib{width:40px;height:40px;border-radius:12px;color:#15181E}.ib:hover{background:rgba(21,24,30,.05)}
+.ib[aria-pressed=true]{background:#fff;color:#2D5B88;box-shadow:0 1px 2px rgba(21,24,30,.06)}
+.req{font-size:13px;color:#6B7079}
+/* キャラクターの動き */
+.tg-float{animation:tgf 3.2s ease-in-out infinite}
+.tg-back{animation:tgb 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes tgb{50%{transform:rotate(-4deg) translateY(1px)}}
+.tg.talk .tg-front{animation:tgt .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes tgt{to{transform:translateY(-2.5px) rotate(1.5deg)}}
+.tg.talk>svg{animation:none}
+.tg-wave .tg-front{animation:tgw 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes tgw{50%{transform:rotate(6deg)}}
+.tg-baton .tg-back{animation:tgp 2.4s ease-in-out infinite}
+@keyframes tgp{0%,100%{transform:none}50%{transform:translateX(-3px) rotate(-6deg)}}
+.tg-mouth{transform-box:fill-box;transform-origin:center}
+.tg-dots circle{animation:tga 1.2s ease-in-out infinite}.tg-dots circle+circle{animation-delay:.3s}
+/* 最初の画面 */
+.hero{gap:22px}
+.hero .say{border:1px solid #ECEEF1;border-radius:24px;padding:20px 22px;box-shadow:0 1px 2px rgba(21,24,30,.04),0 12px 32px rgba(21,24,30,.07)}
+.hero .say::before{display:none}
+.say p{font:600 17px/1.85 var(--fh);color:#15181E;letter-spacing:.01em}
+.meta{gap:8px}.meta span{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #ECEEF1;font-size:13px;color:#6B7079}.meta b{color:#15181E;font-weight:600}
+/* 進み具合 */
+.seg{display:flex;gap:4px;margin:2px 0 16px}
+.seg i{flex:1;height:4px;border-radius:99px;background:#E3E6EA;transition:background .3s}
+.seg i.d{background:#2D5B88}.seg i.c{background:#8FB3D9}
+/* 質問 */
+.qc{border:1px solid #ECEEF1;border-radius:24px;padding:18px 20px 20px;box-shadow:0 1px 2px rgba(21,24,30,.04),0 12px 32px rgba(21,24,30,.07)}
+.qh{gap:12px}.qh .tg{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#EEF3F8}.qh .tg svg{width:38px;height:38px}
+.qh b{font:700 15px var(--fp);color:#15181E}.qh small{font-size:12px;color:#6B7079}
+.qn{margin-left:auto;font:600 12px var(--fp);color:#6B7079;padding:4px 10px;border-radius:999px;background:#F3F5F8}
+.qt{margin-top:14px;font:700 19px/1.7 var(--fh);color:#15181E;letter-spacing:.01em}
+.qt.typing::after{background:#2D5B88}
+.mine{border-radius:18px 18px 6px 18px;background:#EAF0F6;color:#15181E;font-size:14.5px;padding:10px 16px}
+textarea{min-height:120px;border:1px solid #DDE1E6;border-radius:18px;padding:14px 16px;font-size:16px;box-shadow:0 1px 2px rgba(21,24,30,.04)}
+textarea:hover{border-color:#C9CFD6}
+textarea:focus{border-color:#2D5B88;box-shadow:0 0 0 4px rgba(45,91,136,.16)}
+textarea::placeholder{color:#9AA0A8}
+.mic{gap:14px}
+.mic button{width:60px;height:60px;background:#2D5B88;box-shadow:0 0 0 6px rgba(45,91,136,.12),0 8px 20px rgba(45,91,136,.28)}
+.mic button:hover{background:#1F4469}
+.mic button[aria-pressed=true]{background:#B42318;box-shadow:none}
+.mic span{font-size:13.5px;color:#6B7079}
+/* ボタン */
+.btn{min-height:52px;border-radius:999px;border-color:#DDE1E6;font-weight:600;font-size:15.5px;color:#15181E;box-shadow:0 1px 2px rgba(21,24,30,.05)}
+.btn:hover{background:#F3F5F8}
+.pri{background:#15181E;border-color:#15181E;color:#fff;box-shadow:0 6px 16px rgba(21,24,30,.18)}
+.pri:hover{background:#2B2F37}
+.pri:disabled{opacity:.35;box-shadow:none}
+/* まとめ */
+h1{font:700 22px/1.45 var(--fh);color:#15181E}
+.pg{border-color:#ECEEF1;border-radius:18px;padding:14px 16px}
+.pg h3{font-size:13px;font-weight:600;color:#6B7079}
+.pt{border-top-color:#F0F2F4}
+.chip{border-radius:999px;font-weight:600;font-size:12px;background:#EAF0F6;color:#2D5B88}
+.chip.or{background:#15181E;color:#fff}
+.pt .ib{width:36px;height:36px;border-radius:10px}

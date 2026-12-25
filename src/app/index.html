@@ -279,48 +279,29 @@ button.br:hover{background:var(--head)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="data.js"></script>
 <script>
-/* tsugu: yuru robot interviewer. TG({size, face, pose, head}) -> svg string */
+/* tsugu：2本のバトン（Samecall の ll から）。TG({size, face, pose, head, cls}) -> svg */
 const TG = (() => {
-  let n = 0;
-  const C = {body:"#F5FAFF", line:"#BCD2EA", belly:"#D6ECFF", navy:"#14213D", band:"#1F5EFF", band2:"#5B8CFF", glow:"#6FD3FF", or:"#F0A030", blush:"#FFB48C"};
-  const dots = (dx = 0, dy = 0) => `<circle cx="${49 + dx}" cy="${61 + dy}" r="4.6" fill="${C.glow}"/><circle cx="${71 + dx}" cy="${61 + dy}" r="4.6" fill="${C.glow}"/><circle cx="${50.4 + dx}" cy="${59.6 + dy}" r="1.5" fill="#fff"/><circle cx="${72.4 + dx}" cy="${59.6 + dy}" r="1.5" fill="#fff"/>`;
+  const C = {front:"#2D5B88", back:"#BFD3E6", ink:"#15181E", face:"#FFFFFF", glow:"#8FB3D9"};
+  const eyes = (dx = 0, dy = 0, r = 3.6) => `<circle cx="${63 + dx}" cy="${56 + dy}" r="${r}" fill="${C.face}"/><circle cx="${81 + dx}" cy="${56 + dy}" r="${r}" fill="${C.face}"/>`;
+  const arc = `<path d="M59 57q4-5 8 0M77 57q4-5 8 0" stroke="${C.face}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   const faces = {
-    smile:`${dots()}<path d="M56 69q4 4 8 0" stroke="${C.glow}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
-    talk:`${dots()}<ellipse class="tg-mouth" cx="60" cy="70" rx="4" ry="3.4" fill="${C.glow}"/>`,
-    listen:`${dots(0, 1)}<path d="M57 71q3 2 6 0" stroke="${C.glow}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-    think:`${dots(3, -3)}<path d="M55 70q2.5-2 5 0t5 0" stroke="${C.glow}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-    spark:`<path d="M44 63q5-7 10 0M66 63q5-7 10 0" stroke="${C.glow}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M54 67q6 8 12 0Z" fill="${C.glow}"/>`,
-    happy:`<path d="M44 63q5-7 10 0M66 63q5-7 10 0" stroke="${C.glow}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M56 69q4 4 8 0" stroke="${C.glow}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    smile:`${eyes()}<path d="M67 66q5 4.5 10 0" stroke="${C.face}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+    talk:`${eyes()}<ellipse class="tg-mouth" cx="72" cy="67" rx="4" ry="3.4" fill="${C.face}"/>`,
+    listen:`${eyes(0, 1.5, 3.2)}<path d="M69 68q3 2 6 0" stroke="${C.face}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+    think:`${eyes(3, -3, 3.2)}<path d="M68 68h8" stroke="${C.face}" stroke-width="2.6" stroke-linecap="round"/>`,
+    spark:`${arc}<path d="M66 64q6 8 12 0Z" fill="${C.face}"/>`,
+    happy:`${arc}<path d="M67 65q5 4.5 10 0" stroke="${C.face}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
   };
-  const BODY = "M60 20C90 20 104 40 104 66C104 92 88 106 60 106C32 106 16 92 16 66C16 40 30 20 60 20Z";
   return ({size = 120, face = "smile", pose = "idle", head = false, cls = ""} = {}) => {
-    const k = "tg" + (++n), mini = head && size <= 28;
-    const extra = face === "spark" ? `<path class="tg-spk" d="M100 14l2.2 5 5 2.2-5 2.2-2.2 5-2.2-5-5-2.2 5-2.2Z" fill="${C.or}"/><path class="tg-spk" d="M18 22l1.6 3.6 3.6 1.6-3.6 1.6L18 32.4l-1.6-3.6-3.6-1.6 3.6-1.6Z" fill="${C.or}" style="animation-delay:.4s"/>`
-      : face === "think" ? `<text x="92" y="22" font-family="Poppins,sans-serif" font-weight="700" font-size="15" fill="#A8B4C2">?</text>` : "";
-    const nub = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="10" fill="${C.body}" stroke="${C.line}" stroke-width="2.6" transform="rotate(${r} ${x} ${y})"/>`;
-    const armL = nub(17, 80, 28);
-    const armR = pose === "baton"
-      ? `<g class="tg-baton"><rect x="100" y="44" width="13" height="32" rx="6.5" fill="url(#${k}b)" transform="rotate(16 106 70)"/><path d="M118 40l5-4M121 49h6" stroke="${C.or}" stroke-width="2.6" stroke-linecap="round"/></g>${nub(103, 72, -40)}`
-      : pose === "wave" ? `<g class="tg-wave">${nub(104, 62, -30)}</g>` : nub(103, 80, -28);
-    const core = `
-      ${mini ? "" : `<path d="M60 21C60 14 63 10 66 7" stroke="${C.line}" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="tg-ant" cx="67" cy="6" r="5.2" fill="${C.or}"/>`}
-      ${mini ? "" : `<path class="tg-tail" d="M22 40C12 36 8 40 3 35C5 45 13 48 22 45Z" fill="${C.band2}"/><path class="tg-tail" d="M22 44C15 46 12 52 6 52C11 58 19 55 23 48Z" fill="${C.band}"/>`}
-      <path d="${BODY}" fill="${C.body}" stroke="${C.line}" stroke-width="${mini ? 4 : 2.6}"/>
-      <clipPath id="${k}c"><path d="${BODY}"/></clipPath>
-      <g clip-path="url(#${k}c)"><rect x="0" y="88" width="120" height="30" fill="${C.belly}"/><rect x="0" y="33" width="120" height="${mini ? 11 : 9}" fill="${C.band}"/></g>
-      <rect x="31" y="48" width="58" height="34" rx="17" fill="${C.navy}"/>
-      <path d="M39 53h9" stroke="#fff" stroke-opacity=".18" stroke-width="2.6" stroke-linecap="round"/>
-      ${faces[face] || faces.smile}
-      ${mini ? "" : `<ellipse cx="25" cy="73" rx="5" ry="3.2" fill="${C.blush}" opacity=".7"/><ellipse cx="95" cy="73" rx="5" ry="3.2" fill="${C.blush}" opacity=".7"/>`}`;
-    if (head) return `<svg class="tg-svg ${cls}" width="${size}" height="${size}" viewBox="${mini ? "14 18 92 90" : "0 0 120 110"}" aria-hidden="true" style="flex:none;overflow:visible">${core}${mini ? "" : extra}</svg>`;
-    return `<svg class="tg-svg ${cls}" width="${size}" height="${size * 130 / 124}" viewBox="-2 -2 124 130" aria-hidden="true" style="flex:none;overflow:visible">
-      <defs><linearGradient id="${k}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".45" stop-color="${C.glow}"/><stop offset="1" stop-color="${C.band}"/></linearGradient></defs>
-      <ellipse class="tg-shadow" cx="60" cy="124" rx="26" ry="3.6" fill="#032D60" opacity=".1"/>
-      <g class="tg-float"><g transform="rotate(-4 60 66)">
-      <ellipse cx="47" cy="106" rx="8" ry="5" fill="${C.belly}" stroke="${C.line}" stroke-width="2.4"/><ellipse cx="73" cy="106" rx="8" ry="5" fill="${C.belly}" stroke="${C.line}" stroke-width="2.4"/>
-      ${armL}${core}
-      ${armR}${extra}
-      </g></g></svg>`;
+    const f = faces[face] || faces.smile;
+    const extra = face === "think" ? `<g class="tg-dots" fill="${C.glow}"><circle cx="100" cy="24" r="3"/><circle cx="109" cy="17" r="2.2"/></g>`
+      : face === "spark" ? `<path class="tg-spk" d="M104 20l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2Z" fill="${C.glow}"/>` : "";
+    const back = `<g class="tg-back"><rect x="30" y="24" width="32" height="76" rx="16" fill="${C.back}" transform="rotate(-12 46 62)"/></g>`;
+    const front = `<g class="tg-front"><g transform="rotate(7 72 66)"><rect x="52" y="28" width="40" height="76" rx="20" fill="${C.front}"/><rect x="58" y="34" width="6" height="22" rx="3" fill="#fff" opacity=".14"/>${f}</g></g>`;
+    if (head) return `<svg class="tg-svg ${cls}" width="${size}" height="${size}" viewBox="26 18 76 76" aria-hidden="true" style="flex:none;overflow:visible">${back}${front}</svg>`;
+    return `<svg class="tg-svg tg-${pose} ${cls}" width="${size}" height="${size * 130 / 124}" viewBox="-2 -2 124 130" aria-hidden="true" style="flex:none;overflow:visible">
+      <ellipse class="tg-shadow" cx="62" cy="120" rx="30" ry="3.6" fill="#15181E" opacity=".08"/>
+      <g class="tg-float">${back}${front}${extra}</g></svg>`;
   };
 })();
 

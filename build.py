@@ -433,7 +433,7 @@ UI_APP = open(os.path.join(APP_SRC, "ui.css"), encoding="utf-8").read()
 for src, dst in [("index.html", "index.html"), ("data.js", "data.js"), ("tsugu.html", "tsugu.html")]:
     text = app_page(open(os.path.join(APP_SRC, src), encoding="utf-8").read())
     if dst.endswith(".html"):  # 見た目の共通レイヤーを、元のスタイルのあとに足す
-        text = text.replace("</head>", "<style>\n" + UI_BASE + (UI_APP if dst == "index.html" else "") + "</style>\n</head>", 1)
+        text = text.replace("</head>", "<style>\n" + UI_BASE + (UI_APP if dst == "index.html" else open(os.path.join(APP_SRC, "ui-tsugu.css"), encoding="utf-8").read()) + "</style>\n</head>", 1)
         if dst == "index.html":
             text = text.replace("</body>", "<script>\n" + open(os.path.join(APP_SRC, "ui.js"), encoding="utf-8").read() + "</script>\n</body>", 1)
     open(os.path.join(APP_OUT, dst), "w").write(text)
