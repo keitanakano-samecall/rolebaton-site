@@ -999,27 +999,27 @@ function heat(){
 const recs = () => S.ai.filter(a => aiSt(a) === "候補").map(a => [a, D(a.id)]).filter(x => x[1]).sort((x, y) => hrs(y[0]) - hrs(x[0]));
 const rvList = () => S.ds.map(d => { const n = S.log.filter(x => x[5] === d.id && x[4] === "人に回した").length, why = [stale(d) ? `最終確認 ${d.ck}` : "", n ? `AIが人に回した ${n}件` : ""].filter(Boolean); return {d, n, why}; }).filter(x => x.why.length && !x.d.sup).sort((a, b) => b.n - a.n || a.d.ck.localeCompare(b.d.ck));
 const WK = [["11/02",31,6,5],["11/09",34,6,4],["11/16",36,5,4],["11/23",39,5,3],["11/30",42,5,3],["12/07",44,4,3],["12/14",43,5,2],["12/21",46,5,3]];
-const WKL = [["基準で回答","#2D5B88"],["人に回した","#8FB3D9"],["基準なし","#B42318"]];
+const WKL = [["基準で回答","#2D5B88"],["範囲外で停止","#8FB3D9"],["基準なし","#B42318"]];
 function aiChart(){
   const W = 640, H = 220, pl = 34, pr = 8, pt = 10, pb = 26, mx = Math.ceil(Math.max(...WK.map(w => w[1] + w[2] + w[3])) / 20) * 20, iw = W - pl - pr, ih = H - pt - pb, step = iw / WK.length, bw = Math.min(34, step * .5), y = v => pt + ih - v / mx * ih;
   const grid = [0, mx / 2, mx].map(v => `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#EEF0F3"/><text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end" class="ax">${v}</text>`).join("");
   const bars = WK.map((w, i) => { const x = pl + step * i + (step - bw) / 2; let base = 0;
     const seg = [w[1], w[2], w[3]].map((v, j) => { const y0 = y(base), y1 = y(base + v), top = j === 2 || (j === 1 && !w[3]); base += v; const hgt = Math.max(0, y0 - y1 - (j ? 2 : 0));
       return `<rect x="${x}" y="${y1}" width="${bw}" height="${hgt}" rx="${top ? 4 : 1}" fill="${WKL[j][1]}"/>`; }).join("");
-    return `<g class="wb">${seg}<rect x="${pl + step * i}" y="${pt}" width="${step}" height="${ih}" fill="transparent"><title>${w[0]}週　基準で回答 ${w[1]} ・ 人に回した ${w[2]} ・ 基準なし ${w[3]}</title></rect><text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" class="ax">${w[0]}</text></g>`; }).join("");
+    return `<g class="wb">${seg}<rect x="${pl + step * i}" y="${pt}" width="${step}" height="${ih}" fill="transparent"><title>${w[0]}週　基準で回答 ${w[1]} ・ 範囲外で停止 ${w[2]} ・ 基準なし ${w[3]}</title></rect><text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" class="ax">${w[0]}</text></g>`; }).join("");
   return `<div class="lgd">${WKL.map(([l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")}</div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="週ごとのAIの回答">${grid}${bars}</svg>`;
 }
 function vDv(){
   const last = WK.slice(-4), sum = k => last.reduce((t, w) => t + w[k], 0), tot = sum(1) + sum(2) + sum(3), rate = Math.round(sum(1) / tot * 100);
   const rec = recs(), op = S.iss.filter(x => !x.std), prep = S.wf.filter(w => w.sg < 3), miss = S.log.filter(x => x[4] === "台帳になし"), rv = rvList();
-  const live = S.wf.filter(w => w.sg >= 3), saved = Math.round(live.reduce((t, w) => t + w.ids.reduce((a, id) => a + (aiOf(id) ? hrs(aiOf(id)) : 0), 0), 0) * 10) / 10;
+  const split = S.iss.filter(x => !x.std && x.kind === "判断が割れている").length, live = S.wf.filter(w => w.sg >= 3), saved = Math.round(live.reduce((t, w) => t + w.ids.reduce((a, id) => a + (aiOf(id) ? hrs(aiOf(id)) : 0), 0), 0) * 10) / 10;
   const todo = [
     ...op.map(x => ["論点", x.nm, `${x.st} ・ ${x.ow}`, "#" + x.id.toLowerCase(), x.st === "新規" ? "c-r" : "c-b"]),
     ...miss.map(x => ["基準なし", x[3], `${x[2]} ・ ${x[0]}`, "#dv-log", "c-r"]),
     ...prep.map(w => ["スキル", w.nm, WST[w.sg], "#ax-" + w.id, "c-b"]),
     ...rv.slice(0, 3).map(x => ["見直し", x.d.sc, x.why.join(" ・ "), "#" + x.d.id.toLowerCase(), "c-mute"])];
   return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><small>${APPS.dv.nm}</small><h1>ホーム</h1></div><div class="r"><select class="in" aria-label="期間" style="width:auto"><option>過去30日</option><option>過去90日</option></select></div></div></div>
-  <div class="kpi"><div class="card"><span>AIの回答</span><b>${tot}</b><span>前の30日 +${Math.round((tot / WK.slice(0, 4).reduce((t, w) => t + w[1] + w[2] + w[3], 0) - 1) * 100)}%</span></div><div class="card"><span>基準で回答</span><b>${rate}%</b><span>${sum(1)}件</span></div><div class="card"><span>人に回した</span><b>${sum(2)}</b><span>ガードレール・例外</span></div><div class="card"><span>基準なし</span><b class="r">${sum(3)}</b><span>基準を作る候補</span></div></div>
+  <div class="kpi"><div class="card"><span>基準で回答</span><b>${rate}%</b><span>AIの回答 ${tot}件のうち</span></div><div class="card"><span>送信前に止めた</span><b>${sum(2)}</b><span>決める人に戻した</span></div><div class="card"><span>食い違い</span><b class="r">${split}</b><span>答えが割れている論点</span></div><div class="card"><span>確認工数</span><b>−${saved}<small style="font-size:14px;margin-left:2px">時間／月</small></b><span>人が見るのは例外だけ</span></div></div>
   <div class="hg"><div class="stk">
     ${card("AIの回答（週ごと）", `<div class="cb">${aiChart()}</div>`, `<a href="#dv-log">回答ログ</a>`)}
     ${card(`スキル（${S.wf.length}）`, tbl("stack", ["スキル","任せ方",'<span class="n">判断</span>','<span class="n">参照／30日</span>',"状態"], S.wf.map(w => { const d = wDs(w)[0], n = w.ids.reduce((t, id) => t + (S.ref[id] || 0), 0);
@@ -1027,7 +1027,6 @@ function vDv(){
   </div><div class="stk">
     ${card(`対応が必要（${todo.length}）`, `<ul class="tdl">${todo.slice(0, 7).map(([k, t, m, h, c]) => `<li><a href="${h}">${chip(k, c)}<b>${esc(t)}</b><small>${esc(m)}</small></a></li>`).join("")}</ul>`)}
     ${card("AIに任せられそうな判断", `<ul class="tdl">${rec.slice(0, 3).map(([a, d]) => `<li><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b><small>${esc(dDept(d))} ・ 月 ${a.n}件 ・ ${hrs(a)}時間</small></a></li>`).join("")}</ul>`, `<a href="#dv-inbox">すべて</a>`)}
-    <div class="card sv"><span>スキルで減った作業</span><b>${saved}<small>時間／月</small></b><span>稼働中のスキル ${live.length}</span></div>
   </div></div>`;
 }
 function vReview(){
