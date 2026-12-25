@@ -80,4 +80,4 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .sh .bgb,.cta .bgb{display:none}
 
 /* 製品名の横の分類（例：Samecall 判断ナレッジ管理） */
-.pn{display:inline-block;margin-left:.55em;font-size:.56em;font-weight:600;letter-spacing:.04em;color:#5B6270;vertical-align:.12em}
+.pcat{display:inline-block;margin-left:.55em;font-size:.56em;font-weight:600;letter-spacing:.04em;color:#5B6270;vertical-align:.12em}
