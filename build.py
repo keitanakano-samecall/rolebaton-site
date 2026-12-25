@@ -395,8 +395,23 @@ def corp(text):
     return text.replace('<header class="hd"', CORP + '<header class="hd"', 1)
 
 
-w = lambda name, text: open(os.path.join(D, name), "w").write(prefix(brand(corp(text), name)))
-w("index.html", idx)
+# フッターの列は会社サイト（samecall-site）と同じ並び
+FOOT_COLS = (f'<div><h4>会社</h4><ul><li><a href="{G}/#solution">ソリューション</a></li><li><a href="{G}/#company">会社概要</a></li>'
+             f'<li><a href="{G}/mission">ミッション・ビジョン</a></li><li><a href="{G}/news">お知らせ</a></li><li><a href="{G}/careers">採用</a></li></ul></div>\n'
+             '<div><h4>ソリューション</h4><ul><li><a href="/samecall">判断基準の管理</a></li><li><a href="/spot">引き継ぎ支援</a></li><li><a href="/scenes">活用シーン</a></li></ul></div>\n'
+             '<div><h4>お問い合わせ</h4><ul><li><a href="/contact?type=doc">資料請求</a></li><li><a href="/contact">お問い合わせ</a></li><li><a href="/privacy">個人情報の取り扱い</a></li></ul></div>\n')
+
+
+def foot(text):
+    return re.sub(r'(<footer>.*?<p class="ftag">.*?</p></div>)(.*?)(\s*</div>\s*<div class="fb">)', lambda m: m.group(1) + "\n" + FOOT_COLS + m.group(3), text, count=1, flags=re.S)
+
+
+def no_index(text):
+    """/service（旧サービストップ）は廃止。残ったリンクは会社サイトのトップへ"""
+    return re.sub(r'href="' + re.escape(P) + r'(?:#[^"]*)?"', f'href="{G}/"', text) if P else text
+
+
+w = lambda name, text: open(os.path.join(D, name), "w").write(no_index(prefix(foot(brand(corp(text), name)))))
 w("spot.html", spot)
 w("samecall.html", sc)
 w("scenes.html", scn)
@@ -406,8 +421,8 @@ w("404.html", subpage("ページが見つかりません｜Rolebaton", "", "/404
 if not P:
     w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in ["/", "/samecall", "/scenes", "/spot", "/contact", "/privacy"]) + "</urlset>\n")
-open(os.path.join(OUT, "_redirects"), "w").write("/rolebaton " + P + " 301\n/rolebaton/* " + P + "/:splat 301\n")
+  + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in ["/samecall", "/scenes", "/spot", "/contact", "/privacy"]) + "</urlset>\n")
+open(os.path.join(OUT, "_redirects"), "w").write(f"{P} {G}/#solution 301\n{P}/ {G}/#solution 301\n{P}/index.html {G}/#solution 301\n/rolebaton {G}/#solution 301\n/rolebaton/* {P}/:splat 301\n")
 open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n"
   "  Strict-Transport-Security: max-age=31536000\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/app/*\n  X-Robots-Tag: noindex\n")
 for f in os.listdir(os.path.join(R, "assets")):
