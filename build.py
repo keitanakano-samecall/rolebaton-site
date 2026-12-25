@@ -149,7 +149,7 @@ spot = sub1(spot, "{{HDOC}}", open(os.path.join(SRC, "hdoc.html")).read().replac
 spot = sub1(spot, "<head>\n", "<head>\n" + head_meta(
     "tsugu｜AI引き継ぎサービス ― 引き継ぎ書に書けないことまで、引き継ぐ。",
     "退職・担当替えする前任者1名分から、最短5営業日で。担当していた取引先ごとに、約束と判断をまとめた引き継ぎ書をお渡しします。10万円〜／前任者1名分。",
-    "/spot") + "\n")
+    "/tsugu") + "\n")
 spot = sub1(spot, '<a class="btn" href="#contact">スポットで依頼する</a>', '<a class="btn" href="/contact?type=spot">スポットで依頼する</a>')
 spot = re.sub(r'href="mailto:keita\.nakano@rolebaton\.com\?subject=[^"]*"', 'href="/contact?type=spot"', spot)
 spot = spot.replace('href="samecall.html', 'href="/samecall').replace('href="index.html#', 'href="/#').replace('href="index.html"', 'href="/"')
@@ -375,7 +375,7 @@ PALETTE = {"#032D60": "#15181E", "#0176D3": "#2D5B88", "#014486": "#1F4469", "#E
 
 def brand(text, name):
     """Rolebaton の表記をすべて Samecall に。ロゴは会社ロゴ、色は Samecall の配色"""
-    label = {"spot.html": "tsugu", "samecall.html": "Samecall", "scenes.html": "活用シーン"}.get(name, "サービス紹介")
+    label = {"tsugu.html": "tsugu", "samecall.html": "Samecall", "scenes.html": "活用シーン"}.get(name, "サービス紹介")
     logo = re.compile(r'<a class="logo" href="([^"]*)"><svg.*?</svg>Rolebaton</a>', re.S)
     text = logo.sub(lambda m: f'<a class="logo sl" href="{m.group(1)}">{label}</a>', text, count=1)
     text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a><p class="ftag">人に残すのは、決めることだけ。</p>', text)
@@ -383,7 +383,7 @@ def brand(text, name):
     text = text.replace("Rolebaton", "Samecall")
     for a, z in PALETTE.items():
         text = re.sub(a, z, text, flags=re.I)
-    if name in ("spot.html", "samecall.html"):
+    if name in ("tsugu.html", "samecall.html"):
         text = text.replace('aria-controls="gx-p1">', 'aria-controls="gx-p1" aria-current="true">', 1)
     if name == "scenes.html":
         text = text.replace('aria-controls="gx-p2">', 'aria-controls="gx-p2" aria-current="true">', 1)
@@ -398,7 +398,7 @@ def corp(text):
 # フッターの列は会社サイト（samecall-site）と同じ並び
 FOOT_COLS = (f'<div><h4>会社</h4><ul><li><a href="{G}/#solution">ソリューション</a></li><li><a href="{G}/#company">会社概要</a></li>'
              f'<li><a href="{G}/mission">ミッション・ビジョン</a></li><li><a href="{G}/news">お知らせ</a></li><li><a href="{G}/careers">採用</a></li></ul></div>\n'
-             '<div><h4>ソリューション</h4><ul><li><a href="/samecall">Samecall（判断ナレッジ管理）</a></li><li><a href="/spot">tsugu（AI引き継ぎ）</a></li><li><a href="/scenes">活用シーン</a></li></ul></div>\n'
+             '<div><h4>ソリューション</h4><ul><li><a href="/samecall">Samecall（判断ナレッジ管理）</a></li><li><a href="/tsugu">tsugu（AI引き継ぎ）</a></li><li><a href="/scenes">活用シーン</a></li></ul></div>\n'
              '<div><h4>お問い合わせ</h4><ul><li><a href="/contact?type=doc">資料請求</a></li><li><a href="/contact">お問い合わせ</a></li><li><a href="/privacy">個人情報の取り扱い</a></li></ul></div>\n')
 
 
@@ -412,7 +412,7 @@ def no_index(text):
 
 
 w = lambda name, text: open(os.path.join(D, name), "w").write(no_index(prefix(foot(brand(corp(text), name)))))
-w("spot.html", spot)
+w("tsugu.html", spot)
 w("samecall.html", sc)
 w("scenes.html", scn)
 w("contact.html", subpage("お問い合わせ｜Rolebaton", "Rolebatonへのお問い合わせ・資料請求・スポットのご依頼はこちらから。", "/contact", CONTACT, script=CONTACT_JS))
@@ -421,8 +421,8 @@ w("404.html", subpage("ページが見つかりません｜Rolebaton", "", "/404
 if not P:
     w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in ["/samecall", "/scenes", "/spot", "/contact", "/privacy"]) + "</urlset>\n")
-open(os.path.join(OUT, "_redirects"), "w").write(f"{P} {G}/#solution 301\n{P}/ {G}/#solution 301\n{P}/index.html {G}/#solution 301\n/rolebaton {G}/#solution 301\n/rolebaton/* {P}/:splat 301\n")
+  + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in ["/samecall", "/scenes", "/tsugu", "/contact", "/privacy"]) + "</urlset>\n")
+open(os.path.join(OUT, "_redirects"), "w").write(f"{P} {G}/#solution 301\n{P}/ {G}/#solution 301\n{P}/index.html {G}/#solution 301\n/rolebaton {G}/#solution 301\n{P}/spot {P}/tsugu 301\n{P}/spot.html {P}/tsugu 301\n/rolebaton/* {P}/:splat 301\n")
 open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n"
   "  Strict-Transport-Security: max-age=31536000\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/app/*\n  X-Robots-Tag: noindex\n")
 for f in os.listdir(os.path.join(R, "assets")):
