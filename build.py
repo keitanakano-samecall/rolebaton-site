@@ -159,7 +159,7 @@ sc = open(os.path.join(SRC, "samecall.html")).read()
 sc = common(sc)
 sc = sub1(sc, "<head>\n", "<head>\n" + head_meta(
     "Samecall｜判断ナレッジ管理 ― AIの答えも、人の答えも、ひとつの基準に。",
-    "人とAIのやり取りから判断を集め、食い違いを一つの基準に。決めた人と理由つきの判断台帳で、AIも人も同じ答えを返し、外れた回答は顧客に届く前に止めます。",
+    "人とAIのやり取りから判断を集め、食い違いを一つの基準に。決めた人と理由つきの判断台帳で、人もAIもいつも同じ基準で仕事を進め、外れた回答は顧客に届く前に止めます。",
     "/samecall") + "\n")
 if "mailto:" in sc or "index.html" in sc:
     sys.exit("samecall に古いリンクが残っています")
@@ -209,7 +209,7 @@ SUB_CSS = """<style>
 </style>"""
 
 
-def subpage(title, desc, path, body, noindex=False, script=""):
+def subpage(title, desc, path, body, noindex=False, script="", wide=False):
     return f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -223,7 +223,7 @@ def subpage(title, desc, path, body, noindex=False, script=""):
 </head>
 <body>
 {header}
-<main class="cpg"><div class="w">
+<main class="cpg{' wd' if wide else ''}"><div class="w">
 {body}
 </div></main>
 {footer}
@@ -233,9 +233,17 @@ def subpage(title, desc, path, body, noindex=False, script=""):
 '''
 
 
-CONTACT = '''<h1>お問い合わせ</h1>
-<p class="lead">内容を確認のうえ、担当者よりメールでご連絡します。</p>
-<div class="card">
+CONTACT = '''<div class="pgh"><h1 class="hd2"><span>CONTACT</span>お問い合わせ・資料請求</h1></div>
+<div class="pg2">
+<div class="pg-side">
+  <p class="pg-cp">資料請求、引き継ぎのご依頼、PoCのご相談など、お気軽にお問い合わせください。</p>
+  <p class="pg-tx">内容を確認のうえ、担当者よりメールでご連絡します。</p>
+  <ul class="pg-ln">
+    <li><a href="/tsugu"><b>tsugu｜AI引き継ぎ</b><small>前任者1名分から、最短5営業日</small><i></i></a></li>
+    <li><a href="/samecall"><b>Samecall｜判断ナレッジ管理</b><small>1部署・6週間の有償PoC</small><i></i></a></li>
+  </ul>
+</div>
+<div class="card pg-fm">
 <form class="fm" id="fm" novalidate>
   <fieldset><legend>ご用件<span class="rq">必須</span></legend>
     <div class="chs">
@@ -261,6 +269,7 @@ CONTACT = '''<h1>お問い合わせ</h1>
   <button class="btn" type="submit" id="send">送信する</button>
 </form>
 <div class="done" id="done" hidden><h2>送信しました</h2><p>担当者よりメールでご連絡します。</p><a class="btn ol" href="/">トップへ戻る</a></div>
+</div>
 </div>'''
 
 CONTACT_JS = '''<script>
@@ -402,7 +411,7 @@ def no_index(text):
 w = lambda name, text: open(os.path.join(D, name), "w").write(no_index(prefix(foot(brand(corp(text), name)))))
 w("tsugu.html", spot)
 w("samecall.html", sc)
-w("contact.html", subpage("お問い合わせ｜Rolebaton", "Rolebatonへのお問い合わせ・資料請求・スポットのご依頼はこちらから。", "/contact", CONTACT, script=CONTACT_JS))
+w("contact.html", subpage("お問い合わせ｜Rolebaton", "Rolebatonへのお問い合わせ・資料請求・スポットのご依頼はこちらから。", "/contact", CONTACT, script=CONTACT_JS, wide=True))
 w("privacy.html", subpage("個人情報の取り扱い｜Rolebaton", "Rolebatonの個人情報の取り扱いについて。", "/privacy", PRIVACY))
 w("404.html", subpage("ページが見つかりません｜Rolebaton", "", "/404", NOTFOUND, noindex=True))
 if not P:
