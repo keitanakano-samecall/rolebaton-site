@@ -434,6 +434,8 @@ for src, dst in [("index.html", "index.html"), ("data.js", "data.js"), ("tsugu.h
     text = app_page(open(os.path.join(APP_SRC, src), encoding="utf-8").read())
     if dst.endswith(".html"):  # 見た目の共通レイヤーを、元のスタイルのあとに足す
         text = text.replace("</head>", "<style>\n" + UI_BASE + (UI_APP if dst == "index.html" else "") + "</style>\n</head>", 1)
+        if dst == "index.html":
+            text = text.replace("</body>", "<script>\n" + open(os.path.join(APP_SRC, "ui.js"), encoding="utf-8").read() + "</script>\n</body>", 1)
     open(os.path.join(APP_OUT, dst), "w").write(text)
 for f in ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"]:
     shutil.copy(os.path.join(R, "assets", f), APP_OUT)

@@ -374,6 +374,78 @@ td a b,td>a{font-weight:600}
 .toast{border-radius:12px;background:#15181E;padding:12px 20px;box-shadow:var(--sh-2);animation:pop .18s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
 .toast{animation-name:popt}@keyframes popt{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* サービスのマーク */
+.ico{width:26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--c,#6B7079) 12%,#fff);color:var(--c,#6B7079);font:700 10px var(--fp);letter-spacing:.02em}
+/* 注意・エラー */
+.warn{gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#FEF3F2;border:1px solid #FBD5D0;color:#7A271A;font-size:13.5px;line-height:1.6}
+.warn>b:first-child{flex:none;font-size:0;width:18px;height:18px;margin-top:1px;background:#B42318;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' /%3E %3Cpath d='M12 9v4' /%3E %3Cpath d='M12 17h.01' /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' /%3E %3Cpath d='M12 9v4' /%3E %3Cpath d='M12 17h.01' /%3E%3C/svg%3E") center/contain no-repeat}
+.warn a{color:#B42318;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.cau{gap:8px}
+.cau li{grid-template-columns:18px minmax(0,1fr);gap:10px;padding:10px 14px;border-radius:12px;border-color:#ECEEF1;background:#fff}
+.cau li::before{content:"";width:18px;height:18px;border-radius:0;margin-top:2px;background:#B42318;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E %3Cline x1='12' x2='12' y1='8' y2='12' /%3E %3Cline x1='12' x2='12.01' y1='16' y2='16' /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E %3Cline x1='12' x2='12' y1='8' y2='12' /%3E %3Cline x1='12' x2='12.01' y1='16' y2='16' /%3E%3C/svg%3E") center/contain no-repeat}
+.sup{border-radius:12px;padding:10px 14px;margin:10px 16px 14px;background:#F3F6FA;border:1px solid #E3EAF2}
+.sup small{color:#2D5B88;font-weight:600}
+.ans{border-left:0;border-radius:12px;background:#F3F6FA;padding:10px 14px}
+.in.is-err,.f.is-err{border-color:#D92D20!important;box-shadow:0 0 0 3px rgba(217,45,32,.14)!important}
+.ferr{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12.5px;font-weight:500;color:#B42318}
+.ferr::before{content:"";flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E %3Cline x1='12' x2='12' y1='8' y2='12' /%3E %3Cline x1='12' x2='12.01' y1='16' y2='16' /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E %3Cline x1='12' x2='12' y1='8' y2='12' /%3E %3Cline x1='12' x2='12.01' y1='16' y2='16' /%3E%3C/svg%3E") center/contain no-repeat}
+.toast{display:flex;align-items:center;gap:10px;font-weight:500}
+.toast .ti{display:grid;color:#8FB3D9}.toast .ti svg{width:18px;height:18px}
+.toast.ng .ti{color:#F97066}
+/* 日付 */
+.in.dp{padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7079' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v3' /%3E %3Cpath d='M16 2v3' /%3E %3Crect x='3' y='3' width='18' height='18' rx='2' /%3E %3Cpath d='M3 9h18' /%3E%3C/svg%3E") no-repeat right 12px center/18px;font-feature-settings:"tnum" 1}
+.dpop{position:absolute;z-index:60;width:300px;background:#fff;border:1px solid #ECEEF1;border-radius:16px;box-shadow:var(--sh-2);padding:12px 12px 8px;animation:pop .16s var(--ease)}
+.dpop header{display:flex;align-items:center;gap:4px;margin:0 0 6px;padding:0 2px}
+.dpop header b{flex:1;font:700 14.5px var(--fp);color:#15181E;padding-left:6px}
+.dpop header button{width:32px;height:32px;border:0;border-radius:10px;background:none;display:grid;place-items:center;color:#3A3F47}
+.dpop header button:hover{background:#F3F5F8}.dpop header svg{width:18px;height:18px}
+.dpg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dpg span{font-size:11.5px;font-weight:600;color:#9AA0A8;text-align:center;padding:4px 0 6px}
+.dpg span:first-child{color:#D07A72}.dpg span:last-child{color:#7D9CC0}
+.dpg button{height:36px;border:0;border-radius:10px;background:none;font:500 13.5px var(--fp);color:#15181E;font-feature-settings:"tnum" 1}
+.dpg button:hover{background:#F3F5F8}
+.dpg button.o{color:#C0C5CB}
+.dpg button.t{color:#2D5B88;font-weight:700;box-shadow:inset 0 0 0 1.5px #BCD0E4}
+.dpg button[aria-selected=true]{background:#2D5B88;color:#fff;font-weight:700;box-shadow:none}
+.dpop footer{display:flex;justify-content:space-between;margin-top:6px;padding-top:6px;border-top:1px solid #F0F2F4}
+.dpop footer button{border:0;background:none;color:#2D5B88;font-weight:600;font-size:13px;padding:6px 10px;border-radius:8px}
+.dpop footer button:hover{background:var(--sky)}
+/* 引き継ぎ書 */
+.dpb{display:flex;align-items:center;gap:10px}.dpb b{font:600 13px var(--fp);color:#15181E;min-width:3em}
+.pbar{flex:1;max-width:220px;height:6px;border-radius:99px;background:#EEF0F3;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:99px;background:#2D5B88}
+.dlay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.dtoc{position:sticky;top:76px;display:grid;gap:2px;max-height:calc(100vh - 100px);overflow:auto;padding:4px}
+.dtoc p{margin:0 0 6px 10px;font-size:12px;font-weight:600;color:#6B7079;letter-spacing:.04em}
+.dtoc button{border:0;background:none;text-align:left;padding:7px 10px;border-radius:10px;font-size:13px;line-height:1.45;color:#3A3F47}
+.dtoc button.l1{padding-left:22px;font-size:12.5px;color:#6B7079}
+.dtoc button:hover{background:#EBEDF0;color:#15181E}
+.dtoc button[aria-current=true]{background:#fff;color:#15181E;font-weight:700;box-shadow:var(--sh)}
+.doc{min-width:0;background:#fff;border:1px solid #ECEEF1;border-radius:20px;box-shadow:var(--sh);padding:clamp(24px,4vw,56px)}
+.dcv{padding-bottom:28px;border-bottom:1px solid #ECEEF1;scroll-margin-top:84px}
+.dk{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;color:#2D5B88}
+.dcv h1{margin:0;font-size:30px;line-height:1.3;color:#15181E}.dcv h1 small{margin-left:12px;font-size:15px;font-weight:500;color:#6B7079}
+.dcm{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px 24px;margin:26px 0 0}
+.dcm dt{font-size:12px;color:#6B7079}.dcm dd{margin:3px 0 0;font-weight:600;color:#15181E}
+.dpct{display:flex;align-items:center;gap:14px;margin-top:24px;font-size:13px;color:#6B7079}.dpct .dpb{flex:1}
+.dsec{display:grid;gap:14px;padding:36px 0 12px;border-bottom:1px solid #ECEEF1;scroll-margin-top:84px}
+.dsec:last-child{border-bottom:0}
+.dsec>h2{margin:0;font-size:22px;line-height:1.4;color:#15181E}.dsec>.dk{margin-bottom:-10px}
+.dac{background:linear-gradient(#F8FAFC,#F8FAFC) padding-box;margin:24px calc(-1 * clamp(24px,4vw,56px)) 0;padding:32px clamp(24px,4vw,56px) 28px;border-top:1px solid #ECEEF1}
+.dmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:#6B7079}.dmeta b{font-weight:600;color:#15181E}
+.doc h3{margin:10px 0 0;font-size:15px;color:#15181E}
+.dstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dstat div{padding:14px 16px;border-radius:14px;background:#F6F7F9}
+.dstat span{display:block;font-size:12px;color:#6B7079}.dstat b{font:600 26px/1.25 var(--fp);color:#15181E}.dstat b.r{color:#B42318}
+.dtodo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dtodo li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid #ECEEF1;border-radius:12px;font-size:14px}
+.dtodo .chip{justify-self:start}.dtodo small{display:block;margin-top:2px;font-size:12px;color:#6B7079}
+.doc .card{box-shadow:none;border:1px solid #ECEEF1;border-radius:14px}
+.doc h2.sec{font-size:15px;color:#15181E;margin-top:10px}.doc h2.sec i{width:22px;height:22px;background:#15181E;font-size:11px}
+@media(max-width:960px){.dlay{grid-template-columns:minmax(0,1fr)}.dtoc{display:none}.dstat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fg{align-items:start}
+.lk .p,.lk .n{border-radius:12px;padding:12px 16px}.map{border-radius:12px}
 </style>
 </head>
 <body>
@@ -458,7 +530,7 @@ const md = s => String(s).slice(5);
 const H = id => S.hs.find(h => h.id === id);
 const D = id => S.ds.find(d => d.id === id);
 const fam = h => String(h.nm).split(/\s+/)[0];
-const ico = s => `<span class="ico" style="background:${SI[s].col}">${SI[s].ic}</span>`;
+const ico = s => `<span class="ico" style="--c:${SI[s].col}">${SI[s].ic}</span>`;
 const kchip = k => `<span class="chip ${k === "定型" ? "c-b" : "c-v"}">${k === "定型" ? "定型ワーク" : "プロジェクトワーク"}</span>`;
 const chip = (t, c) => t ? `<span class="chip ${c || ""}">${esc(t)}</span>` : "";
 const AV = s => TG({size:s, head:true});
@@ -478,9 +550,10 @@ const pair = (a, b) => a && b ? `<div class="g2">${a}${b}</div>` : (a || b || ""
 const gapsOf = (h, u) => (u.gap || []).map(g => { const q = h.qs.find(x => x.u === u.id && x.sec === g[0]); return {sec:g[0], t:g[1], q, done:!!(q && q.st === "回答済み")}; });
 const openGaps = h => h.units.reduce((n, u) => n + gapsOf(h, u).filter(g => !g.done).length, 0);
 function stage(h){ if (h.done) return 5; if (h.units.some(u => u.stt !== "済")) return 2; return h.qs.some(q => q.st === "回答済み") ? 4 : 3; }
-function toast(m){ document.querySelectorAll(".toast").forEach(x => x.remove()); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+const TI = {ok:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg>`, ng:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></svg>`};
+function toast(m){ document.querySelectorAll(".toast").forEach(x => x.remove()); const t = document.createElement("div"), ng = /できません|できなかった|失敗/.test(m); t.className = "toast" + (ng ? " ng" : ""); t.setAttribute("role", "status"); t.innerHTML = `<span class="ti">${ng ? TI.ng : TI.ok}</span><span></span>`; t.lastChild.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 // アイコン：Lucide（ISC License）
-const OIC = {"判":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg>`,"論":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M12 15h.01" /> <path d="M12 7v4" /></svg>`,"引":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4" /> <path d="M20 7H4" /> <path d="m8 21-4-4 4-4" /> <path d="M4 17h16" /></svg>`,"AI":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>`,"設":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg>`,"分":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></svg>`,"顧":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg>`,"止":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 9-6 6" /> <path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" /> <path d="m9 9 6 6" /></svg>`};
+const OIC = {"定":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /></svg>`,"PJ":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" /> <path d="M8 10v4" /> <path d="M12 10v2" /> <path d="M16 10v6" /></svg>`,"書":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>`,"判":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg>`,"論":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M12 15h.01" /> <path d="M12 7v4" /></svg>`,"引":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4" /> <path d="M20 7H4" /> <path d="m8 21-4-4 4-4" /> <path d="M4 17h16" /></svg>`,"AI":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>`,"設":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg>`,"分":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></svg>`,"顧":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg>`,"止":`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 9-6 6" /> <path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" /> <path d="m9 9 6 6" /></svg>`};
 const OI = (c, t) => `<span class="oi" style="--c:${/B42318/i.test(c) ? "#B42318" : "#2D5B88"}">${OIC[t] || t}</span>`;
 
 /* ---------- 引き継ぎ 一覧 ---------- */
@@ -554,7 +627,7 @@ function vRec(h){
   const acv = accts(h).length && S.hv === "ac", sg = stage(h), list = h.units.filter(u => S.filter === "all" || u.k === S.filter), org = h.units.some(u => u.stt !== "済");
   if (org) setTimeout(() => organize(h), 0);
   const nsel = h.qs.filter(q => q.st === "未依頼" && q.sel).length, og = openGaps(h);
-  return `<div class="card"><div class="oh">${OI("var(--or)", "引")}<div><small>引き継ぎ</small><h1>${esc(h.nm)}</h1></div><div class="r"><button class="btn" data-a="pdfall" ${org ? "disabled" : ""}>まとめてPDF出力</button></div></div>
+  return `<div class="card"><div class="oh">${OI("var(--or)", "引")}<div><small>引き継ぎ</small><h1>${esc(h.nm)}</h1></div><div class="r"><button class="btn" data-a="pdfall" ${org ? "disabled" : ""}>まとめてPDF出力</button><a class="btn pri" href="#doc-${h.id}">引き継ぎ書を開く</a></div></div>
     <div class="hl"><div><span>部署</span>${esc(h.dept)}${h.title ? ` ・ ${esc(h.title)}` : ""}</div><div><span>種別</span>${esc(h.kind)}</div><div><span>離任日</span>${esc(h.leave)}</div><div><span>退職日</span>${esc(h.retire || "—")}</div><div><span>離任後の連絡先</span>${esc(h.mail || "—")}${h.tel ? `<br>${esc(h.tel)}` : ""}</div><div><span>主な後任</span>${esc(h.lead || "未定")}</div>${S.wf.filter(w => w.h === h.id).map(w => `<div><span>AIへの引き継ぎ</span><a href="#ax-${w.id}">${esc(w.nm)}</a></div>`).join("")}<div><span>作成者</span>${esc(h.by)} ・ ${esc(h.created)}</div></div>
     <div class="path" aria-label="ステージ">${STAGES.map((s, i) => `<span class="${i < sg ? "ok" : i === sg ? "cur" : ""}">${s}</span>`).join("")}</div>
     <div class="sync">${Object.entries(h.sync).map(([k, n]) => `<span>${SI[k].nm} <b>${n.toLocaleString()}</b></span>`).join("")}<span>最終同期 <b>${esc(h.syncAt)}</b></span></div></div>
@@ -832,7 +905,7 @@ const aiOf = id => S.ai.find(a => a.id === id);
 const lack = d => [d.why ? "" : "理由が未登録", stale(d) ? "見直しが必要" : ""].filter(Boolean);
 const hrs = a => Math.round(a.n * a.m / 6) / 10;
 const APPS = {
-  ho:{nm:"引き継ぎ", c:"var(--or)", i:"引", home:"handovers", nav:[["handovers","引き継ぎ","h"],["decisions","判断","d"],["insights","判断の分析","i"],["settings","設定","s"]]},
+  ho:{nm:"引き継ぎ", c:"var(--or)", i:"引", home:"handovers", nav:[["handovers","引き継ぎ","h"],["docs","引き継ぎ書","doc"],["decisions","判断","d"],["insights","判断の分析","i"],["settings","設定","s"]]},
   dv:{nm:"判断の管理", c:"#0B827C", i:"判", home:"dv", nav:[["dv","ホーム","dv"],["dv-inbox","判断の候補","dvi"],["dv-issues","論点","dvs"],["decisions","判断","d"],["dv-ai","AI","dva"],["dv-risk","属人化リスク","dvr"],["settings","設定","s"]]}
 };
 const PF = f => S.people.find(p => fam(p) === f);
@@ -1097,11 +1170,59 @@ function ask(q){
   setTimeout(tick, 700);
 }
 
+
+/* ---------- 引き継ぎ書（ドキュメント） ---------- */
+const docPct = h => { if (h.done) return 100; const gs = h.units.flatMap(u => gapsOf(h, u)), t = gs.length + h.qs.length, d = gs.filter(g => g.done).length + h.qs.filter(q => q.st === "回答済み").length; return t ? Math.round(d / t * 100) : 100; };
+const docSt = h => h.done ? ["完成", "c-g"] : h.req ? ["後任の確認待ち", "c-b"] : h.units.some(u => u.stt !== "済") ? ["整理中", "c-mute"] : ["作成中", "c-mute"];
+const docUpd = h => h.units.map(u => u.upd).filter(Boolean).sort().pop() || h.created || "—";
+const pbar = p => `<span class="dpb"><span class="pbar"><i style="width:${p}%"></i></span><b>${p}%</b></span>`;
+function vDocs(){
+  return `<div class="card"><div class="oh">${OI("var(--blue)", "書")}<div><small>引き継ぎ</small><h1>引き継ぎ書</h1></div></div>
+  ${tbl("stack", ["引き継ぎ書","後任","離任日","完成度",'<span class="n">業務</span>','<span class="n">未記入</span>',"最終更新","状態"], S.hs.map(h => { const [st, c] = docSt(h), og = openGaps(h);
+    return `<tr><td><a href="#doc-${h.id}"><b>${esc(h.nm)}</b></a><div class="sub">${esc(h.dept)}${h.title ? ` ・ ${esc(h.title)}` : ""}</div></td><td>${esc(h.lead || "未定")}</td><td>${esc(h.leave)}</td><td style="min-width:170px">${pbar(docPct(h))}</td><td class="n">${h.units.length}</td><td class="n">${og ? `<span style="color:var(--red)">${og}</span>` : 0}</td><td>${esc(docUpd(h))}</td><td>${chip(st, c)}</td></tr>`; }))}</div>`;
+}
+function vDoc(h){
+  const [st, c] = docSt(h), us = h.units, acs = accts(h), org = us.some(u => u.stt !== "済"), ds = S.ds.filter(d => d.h === h.id);
+  const groups = acs.length ? acs.map(ac => [ac, acUs(h, ac)]).concat(us.some(u => !u.ac) ? [["", us.filter(u => !u.ac)]] : []) : [["", us]];
+  const todo = [
+    ...us.flatMap(u => (u.sys || []).filter(r => r[5]).map(r => ["移管が必要", "c-r", `${r[0]}の二段階認証（${r[4]}）`, u.nm])),
+    ...us.flatMap(u => (u.iss || []).filter(r => r[4] === "未定").map(r => ["担当が未定", "c-r", r[0], u.nm])),
+    ...us.flatMap(u => gapsOf(h, u).filter(g => !g.done).map(g => ["未記入", "c-due", g.t, u.nm])),
+    ...ds.filter(d => d.solo).map(d => [`${d.dep}さんのみ`, "c-due", d.sc, (us.find(u => u.id === d.u) || {}).nm || ""])
+  ];
+  const toc = [["ds-0", "表紙", 0], ["ds-s", "サマリー", 0]]; let n = 0;
+  const unit = (u, lv) => { const id = "ds-" + (++n), g = gapsOf(h, u).filter(x => !x.done).length; toc.push([id, u.nm, lv]);
+    return `<section class="dsec" id="${id}"><p class="dk">${u.k === "定型" ? "定型ワーク" : "プロジェクトワーク"} ・ ${esc(u.fq)}</p><h2>${esc(u.nm)}</h2>
+      <div class="dmeta"><span>後任 <b>${esc(u.as || "未定")}</b></span><span>最終更新 <b>${esc(u.upd || "—")}</b></span>${g ? chip(`未記入 ${g}`, "c-r") : chip("記入済み", "c-g")}</div>
+      ${blocks(h, u, true).join("")}</section>`; };
+  const body = groups.map(([ac, xs]) => { if (!ac) return xs.map(u => unit(u, 0)).join("");
+    const id = "ds-" + (++n), A = R.ACC[ac] || {}, ps = prom(ac); toc.push([id, ac, 0]);
+    return `<section class="dsec dac" id="${id}"><p class="dk">顧客</p><h2>${esc(A.nm || ac)}</h2>
+      <div class="dmeta"><span>契約 <b>${esc(A.amt || "—")}</b></span><span>更新 <b>${esc(A.renew || "—")}</b></span>${chip(A.health, hpc(A.health))}</div>
+      ${ps.length ? card(`約束（${ps.length}）`, tbl("", ["約束","決めた人","記載"], ps.map(p => `<tr><td><b>${esc(p[0])}</b>${p[1] ? `<div class="sub">${esc(p[1])}</div>` : ""}</td><td>${esc(p[2])}</td><td>${chip(p[3], PRC[p[3]])}</td></tr>`))) : ""}</section>` + xs.map(u => unit(u, 1)).join(""); }).join("");
+  const stat = [[acs.length ? "担当顧客" : "担当業務", acs.length || us.length, ""], ["判断", ds.length, ""], ["暗黙知", tacitN(h), ""], ["未記入", org ? "—" : openGaps(h), openGaps(h) ? "r" : ""]];
+  return `<div class="bc"><a href="#docs">引き継ぎ書</a><span>›</span><a href="#${h.id}">${esc(h.nm)}</a></div>
+  <div class="card"><div class="oh">${OI("var(--blue)", "書")}<div><small>引き継ぎ書</small><h1>${esc(h.nm)}</h1></div><div class="r">${chip(st, c)}<button class="btn" data-a="dshare">リンクをコピー</button><button class="btn" data-a="pdfall" ${org ? "disabled" : ""}>PDF出力</button><button class="btn pri" data-a="dreq" ${h.done || h.req ? "disabled" : ""}>${h.req ? "確認を依頼済み" : "後任に確認を依頼"}</button></div></div></div>
+  <div class="dlay"><nav class="dtoc" aria-label="目次"><p>目次</p>${toc.map(([id, t, lv]) => `<button type="button" data-a="toc" data-t="${id}"${lv ? ' class="l1"' : ""}>${esc(t)}</button>`).join("")}</nav>
+  <article class="doc">
+    <header class="dcv" id="ds-0"><p class="dk">引き継ぎ書</p><h1>${esc(h.nm)}${h.title ? `<small>${esc(h.title)}</small>` : ""}</h1>
+      <dl class="dcm">${[["部署", h.dept], ["種別", h.kind], ["離任日", h.leave], ["主な後任", h.lead || "未定"], ["作成者", h.by], ["最終更新", docUpd(h)]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+      <div class="dpct"><span>完成度</span>${pbar(docPct(h))}</div></header>
+    <section class="dsec" id="ds-s"><h2>サマリー</h2>
+      <div class="dstat">${stat.map(([l, v, k]) => `<div><span>${l}</span><b class="${k}">${v}</b></div>`).join("")}</div>
+      ${todo.length ? `<h3>最初に対応すること（${todo.length}）</h3><ul class="dtodo">${todo.slice(0, 8).map(([l, k, t, src]) => `<li>${chip(l, k)}<span>${esc(t)}<small>${esc(src)}</small></span></li>`).join("")}</ul>` : ""}</section>
+    ${body}
+  </article></div>`;
+}
+
 /* ---------- PDF ---------- */
+async function saveFile(name, blob){
+  const dlr = window.claude?.use ? await window.claude.use("downloads").catch(() => null) : null;
+  if (dlr) return dlr.save({filename:name, data:blob});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
 const load = src => new Promise((ok, ng) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ng; document.head.appendChild(s); });
 async function pdfOut(h, us, btn){
-  const dlr = window.claude?.use ? await window.claude.use("downloads").catch(() => null) : null;
-  if (!dlr) { toast("この画面ではダウンロードできません"); return; }
   const lbl = btn.textContent; btn.disabled = true; btn.textContent = "作成中…";
   try {
     await load("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
@@ -1123,7 +1244,7 @@ async function pdfOut(h, us, btn){
     const pdf = new window.jspdf.jsPDF({unit:"mm", format:"a4"});
     for (let i = 0; i < ps.length; i++) { const c = await window.html2canvas(ps[i], {scale:2, backgroundColor:"#ffffff", logging:false}); if (i) pdf.addPage(); pdf.addImage(c.toDataURL("image/jpeg", .9), "JPEG", 0, 0, 210, 297); btn.textContent = `作成中… ${i + 1}/${ps.length}`; }
     host.innerHTML = "";
-    await dlr.save({filename:`引き継ぎ書_${h.nm.replace(/\s+/g, "")}${us.length > 1 ? "" : "_" + us[0].nm}.pdf`, data:pdf.output("blob")});
+    await saveFile(`引き継ぎ書_${h.nm.replace(/\s+/g, "")}${us.length > 1 ? "" : "_" + us[0].nm}.pdf`, pdf.output("blob"));
     toast("PDFを保存しました");
   } catch (e) { if (!(e && e.code === "declined")) toast("PDFを作成できませんでした"); }
   btn.disabled = false; btn.textContent = lbl;
@@ -1136,6 +1257,8 @@ function route(){
   if (r === "new-data") return [vData, "h"];
   if (r === "sync") return [vSync, "h"];
   if (r === "insights") return [vIns, "i"];
+  if (r === "docs") return [vDocs, "doc"];
+  if ((m = r.match(/^doc-(h\d+)$/)) && H(m[1])) return [() => vDoc(H(m[1])), "doc"];
   if (r === "dv") return [vDv, "dv"];
   if (r === "dv-inbox") return [vInbox, "dvi"];
   if (r === "dv-risk") return [vRisk, "dvr"];
@@ -1157,18 +1280,21 @@ function route(){
 function render(){
   const [v, n] = route();
   $("main").innerHTML = v();
-  if (/^dv/.test(n)) S.app = "dv"; else if (["h", "i"].includes(n)) S.app = "ho";
+  if (/^dv/.test(n)) S.app = "dv"; else if (["h", "i", "doc"].includes(n)) S.app = "ho";
   const A = APPS[S.app], nb = S.cand.filter(c => c.st === "新着").length;
   $("appn").textContent = A.nm;
   $("nav").innerHTML = A.nav.map(([hh, l, k]) => `<a href="#${hh}" ${k === n ? 'aria-current="page"' : ""}${k === "s" ? ' style="margin-left:auto"' : ""}>${l}${k === "dvi" && nb ? `<span class="bdg">${nb}</span>` : ""}${k === "dvs" && S.iss.some(x => x.st === "新規") ? `<span class="bdg">${S.iss.filter(x => x.st === "新規").length}</span>` : ""}</a>`).join("");
 }
-const cur = () => { const r = location.hash.slice(1); const m = r.match(/^u-(h\d+)-(\w+)$/), mc = r.match(/^c-(h\d+)-\d+$/); const h = H(m ? m[1] : mc ? mc[1] : r); return [h, m && h ? h.units.find(x => x.id === m[2]) : null]; };
+const cur = () => { const r = location.hash.slice(1); const m = r.match(/^u-(h\d+)-(\w+)$/), mc = r.match(/^c-(h\d+)-\d+$/), md = r.match(/^doc-(h\d+)$/); const h = H(m ? m[1] : mc ? mc[1] : md ? md[1] : r); return [h, m && h ? h.units.find(x => x.id === m[2]) : null]; };
 window.__rb = {S:() => S, render:() => render()};
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b) return;
   const k = b.dataset.a, [h, u] = cur();
   if (k === "filter") { S.filter = b.dataset.k; render(); }
   if (k === "hv") { S.hv = b.dataset.k; render(); }
+  if (k === "toc") { const t = document.getElementById(b.dataset.t); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); }
+  if (k === "dshare") (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => toast("リンクをコピーしました"), () => toast("リンクをコピーできませんでした"));
+  if (k === "dreq" && h) { h.req = today(); render(); toast(`${h.lead || "後任"}さんに確認を依頼しました`); }
   if (k === "pdfac" && h) pdfOut(h, acUs(h, accts(h)[+b.dataset.i]), b);
   if (k === "prm") { const p = prom(b.dataset.ac)[+b.dataset.j]; p[3] = "追加済み"; render(); toast("引き継ぎ書に追加しました"); }
   if (k === "startsync") startSync();
@@ -1200,7 +1326,7 @@ document.addEventListener("click", e => {
   if (k === "miss2c") { const w = W(b.dataset.id), i = +b.dataset.i, x = w.test.miss[i], d = wDs(w)[0], p = S.people.find(q => fam(q) === own(d)) || {};
     S.cand.unshift({id:"c" + (S.cand.length + 1), src:"sl", where:"テスト：" + w.nm, who:p.nm || own(d), dt:md(today()) + " 10:00", quote:`${x[0]} → ${x[2]}`, sc:d.sc + "（例外）", rule:x[2], cat:d.cat, imp:d.imp, st:"新着", asked:false, got:false});
     (w.cand = w.cand || []).push(i); render(); toast("判断の候補に追加しました"); }
-  if (k === "wfdl") { const w = W(b.dataset.id); (async () => { const dlr = window.claude?.use ? await window.claude.use("downloads").catch(() => null) : null; if (!dlr) { toast("この画面ではダウンロードできません"); return; } await dlr.save({filename:`${w.nm}-SKILL.md`, data:new Blob([skillMd(w)], {type:"text/markdown"})}); toast("SKILL.md を書き出しました"); })(); }
+  if (k === "wfdl") { const w = W(b.dataset.id); (async () => { await saveFile(`${w.nm}-SKILL.md`, new Blob([skillMd(w)], {type:"text/markdown"})); toast("SKILL.md を書き出しました"); })(); }
   if (k === "gradd") grModal(b.dataset.w);
   if (k === "aicfg") aicModal(b.dataset.id);
   if (k === "aicoff") { const a = S.aic.find(x => x.id === b.dataset.id); a.st = "未接続"; a.last = ""; $("ov").innerHTML = ""; render(); toast(`${a.nm}の接続を解除しました`); }
@@ -1298,6 +1424,77 @@ window.__resetDemo = async () => { await dbPost("/reset").catch(() => null); loc
 const boot = d => { if (d && Array.isArray(d.hs) && Array.isArray(d.ds) && d.df) S = Object.assign(S, d); render(); dbLoad(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 }
+</script>
+<script>
+/* 日付の選択・入力エラー・目次の現在地 */
+(() => {
+  const SV = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const pad = n => String(n).padStart(2, "0"), fmt = d => `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())}`;
+  const parse = v => { const m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec((v || "").trim()); if (!m) return null; const d = new Date(+m[1], m[2] - 1, +m[3]); return d.getMonth() === m[2] - 1 ? d : null; };
+  const same = (a, b) => a && b && a.toDateString() === b.toDateString();
+  let pop = null, el = null, view = null, focusD = null;
+  const close = () => { if (pop) pop.remove(); pop = null; el = null; };
+  function draw(keepFocus){
+    const sel = parse(el.value), t = new Date(), y = view.getFullYear(), mo = view.getMonth(), first = new Date(y, mo, 1), start = new Date(y, mo, 1 - first.getDay());
+    let g = "";
+    for (let i = 0; i < 42; i++) { const d = new Date(start); d.setDate(start.getDate() + i);
+      g += `<button type="button" data-d="${fmt(d)}" class="${d.getMonth() !== mo ? "o" : ""}${same(d, t) ? " t" : ""}" aria-selected="${same(d, sel)}" tabindex="${same(d, focusD) ? 0 : -1}" aria-label="${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日">${d.getDate()}</button>`; }
+    pop.innerHTML = `<header><b>${y}年 ${mo + 1}月</b><button type="button" data-m="-1" aria-label="前の月">${SV("m15 18-6-6 6-6")}</button><button type="button" data-m="1" aria-label="次の月">${SV("m9 18 6-6-6-6")}</button></header>
+      <div class="dpg" role="grid">${"日月火水木金土".split("").map(w => `<span>${w}</span>`).join("")}${g}</div>
+      <footer><button type="button" data-k="clear">クリア</button><button type="button" data-k="today">今日</button></footer>`;
+    if (keepFocus) { const b = pop.querySelector('[tabindex="0"]'); if (b) b.focus(); }
+  }
+  function place(){ const r = el.getBoundingClientRect(), w = 300; pop.style.top = `${r.bottom + scrollY + 6}px`; pop.style.left = `${Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - w - 8))}px`; }
+  function open(input){
+    if (el === input) return; close(); el = input; const v = parse(el.value) || new Date();
+    view = new Date(v.getFullYear(), v.getMonth(), 1); focusD = v;
+    pop = document.createElement("div"); pop.className = "dpop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "日付を選択");
+    document.body.appendChild(pop); draw(false); place();
+  }
+  function pick(d){ const t = el; t.value = d ? fmt(d) : ""; t.dispatchEvent(new Event("input", {bubbles:true})); t.dispatchEvent(new Event("change", {bubbles:true})); close(); t.focus(); }
+  function enhance(root){
+    root.querySelectorAll('input[type="date"]').forEach(i => { i.type = "text"; i.classList.add("dp"); i.placeholder = "YYYY/MM/DD"; i.autocomplete = "off"; i.inputMode = "numeric"; if (i.value) i.value = i.value.replace(/-/g, "/"); });
+  }
+  new MutationObserver(ms => { ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && enhance(n))); if (el && !el.isConnected) close(); }).observe(document.body, {childList:true, subtree:true});
+  enhance(document.body);
+  document.addEventListener("focusin", e => { if (e.target.classList && e.target.classList.contains("dp")) open(e.target); });
+  document.addEventListener("mousedown", e => { if (pop && !pop.contains(e.target) && e.target !== el) close(); });
+  document.addEventListener("click", e => { if (!pop || !pop.contains(e.target)) { if (e.target.classList && e.target.classList.contains("dp")) open(e.target); return; }
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.m) { view.setMonth(view.getMonth() + +b.dataset.m); focusD = new Date(view); draw(false); }
+    else if (b.dataset.d) pick(parse(b.dataset.d));
+    else if (b.dataset.k === "today") pick(new Date());
+    else if (b.dataset.k === "clear") pick(null);
+  });
+  document.addEventListener("keydown", e => {
+    if (!pop) return;
+    if (e.key === "Escape") { const t = el; close(); t.focus(); return; }
+    if (e.target === el && e.key === "ArrowDown") { e.preventDefault(); draw(true); return; }
+    if (!pop.contains(e.target) || !e.target.dataset.d) return;
+    const mv = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-7, ArrowDown:7}[e.key];
+    if (mv) { e.preventDefault(); focusD = parse(e.target.dataset.d); focusD.setDate(focusD.getDate() + mv); if (focusD.getMonth() !== view.getMonth()) view = new Date(focusD.getFullYear(), focusD.getMonth(), 1); draw(true); }
+  });
+  document.addEventListener("input", e => { if (el === e.target) { const d = parse(el.value); if (d) { view = new Date(d.getFullYear(), d.getMonth(), 1); focusD = d; draw(false); } } });
+  addEventListener("resize", () => pop && place());
+  document.addEventListener("focusout", e => { const t = e.target; if (t.classList && t.classList.contains("dp")) { const d = parse(t.value); if (d) t.value = fmt(d); } });
+
+  /* 入力エラー：ブラウザの吹き出しではなく、欄の下に表示 */
+  let firstErr = null;
+  const msg = i => i.validity.valueMissing ? "入力してください" : i.validity.typeMismatch && i.type === "email" ? "メールアドレスの形式で入力してください" : "入力内容を確認してください";
+  document.addEventListener("invalid", e => {
+    e.preventDefault(); const i = e.target; i.classList.add("is-err"); i.setAttribute("aria-invalid", "true");
+    let p = i.nextElementSibling; if (!p || !p.classList.contains("ferr")) { p = document.createElement("p"); p.className = "ferr"; i.after(p); }
+    p.textContent = msg(i); if (!firstErr) { firstErr = i; queueMicrotask(() => { firstErr.focus(); firstErr = null; }); }
+  }, true);
+  const clr = e => { const i = e.target; if (!i.classList || !i.classList.contains("is-err") || !i.checkValidity()) return; i.classList.remove("is-err"); i.removeAttribute("aria-invalid"); const p = i.nextElementSibling; if (p && p.classList.contains("ferr")) p.remove(); };
+  document.addEventListener("input", clr); document.addEventListener("change", clr);
+
+  /* 引き継ぎ書：目次の現在地 */
+  let tk = 0;
+  addEventListener("scroll", () => { if (tk) return; tk = requestAnimationFrame(() => { tk = 0; const toc = document.querySelector(".dtoc"); if (!toc) return;
+    let curId = null; document.querySelectorAll(".doc [id^='ds-']").forEach(s => { if (s.getBoundingClientRect().top < 140) curId = s.id; });
+    curId = curId || "ds-0"; toc.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", b.dataset.t === curId)); }); }, {passive:true});
+})();
 </script>
 </body>
 </html>
