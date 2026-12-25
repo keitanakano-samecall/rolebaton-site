@@ -1,0 +1,62 @@
+<!-- 引き継ぎ書の注釈つきビュー（samecall-site の src/hdoc.html と rolebaton-site の src/hdoc.html は同じ内容） -->
+<div class="hdx" style="--hdx-top:{{HDX_TOP}}">
+  <div class="hdx-st">
+    <div class="hdx-fr">
+      <div class="hdx-bar"><i></i><i></i><i></i><span>Samecall ・ 引き継ぎ書</span><em class="hdx-ct">01 / 08</em></div>
+      <div class="hdx-vp"><div class="hdx-doc"><img src="{{HDX_IMG}}" alt="引き継ぎ書の画面。表紙・基本情報・ステータス・コンテキスト・暗黙知・判断の順にまとまっている" width="1000" height="3972" loading="lazy"><i class="hdx-hl" style="left:3.05%;top:1.02%;width:93.93%;height:6.39%"></i><i class="hdx-hl" style="left:50.67%;top:10.14%;width:43.97%;height:12.85%"></i><i class="hdx-hl" style="left:5.28%;top:23.34%;width:89.36%;height:7.92%"></i><i class="hdx-hl" style="left:5.28%;top:31.87%;width:89.36%;height:13.31%"></i><i class="hdx-hl" style="left:5.28%;top:45.79%;width:89.36%;height:14.30%"></i><i class="hdx-hl" style="left:5.28%;top:60.71%;width:89.36%;height:19.51%"></i><i class="hdx-hl" style="left:5.28%;top:80.58%;width:89.36%;height:12.59%"></i><i class="hdx-hl" style="left:5.28%;top:93.53%;width:89.36%;height:4.83%"></i></div></div>
+    </div>
+    <ol class="hdx-cs"><li class="hdx-c" data-s="l"><span class="hdx-n">01</span><b>表紙</b><p>前任・後任・頻度・離任日。誰の、どの仕事の引き継ぎかが一目で分かる</p></li><li class="hdx-c" data-s="r"><span class="hdx-n">02</span><b>関係者</b><p>誰が何を決めているか。肩書きではなく、実際の決める範囲と関わり方</p></li><li class="hdx-c" data-s="l"><span class="hdx-n">03</span><b>システム・アカウント</b><p>認証情報の置き場所と、離任までに移管が必要なもの</p></li><li class="hdx-c" data-s="r"><span class="hdx-n">04</span><b>ステータス</b><p>今の状況と課題を、数字と期限で。どこから手をつけるかが分かる</p></li><li class="hdx-c" data-s="l"><span class="hdx-n">05</span><b>コンテキスト</b><p>直近90日のやりとりと、トラブルの経緯。なぜ今こうなっているか</p></li><li class="hdx-c" data-s="r"><span class="hdx-n">06</span><b>関係図</b><p>資料には残らない、人と人の力関係。実質的に決めている人まで</p></li><li class="hdx-c" data-s="l"><span class="hdx-n">07</span><b>好き嫌い・注意ポイント</b><p>「社長には管理本部長を通す」。前任者の頭の中にしかなかったこと</p></li><li class="hdx-c" data-s="r"><span class="hdx-n">08</span><b>判断</b><p>前任者が下してきた判断と、その基準。誰に依存しているかも</p></li></ol>
+    <svg class="hdx-ln" aria-hidden="true"><path d=""/><circle r="5"/></svg>
+  </div>
+</div>
+<style>
+.hdx{--hdx-top:72px;position:relative}
+.hdx-st{position:relative;display:grid;place-items:center}
+.hdx-fr{position:relative;z-index:1;width:min(560px,100%);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(21,24,30,.05),0 28px 64px rgba(21,24,30,.14)}
+.hdx-bar{display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;background:#15181E;color:#fff;font-size:.78rem;font-weight:700}
+.hdx-bar i{width:8px;height:8px;border-radius:50%;background:#3A3F4A}.hdx-bar span{margin-left:10px}
+.hdx-ct{margin-left:auto;font:600 .72rem var(--fp,inherit);font-style:normal;letter-spacing:.12em;color:#8FB3D9}
+.hdx-vp{position:relative;height:560px;overflow:auto;background:#F6F8FA}
+.hdx-doc{position:relative;will-change:transform}
+.hdx-doc img{display:block;width:100%;height:auto}
+.hdx-hl{position:absolute;border:2px solid #2D5B88;border-radius:12px;background:rgba(45,91,136,.06);box-shadow:0 0 0 6px rgba(45,91,136,.12);opacity:0;transform:scale(.985);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.hdx-hl.on{opacity:1;transform:none}
+.hdx-cs{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px 28px;width:100%}
+.hdx-c{position:relative;padding-top:14px;border-top:1px solid #E3E6EA}
+.hdx-n{display:block;font:600 .72rem var(--fp,inherit);letter-spacing:.14em;color:#2D5B88;margin-bottom:6px}
+.hdx-c b{display:block;font-size:1.02rem;color:#15181E;margin-bottom:6px}
+.hdx-c p{margin:0;font-size:.86rem;line-height:1.8;color:#5B6270}
+.hdx-ln{display:none}
+/* スクロール連動（JSが動くときだけ） */
+.hdx.js{height:calc(8 * 42vh + 100vh);margin-inline:min(0px,calc((100% - min(1360px,100vw - 48px)) / 2))}
+.hdx.js .hdx-fr{width:min(680px,100%)}
+.hdx.js .hdx-st{position:sticky;top:var(--hdx-top);height:calc(100vh - var(--hdx-top));height:calc(100svh - var(--hdx-top))}
+.hdx.js .hdx-vp{overflow:hidden;height:min(640px,calc(100svh - var(--hdx-top) - 120px))}
+.hdx.js .hdx-cs{position:absolute;inset:0;margin:0;display:block;pointer-events:none}
+.hdx.js .hdx-c{position:absolute;top:50%;width:calc((100% - min(680px,100%)) / 2 - 64px);max-width:300px;border-top:0;padding:0;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.hdx.js .hdx-c[data-s="l"]{left:0;text-align:right}
+.hdx.js .hdx-c[data-s="r"]{right:0}
+.hdx.js .hdx-c.on{opacity:1;transform:translateY(-50%)}
+.hdx.js .hdx-c b{font-size:1.25rem}
+.hdx.js .hdx-ln{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.hdx-ln path{fill:none;stroke:#2D5B88;stroke-width:1.5;stroke-dasharray:4 4;transition:opacity .4s}
+.hdx-ln circle{fill:#2D5B88;stroke:#fff;stroke-width:2;transition:opacity .4s}
+@media(max-width:900px){
+  .hdx.js .hdx-c{top:auto;bottom:16px;left:50%!important;right:auto!important;width:min(520px,calc(100% - 32px));max-width:none;text-align:left!important;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(21,24,30,.18);transform:translate(-50%,16px);z-index:3}
+  .hdx.js .hdx-c.on{transform:translate(-50%,0)}
+  .hdx.js .hdx-c b{font-size:1.05rem}
+  .hdx.js .hdx-ln{display:none}
+  .hdx.js .hdx-vp{height:calc(100svh - var(--hdx-top) - 80px)}
+}
+@media (prefers-reduced-motion: reduce){.hdx-hl,.hdx-c{transition:none!important}}
+</style>
+<script>(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll(".hdx").forEach(x=>{
+x.classList.add("js");const hd=document.querySelector("header.hd,.hd");const setTop=()=>{if(hd){const r=hd.getBoundingClientRect();if(getComputedStyle(hd).position!=="static")x.style.setProperty("--hdx-top",Math.round(r.height)+"px")}};setTop();addEventListener("resize",setTop);const st=x.querySelector(".hdx-st"),vp=x.querySelector(".hdx-vp"),doc=x.querySelector(".hdx-doc"),img=doc.querySelector("img"),hl=[...x.querySelectorAll(".hdx-hl")],cs=[...x.querySelectorAll(".hdx-c")],ct=x.querySelector(".hdx-ct"),path=x.querySelector(".hdx-ln path"),dot=x.querySelector(".hdx-ln circle"),N=hl.length;let cur=-1,raf=0;
+const sm=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
+const draw=()=>{raf=0;const r=x.getBoundingClientRect(),sh=st.offsetHeight,run=Math.max(1,r.height-sh),t=Math.min(1,Math.max(0,-r.top/run)),f=t*(N-1),i=Math.min(N-2,Math.floor(f)),e=sm((f-i-.3)/.4);
+const dh=doc.offsetHeight,vh=vp.clientHeight,c=k=>hl[k].offsetTop+hl[k].offsetHeight/2,center=c(i)+(c(i+1)-c(i))*e,ty=Math.min(0,Math.max(vh-dh,vh/2-center));doc.style.transform=`translateY(${ty}px)`;
+const a=e<.5?i:i+1;if(a!==cur){cur=a;hl.forEach((h,k)=>h.classList.toggle("on",k===a));cs.forEach((h,k)=>h.classList.toggle("on",k===a));ct.textContent=String(a+1).padStart(2,"0")+" / "+String(N).padStart(2,"0")}
+const sr=st.getBoundingClientRect(),cr=cs[a].getBoundingClientRect(),hr=hl[a].getBoundingClientRect(),vr=vp.getBoundingClientRect(),L=cs[a].dataset.s==="l";
+const ax=(L?cr.right+16:cr.left-16)-sr.left,ay=cr.top+cr.height/2-sr.top,bx=(L?hr.left:hr.right)-sr.left,by=Math.min(vr.bottom-12,Math.max(vr.top+12,hr.top+Math.min(hr.height/2,40)))-sr.top;
+path.setAttribute("d",`M${ax},${ay} L${bx+(L?-24:24)},${ay} L${bx},${by}`);dot.setAttribute("cx",bx);dot.setAttribute("cy",by);const vis=Math.abs(e-.5)>.25?1:0;path.style.opacity=vis;dot.style.opacity=vis};
+const go=()=>{if(!raf)raf=requestAnimationFrame(draw)};addEventListener("scroll",go,{passive:true});addEventListener("resize",go);if(img.complete)go();else img.addEventListener("load",go);go()})})();</script>

@@ -144,6 +144,7 @@ if "mailto:" in idx or "未定" in idx:
 # ---------- スポット ----------
 spot = open(os.path.join(SRC, "spot.html")).read()
 spot = common(spot)
+spot = sub1(spot, "{{HDOC}}", open(os.path.join(SRC, "hdoc.html")).read().replace("{{HDX_TOP}}", "72px").replace("{{HDX_IMG}}", "/handover-doc.jpg"))
 spot = sub1(spot, "<head>\n", "<head>\n" + head_meta(
     "急ぎの引き継ぎ（スポット）｜Rolebaton",
     "退職・担当替えする前任者1名分から、最短5営業日で。担当していた取引先ごとに、約束と判断をまとめた引き継ぎ書をお渡しします。10万円〜／前任者1名分。",
