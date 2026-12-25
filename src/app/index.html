@@ -350,7 +350,7 @@ const card = (t, body, right) => `<div class="card"><div class="ch"><h2>${t}</h2
 const pair = (a, b) => a && b ? `<div class="g2">${a}${b}</div>` : (a || b || "");
 const gapsOf = (h, u) => (u.gap || []).map(g => { const q = h.qs.find(x => x.u === u.id && x.sec === g[0]); return {sec:g[0], t:g[1], q, done:!!(q && q.st === "回答済み")}; });
 const openGaps = h => h.units.reduce((n, u) => n + gapsOf(h, u).filter(g => !g.done).length, 0);
-function stage(h){ if (h.done) return 5; if (h.units.some(u => u.stt !== "済")) return 2; return h.qs.some(q => q.st === "回答済み") ? 4 : 3; }
+function stage(h){ if (h.done) return 5; if (h.units.some(u => u.stt !== "済")) return 2; return h.req ? 4 : 3; }
 const TI = {ok:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg>`, ng:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></svg>`};
 function toast(m){ document.querySelectorAll(".toast").forEach(x => x.remove()); const t = document.createElement("div"), ng = /できません|できなかった|失敗/.test(m); t.className = "toast" + (ng ? " ng" : ""); t.setAttribute("role", "status"); t.innerHTML = `<span class="ti">${ng ? TI.ng : TI.ok}</span><span></span>`; t.lastChild.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 // アイコン：Lucide（ISC License）
@@ -441,7 +441,31 @@ function vRec(h){
   ${org ? "" : `<div class="card"><div class="ch"><h2>${esc(fam(h))}さんへの質問（${h.qs.length}）</h2>${tacitN(h) ? chip(`暗黙知 ${tacitN(h)}`, "c-o") : ""}<div class="r">${h.done ? "" : `<button class="btn pri" data-a="ask" ${nsel ? "" : "disabled"}>回答を依頼${nsel ? `（${nsel}）` : ""}</button>`}</div></div>
     ${tbl("stack", ["", "質問", "業務", "項目", "作成", "状態"], h.qs.map(q => { const u = h.units.find(x => x.id === q.u);
       return `<tr><td style="width:36px">${q.st === "未依頼" && !h.done ? `<input type="checkbox" data-qs="${q.id}" ${q.sel ? "checked" : ""} aria-label="依頼に含める">` : ""}</td><td>${esc(q.t)}${q.a ? ivw(h, q) : ""}</td><td>${u ? `<a href="#u-${h.id}-${u.id}">${esc(u.nm)}</a>` : ""}</td><td>${chip(q.sec)}</td><td>${q.by === "AI" ? `<span class="chip c-o">${AV(14)}tsugu</span>` : esc(q.by)}</td><td>${chip(q.st, q.st === "回答済み" ? "c-g" : q.st === "依頼済み" ? "c-b" : "")}${q.sent ? `<div class="sub">${esc(q.sent)} 依頼</div>` : ""}</td></tr>`; }))}
-    ${h.done ? "" : `<form class="qadd" id="fq"><input class="in" id="nq" placeholder="質問を追加" aria-label="質問" autocomplete="off"><select class="f" id="nqu" aria-label="業務">${h.units.map(u => `<option value="${u.id}">${esc(u.nm)}</option>`).join("")}</select><select class="f" id="nqs" aria-label="項目">${R.SECS.map(s => `<option>${s}</option>`).join("")}</select><button class="btn" type="submit">追加</button></form>`}</div>`}`;
+    ${h.done ? "" : `<form class="qadd" id="fq"><input class="in" id="nq" placeholder="質問を追加" aria-label="質問" autocomplete="off"><select class="f" id="nqu" aria-label="業務">${h.units.map(u => `<option value="${u.id}">${esc(u.nm)}</option>`).join("")}</select><select class="f" id="nqs" aria-label="項目">${R.SECS.map(s => `<option>${s}</option>`).join("")}</select><button class="btn" type="submit">追加</button></form>`}</div>`}
+  ${org ? "" : vConfirm(h)}`;
+}
+
+/* ---------- 後任の確認 ---------- */
+const CSEC = ["基本情報","ステータス","コンテクスト","暗黙知"];
+const CFC = {"未確認":"c-mute", "了解":"c-g", "質問中":"c-b", "回答あり":"c-v"};
+const cfItems = h => h.units.flatMap(u => { const x = blocks(h, u).join(""); return CSEC.filter(n => x.includes(n)).map(n => ({u, n, k:u.id + "|" + n, c:(h.cf || {})[u.id + "|" + n] || {}})); });
+const mvItems = h => h.units.flatMap(u => (u.sys || []).filter(r => r[5]).map(r => ({u, r, k:u.id + "|" + r[0], done:!!(h.mv || {})[u.id + "|" + r[0]]})));
+function vConfirm(h){
+  const it = cfItems(h), mv = mvItems(h), ok = it.filter(x => x.c.st === "了解").length, oq = it.filter(x => x.c.st === "質問中").length, md = mv.filter(x => x.done).length;
+  const all = ok === it.length && !oq && md === mv.length, on = h.req && !h.done;
+  const cond = [[`了解 ${ok} / ${it.length}`, ok === it.length], [`未回答の質問 ${oq}`, !oq], ...(mv.length ? [[`移管 ${md} / ${mv.length}`, md === mv.length]] : [])];
+  const right = h.done ? chip("完了", "c-g") : h.req ? `<button class="btn pri" data-a="hdone" ${all ? "" : "disabled"}>引き継ぎを完了</button>` : `<button class="btn pri" data-a="dreq">後任に確認を依頼</button>`;
+  const rows = h.units.flatMap(u => { const xs = it.filter(x => x.u === u); return xs.map((x, i) => { const st = x.c.st || "未確認";
+    return `<tr>${i ? "" : `<td rowspan="${xs.length}" class="cfu"><a href="#u-${h.id}-${u.id}"><b>${esc(u.nm)}</b></a><div class="sub">後任 ${esc(u.as || "未定")}</div></td>`}<td>${x.n}</td><td>${chip(st, CFC[st])}${x.c.q ? `<div class="cfq"><span>質問</span>${esc(x.c.q)}</div>` : ""}${x.c.a ? `<div class="cfq"><span>回答</span>${esc(x.c.a)}</div>` : ""}</td><td class="cfa">${on && st !== "了解" && st !== "質問中" ? `<button class="btn" data-a="cfok" data-k="${x.k}">了解</button><button class="btn" data-a="cfq" data-k="${x.k}">質問</button>` : ""}</td></tr>`; }); });
+  return `<div class="card cfm"><div class="ch"><h2>後任の確認</h2><div class="r">${right}</div></div>
+    <div class="cfc">${cond.map(([t, d]) => `<span class="${d ? "ok" : ""}">${t}</span>`).join("")}</div>
+    ${tbl("stack", ["業務", "項目", "状態", ""], rows)}
+    ${mv.length ? `<div class="ch cfh"><h2>移すもの（${mv.length}）</h2></div>${tbl("stack", ["業務", "対象", "現在", "済"], mv.map(x => `<tr><td>${esc(x.u.nm)}</td><td><b>${esc(x.r[0])}</b><div class="sub">${esc(x.r[1])}</div></td><td>${esc(x.r[4])}</td><td><input type="checkbox" data-mv="${x.k}" ${x.done ? "checked" : ""} ${on ? "" : "disabled"} aria-label="移管済み"></td></tr>`))}` : ""}</div>`;
+}
+function cfAsk(h, k){
+  const [uid, n] = k.split("|"), u = h.units.find(x => x.id === uid);
+  $("ov").innerHTML = `<div class="mdl" role="dialog" aria-label="質問"><form class="card" id="fcfq" data-k="${esc(k)}"><div class="ch"><h2>${esc(fam(h))}さんに質問</h2><span class="r sub">${esc(u.nm)} ・ ${n}</span></div><div class="cb"><textarea class="in" id="cf-q" required rows="4" aria-label="質問"></textarea></div><footer><button class="btn" type="button" data-a="close">キャンセル</button><button class="btn pri" type="submit">送信</button></footer></form></div>`;
+  $("cf-q").focus();
 }
 
 /* ---------- 引き継ぎ書（担当業務） ---------- */
@@ -1084,13 +1108,16 @@ document.addEventListener("click", e => {
   if (k === "hv") { S.hv = b.dataset.k; render(); }
   if (k === "toc") { const t = document.getElementById(b.dataset.t); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); }
   if (k === "dshare") (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => toast("リンクをコピーしました"), () => toast("リンクをコピーできませんでした"));
-  if (k === "dreq" && h) { h.req = today(); render(); toast(`${h.lead || "後任"}さんに確認を依頼しました`); }
+  if (k === "dreq" && h) { h.req = today(); render(); toast("後任に確認を依頼しました"); }
   if (k === "pdfac" && h) pdfOut(h, acUs(h, accts(h)[+b.dataset.i]), b);
   if (k === "prm") { const p = prom(b.dataset.ac)[+b.dataset.j]; p[3] = "追加済み"; render(); toast("引き継ぎ書に追加しました"); }
   if (k === "startsync") startSync();
   if (k === "ask" && h) askModal(h);
   if (k === "send" && h) sendAsk(h);
   if (k === "close") $("ov").innerHTML = "";
+  if (k === "cfok" && h) { h.cf = h.cf || {}; h.cf[b.dataset.k] = Object.assign({}, h.cf[b.dataset.k], {st:"了解"}); render(); }
+  if (k === "cfq" && h) cfAsk(h, b.dataset.k);
+  if (k === "hdone" && h) { h.done = true; render(); toast("引き継ぎを完了しました"); }
   if (k === "dform" && h && u) dForm(h, u);
   if (k === "pdf" && h && u) pdfOut(h, [u], b);
   if (k === "pdfall" && h) pdfOut(h, h.units, b);
@@ -1139,6 +1166,7 @@ document.addEventListener("change", e => {
   const t = e.target, [h] = cur();
   if (t.dataset.asac && h) { acUs(h, t.dataset.asac).forEach(u => u.as = t.value); toast(t.value ? `${t.dataset.asac}の後任を${t.value}さんにしました` : "後任を外しました"); render(); }
   if (t.dataset.as && h) { const u = h.units.find(x => x.id === t.dataset.as); u.as = t.value; toast(t.value ? `「${u.nm}」の後任を${t.value}さんにしました` : "後任を外しました"); }
+  if (t.dataset.mv && h) { h.mv = h.mv || {}; h.mv[t.dataset.mv] = t.checked; render(); }
   if (t.dataset.qs && h) { h.qs.find(q => q.id === t.dataset.qs).sel = t.checked; render(); }
   if (t.dataset.src) { const [i, j] = t.dataset.src.split("-").map(Number); S.nw.src[i][j] = t.checked; render(); }
   if (t.id === "dv") { S.dv = t.value; render(); }
@@ -1171,6 +1199,8 @@ document.addEventListener("submit", e => {
   if (f.id === "falt") { const who = $("alt-p").value; if (!who) return; let n = 0; f.querySelectorAll("[data-alt]").forEach(c => { if (c.checked) { const d = D(c.dataset.alt); d.solo = false; d.alt = who; n++; } }); $("ov").innerHTML = ""; render(); toast(`${n}件の判断に代替者として${who}さんを指名しました`); }
   if (f.id === "fmem") { const nm = $("m-nm").value.trim(); if (!nm) return; S.people.push({nm, mail:$("m-mail").value.trim(), dept:$("m-dept").value, title:$("m-title").value.trim(), boss:$("m-boss").value, st:"在籍", role:$("m-role").value, hid:""}); $("ov").innerHTML = ""; render(); toast(`${nm}さんを追加しました`); }
   if (f.id === "forg") { const nm = $("o-nm").value.trim(); if (!nm) return; S.org.push({nm, parent:$("o-parent").value, head:$("o-head").value}); $("ov").innerHTML = ""; render(); toast(`${nm}を追加しました`); }
+  if (f.id === "fcfq" && h) { const k = f.dataset.k, q = $("cf-q").value.trim(); if (!q) return; h.cf = h.cf || {}; h.cf[k] = {st:"質問中", q}; $("ov").innerHTML = ""; render(); toast(`${fam(h)}さんに質問を送りました`);
+    setTimeout(() => { const c = h.cf[k]; if (c && c.st === "質問中") { c.st = "回答あり"; c.a = "回答を引き継ぎ書に追記しました。"; render(); toast(`${fam(h)}さんから回答が届きました`); } }, 4000); }
   if (f.id === "fq" && h) { const t = $("nq").value.trim(); if (!t) return; h.qs.push({id:"q" + Date.now(), u:$("nqu").value, sec:$("nqs").value, t, by:ME, st:"未依頼", sel:true, a:"", sent:""}); render(); toast("質問を追加しました"); }
   if (f.id === "fd" && h && u) { const id = jid(S.dseq++); S.ds.push({id, h:h.id, u:u.id, sc:$("d-sc").value.trim(), rule:$("d-rule").value.trim(), exc:$("d-exc").value.trim(), dep:$("d-dep").value.trim() || fam(h), solo:$("d-solo").checked, fq:$("d-fq").value, imp:$("d-imp").value, cat:$("d-cat").value, by:ME, dt:today()}); $("ov").innerHTML = ""; render(); toast(`判断 ${id} を登録しました`); }
 });

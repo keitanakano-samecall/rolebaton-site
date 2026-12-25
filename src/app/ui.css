@@ -59,9 +59,9 @@ td a b,td>a{font-weight:600}
 /* 進み具合（ステージ） */
 .path{gap:6px;padding:14px 20px}
 .path span,.path span:first-child,.path span:last-child{clip-path:none;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;background:#F0F2F4;color:#8A9099}
-.path .ok{background:var(--sky);color:#2D5B88}
+.path span.ok{background:var(--sky);color:#2D5B88}
 .path .ok::before{content:"✓ "}
-.path .cur{background:#15181E;color:#fff}
+.path span.cur{background:#15181E;color:#fff}
 /* 判断カード・注意・明細 */
 .rc,.inc{border-radius:var(--r-md);border-color:#ECEEF1}
 .rc .rh,.inc .ih{background:#FAFBFC;padding:10px 14px}
@@ -190,3 +190,16 @@ ol.tl{display:block;min-height:0}
 .doc .cau li:first-child{border-top:0;padding-top:0}
 .doc .map{border:0;border-radius:12px}
 .doc .stk:not(:first-child),.doc .g2:not(:first-child){margin-top:32px}
+
+/* 後任の確認 */
+.cfc{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid #EFF1F3}
+.cfc span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:#F3F5F8;color:#3A3F47;font-size:13px;font-weight:600}
+.cfc span::before{content:"";width:14px;height:14px;border-radius:50%;border:1.6px solid #9AA0A8;box-sizing:border-box}
+.cfc span.ok{background:#E8F4EC;color:#1F7A45}
+.cfc span.ok::before{border:0;background:#1F7A45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/9px no-repeat}
+.cfm td.cfu{vertical-align:top;border-right:1px solid #EFF1F3;width:30%}
+.cfm .cfa{white-space:nowrap;text-align:right;width:1%}
+.cfm .cfa .btn{height:30px;padding:0 12px;font-size:12.5px}.cfm .cfa .btn+.btn{margin-left:6px}
+.cfq{margin-top:6px;font-size:12.5px;color:#3A3F47;line-height:1.6}.cfq span{color:#6B7079;margin-right:8px;font-weight:600}
+.cfh{border-top:1px solid #EFF1F3}
+.cfm tbody td,.cfm thead th{padding-left:20px}.cfm tbody td.cfa{padding-right:20px}
