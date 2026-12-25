@@ -1,0 +1,94 @@
+/* ===== refine：枠を減らし、余白とタイポで見せる。会社サイトとサービスページで共通 ===== */
+:root{--ez:cubic-bezier(.16,1,.3,1);--hair:#E3E6EA;--r-lg:20px;--r-md:14px}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:#15181E;color:#fff}
+
+/* セクション：罫線をやめ、大きな見出しと余白で区切る */
+.sec{padding-block:clamp(88px,11vw,148px)}
+.ttl{border-top:0!important;padding-top:0!important;gap:16px}
+.ttl h2{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.15;letter-spacing:-.035em}
+.ttl .ey,.sn-no,.sh .tag{font-family:var(--fp);font-size:.74rem!important;font-weight:600;letter-spacing:.22em!important;color:var(--blue)}
+.sh .tag{display:inline-flex!important;align-items:center;gap:10px;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin-bottom:22px}
+.sh .tag::before{content:"";width:24px;height:1px;background:currentColor}
+
+/* ボタン：角丸のピル型、ホバーで少し浮く */
+.btn{border-radius:999px!important;border-width:1px;min-height:50px;padding:10px 28px;letter-spacing:.04em;transition:background .35s var(--ez),color .35s var(--ez),border-color .35s var(--ez),transform .35s var(--ez),box-shadow .35s var(--ez)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,24,30,.14)}
+.btn.sm{min-height:40px;padding:6px 20px}
+.lk,.sn-sol a,.sc-x a,.cr a:not(.btn){text-decoration:none!important;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ez)}
+.lk:hover,.sn-sol a:hover,.sc-x a:hover,.cr a:not(.btn):hover{background-size:100% 1px}
+
+/* 画面モック：枠線をやめ、角丸＋やわらかい影 */
+.ui,.wf,.hdoc{border:0!important;border-radius:var(--r-md)!important;overflow:hidden;box-shadow:0 1px 2px rgba(21,24,30,.05),0 28px 64px rgba(21,24,30,.12)!important}
+.hdoc{overflow:visible}
+
+/* カード類の枠を外す：上の細い線と文字だけ */
+.fx div,.scn div,.sg>div,.pns li{background:transparent!important;box-shadow:none!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;padding:24px 0 0!important}
+.fx,.scn{gap:28px 32px!important}
+.pns li>b{border-top:0!important;padding-top:0!important}
+.stp li{background:transparent!important;border:0!important;border-top:1px solid #15181E!important;border-radius:0!important;padding:22px 0 0!important}
+.stp li::before{display:none}
+.sls a,.sn-nav a{position:relative;background:transparent!important;border:0!important;border-top:1px solid #15181E!important;border-radius:0!important;padding:24px 48px 8px 0!important;box-shadow:none!important}
+.sls a::after,.sn-nav a::after{content:"→";position:absolute;right:4px;top:24px;font-size:1.1rem;color:var(--ink);transition:transform .45s var(--ez)}
+.sls a:hover::after,.sn-nav a:hover::after{transform:translateX(6px)}
+.sls a:hover,.sn-nav a:hover{border-top-color:var(--blue)!important}
+.sn-f li{border:0!important;background:none!important;padding:0 0 0 16px!important;position:relative}
+.sn-f li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.sn-f ul{gap:8px 28px!important}
+#news .nl .nc,.nl .nc{border:0!important;padding:0!important;color:var(--blue)!important}
+
+/* よくある質問：箱をやめ、線で区切る */
+.faq{gap:0!important}
+.faq details,.ap .faq details{background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--hair)!important;border-radius:0!important}
+.faq details:first-child{border-top:1px solid var(--hair)!important}
+.faq summary{padding:24px 4px!important;font-size:1.02rem}
+
+/* 料金：枠線をやめ、角丸の面で */
+.plan{border:0!important;border-radius:var(--r-lg)!important;background:#F3F5F8!important;box-shadow:none!important}
+.ap .plan{background:#fff!important}
+.plan.c{background:linear-gradient(135deg,#15181E,#2A3A4E)!important}
+
+/* お問い合わせ・会社情報などの面 */
+.cpg .card{border:0!important;border-radius:var(--r-lg)!important;box-shadow:0 1px 2px rgba(21,24,30,.04),0 20px 48px rgba(21,24,30,.06)!important}
+.cpg .chs label,.cpg .fm input[type],.cpg .fm textarea{border-radius:12px!important}
+
+/* ポップアップ：丸みとすりガラス */
+.pop{border:0!important;border-radius:var(--r-lg)!important;background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);box-shadow:0 2px 6px rgba(21,24,30,.06),0 24px 64px rgba(21,24,30,.22)!important;padding:20px 20px 18px!important;animation:rfPop .8s var(--ez) both}
+.pop .pi svg{border-radius:50%}
+.pop .px{border-radius:50%!important;width:32px;height:32px;top:10px;right:10px}
+.pop .btn{border-radius:999px!important}
+@keyframes rfPop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+
+/* 会社サイトのトップ：暗いヒーロー、ゆっくり動くグリッドと光 */
+.hero{background:#0B0D12!important;color:#fff;min-height:min(86vh,820px);display:flex;align-items:center;padding:clamp(96px,12vw,160px) 0!important;isolation:isolate}
+.hero .bgb{display:none}
+.hero::before{content:"";position:absolute;inset:-64px;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 75% 40%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 75% 40%,#000 0%,transparent 75%);animation:rfGrid 24s linear infinite}
+.hero::after{content:"";position:absolute;z-index:-1;width:min(70vw,900px);aspect-ratio:1;right:-18vw;top:-30%;border-radius:50%;background:radial-gradient(circle,rgba(45,91,136,.55) 0%,rgba(45,91,136,0) 65%);filter:blur(20px);animation:rfGlow 14s ease-in-out infinite alternate}
+.hero .w{width:100%}
+.hero h1{color:#fff!important;animation:none!important}
+.hero h1 em{color:#8FB3D9}
+.hero h1 span{display:inline-block;animation:rfLine 1.3s var(--ez) both}
+.hero h1 span+br+span{animation-delay:.14s}
+.hero .ld{color:rgba(255,255,255,.72)!important}
+.hero .btn{background:#fff!important;color:#15181E!important;border-color:#fff!important}
+.hero .btn.ol{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.5)!important}
+.hero .btn.ol:hover{border-color:#fff!important;background:rgba(255,255,255,.08)!important}
+@keyframes rfGrid{to{transform:translate(64px,64px)}}
+@keyframes rfGlow{from{transform:translate(0,0) scale(1)}to{transform:translate(-8vw,12vh) scale(1.15)}}
+@keyframes rfLine{from{opacity:0;transform:translateY(60%);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -20% 0)}}
+
+/* サービスページのヒーロー：見出しも行ごとに */
+.sh h1{animation:rfLine 1.2s var(--ez) both!important}
+
+/* スクロールで現れる：ぼかしから、ゆっくり */
+.js .thr{opacity:0;transform:translateY(32px);filter:blur(8px);transition:opacity 1.1s var(--ez),transform 1.2s var(--ez),filter 1.1s var(--ez)!important}
+.js .thr.in{opacity:1;transform:none;filter:none}
+
+/* 暗い帯（問い合わせ） */
+.cta{background:#0B0D12!important}
+.cta .btn{border-radius:999px!important}
+
+@media (prefers-reduced-motion: reduce){.hero::before,.hero::after,.hero h1 span,.sh h1,.pop{animation:none!important}.js .thr{filter:none;opacity:1;transform:none}.btn:hover{transform:none}}
+.hd{border-bottom:1px solid var(--hair)!important;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+.sh .bgb,.cta .bgb{display:none}

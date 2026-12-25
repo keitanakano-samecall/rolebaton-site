@@ -10,4 +10,5 @@ bg.addEventListener("click",()=>drawer(!h.classList.contains("open")));
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=its.find(i=>i.classList.contains("open"));closeAll();if(o)o.querySelector(".gx-tg").focus();else if(h.classList.contains("open")){drawer(false);bg.focus()}});
 document.addEventListener("click",e=>{if(mq.matches&&!h.contains(e.target))closeAll()});
 h.querySelectorAll(".gx-nav a").forEach(a=>a.addEventListener("click",()=>{closeAll();drawer(false)}));
-mq.addEventListener("change",()=>{closeAll();drawer(false)})})();</script>
+mq.addEventListener("change",()=>{closeAll();drawer(false)});
+const sc=()=>document.documentElement.classList.toggle("scrolled",scrollY>8);addEventListener("scroll",sc,{passive:true});sc()})();</script>
