@@ -569,6 +569,15 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .tl{display:grid;gap:22px;max-width:900px;margin:0 auto;justify-items:center;text-align:center}
 .tl small{display:block;font-weight:700;color:var(--navy);margin-bottom:10px}
 .tl .lgs span{padding:10px 18px;border:1px solid #D5D9E0}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pain{position:relative;display:flex;flex-direction:column;padding:28px 26px 26px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(21,24,30,.05),0 0 0 1px #E3E6EA}
+.pa{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;background:#EEF3F8;color:#2D5B88;font-size:.74rem;font-weight:700;margin-bottom:16px}
+.pa::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pain b{display:block;font-size:1.08rem;line-height:1.65;color:#15181E;margin-bottom:14px}
+.pain p{margin:auto 0 0;padding-top:14px;border-top:1px solid #EEF0F3;font-size:.86rem;line-height:1.8;color:#5B6270}
+.pains-to{margin:clamp(32px,4vw,48px) 0 0;text-align:center;font-size:clamp(1.05rem,1.6vw,1.25rem);font-weight:700;color:#15181E}
+.pains-to::after{content:"";display:block;width:1px;height:40px;margin:18px auto 0;background:linear-gradient(#2D5B88,transparent)}
+@media(max-width:860px){.pains{grid-template-columns:minmax(0,1fr);gap:14px}.pain{padding:22px 20px}}
 
 /* theme: swiss grid + motion */
 :root{--fp:"Inter Tight","Noto Sans JP",sans-serif;--ink:#111;--pale:#F2F4F7;--sh:none}
@@ -630,7 +639,6 @@ h1,h2,h3{color:#111;letter-spacing:-.01em}
   <nav class="gx-nav" id="gx-nav" aria-label="メイン"><ul class="gx-top">
     <li class="gx-it"><button type="button" class="gx-tg" aria-expanded="false" aria-controls="gx-p1" aria-current="true">ソリューション</button>
       <div class="gx-p" id="gx-p1"><div class="w gx-pw">
-        <div class="gx-in"><p class="gx-h">ソリューション</p><p>人とAIの判断をそろえ、担当が替わっても判断と知識が残る組織に。</p><a class="gx-all" href="https://samecall.ai/#solution">ソリューション一覧 →</a></div>
         <ul class="gx-ls">
           <li><a href="https://samecall.ai/service/samecall"><b>Samecall<span class="gx-tag">判断ナレッジ管理</span></b><small>人とAIの答えを、一つの基準にそろえる。食い違いは顧客に届く前に止めます。</small></a>
           <li><a href="https://samecall.ai/service/spot"><b>tsugu<span class="gx-tag">AI引き継ぎ</span></b><small>退職・担当替えの前任者1名分から、最短5営業日で引き継ぎ書に。</small></a>
@@ -639,7 +647,6 @@ h1,h2,h3{color:#111;letter-spacing:-.01em}
       </div></div></li>
     <li class="gx-it"><button type="button" class="gx-tg" aria-expanded="false" aria-controls="gx-p2">活用シーン</button>
       <div class="gx-p" id="gx-p2"><div class="w gx-pw">
-        <div class="gx-in"><p class="gx-h">活用シーン</p><p>判断が人によって割れる業務、AIに任せ始めた業務、担当が替わる場面で使われます。</p><a class="gx-all" href="https://samecall.ai/service/scenes">活用シーン一覧 →</a></div>
         <ul class="gx-ls">
           <li><a href="https://samecall.ai/service/scenes#sales"><b>営業の条件回答</b><small>値引き・納期・契約条件を、誰が答えても同じに。</small></a></li>
           <li><a href="https://samecall.ai/service/scenes#support"><b>問い合わせ対応</b><small>CSの回答とAIの回答を、同じ基準で。</small></a></li>
@@ -650,7 +657,6 @@ h1,h2,h3{color:#111;letter-spacing:-.01em}
       </div></div></li>
     <li class="gx-it"><button type="button" class="gx-tg" aria-expanded="false" aria-controls="gx-p3">会社</button>
       <div class="gx-p" id="gx-p3"><div class="w gx-pw">
-        <div class="gx-in"><p class="gx-h">会社</p><p>誰が判断しても、同じ答えに。Samecallについてご紹介します。</p><a class="gx-all" href="https://samecall.ai/#company">会社概要を見る →</a></div>
         <ul class="gx-ls">
           <li><a href="https://samecall.ai/mission"><b>ミッション・ビジョン</b><small>AIと人、人と人の、業務の境界を最適に。</small></a></li>
           <li><a href="https://samecall.ai/#profile"><b>会社概要</b><small>会社名・代表者・事業内容</small></a></li>
@@ -686,7 +692,7 @@ h1,h2,h3{color:#111;letter-spacing:-.01em}
 .gx-p{position:absolute;left:0;right:0;top:100%;display:none;background:#fff;border-top:1px solid #E3E6EA;box-shadow:0 28px 48px rgba(21,24,30,.16)}
 .gx-it.open .gx-p{display:block;animation:gxIn .45s cubic-bezier(.16,1,.3,1)}
 @keyframes gxIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-.gx-pw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:40px;padding-block:36px 40px}
+.gx-pw{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:40px;padding-block:36px 40px}
 .gx-in{padding-right:24px;border-right:1px solid #E3E6EA}
 .gx-h{margin:0 0 12px;font-size:1.55rem;font-weight:900;letter-spacing:.02em;color:#15181E}
 .gx-in p:not(.gx-h){margin:0 0 20px;font-size:.88rem;line-height:1.85;color:#3A3F47}
@@ -712,7 +718,7 @@ h1,h2,h3{color:#111;letter-spacing:-.01em}
 .gx-bg{display:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;cursor:pointer;place-content:center;gap:5px}
 .gx-bg i{display:block;width:22px;height:2px;background:#15181E;transition:transform .2s,opacity .2s}
 .gx.open .gx-bg i:nth-child(1){transform:translateY(7px) rotate(45deg)}.gx.open .gx-bg i:nth-child(2){opacity:0}.gx.open .gx-bg i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(max-width:1080px){.gx-pw{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}.gx-ft{display:none}}
+@media(max-width:1080px){.gx-pw{grid-template-columns:minmax(0,1fr)}.gx-ft{display:none}}
 @media(max-width:900px){
 .gx-w{height:60px}.gx-logo svg{height:21px}
 .gx-bg{display:grid}
@@ -859,12 +865,9 @@ const sc=()=>document.documentElement.classList.toggle("scrolled",scrollY>8);add
 </section>
 
 <section class="sec ap" id="issues"><div class="w">
-  <div class="ttl"><h2>こんなお悩みはありませんか</h2></div>
-  <div class="scn s3">
-    <div><b>人ごとにAIに作らせた回答が、食い違う</b><span>別の顧客と条件を比べられ、信用を落とす</span></div>
-    <div><b>「前の担当者はOKと言った」と言われる</b><span>誰が・いつ・なぜ決めたのか確かめられない</span></div>
-    <div><b>AIにどこまで任せてよいか、決まらない</b><span>結局、人が全件を見直していて速くならない</span></div>
-  </div>
+  <div class="ttl"><h2>こんな課題、ありませんか？</h2></div>
+  <div class="pains"><div class="pain"><span class="pa">AI導入の担当者</span><b>AIを入れたら、人と違う答えを返して顧客とトラブルに</b><p>何を基準に答えさせるのか、そもそも誰も決めていない</p></div><div class="pain"><span class="pa">事業責任者</span><b>「あの人に聞かないと分からない」が、部署のあちこちにある</b><p>判断が人に偏り、休みや退職のたびに業務が止まる</p></div><div class="pain"><span class="pa">現場のマネージャー</span><b>AIを入れたのに、結局ぜんぶ人が見直していて作業が減らない</b><p>どこまでAIに任せていいか、線が引けていない</p></div></div>
+  <p class="pains-to">Samecallなら、判断の基準をそろえて、人もAIも同じ答えに。</p>
 </div></section>
 
 <section class="sec" id="how"><div class="w">

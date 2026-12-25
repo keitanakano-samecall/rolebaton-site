@@ -536,6 +536,15 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .plans.one{grid-template-columns:minmax(0,1fr);max-width:520px}
 @media(max-width:900px){.shg,.dg{grid-template-columns:minmax(0,1fr)}.shu{justify-self:stretch}.pdf{max-width:300px;margin:0 auto}.scn.s3{grid-template-columns:minmax(0,1fr)}}
 .dmo .ttl{margin-bottom:clamp(24px,3vw,36px)}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pain{position:relative;display:flex;flex-direction:column;padding:28px 26px 26px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(21,24,30,.05),0 0 0 1px #E3E6EA}
+.pa{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;background:#EEF3F8;color:#2D5B88;font-size:.74rem;font-weight:700;margin-bottom:16px}
+.pa::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pain b{display:block;font-size:1.08rem;line-height:1.65;color:#15181E;margin-bottom:14px}
+.pain p{margin:auto 0 0;padding-top:14px;border-top:1px solid #EEF0F3;font-size:.86rem;line-height:1.8;color:#5B6270}
+.pains-to{margin:clamp(32px,4vw,48px) 0 0;text-align:center;font-size:clamp(1.05rem,1.6vw,1.25rem);font-weight:700;color:#15181E}
+.pains-to::after{content:"";display:block;width:1px;height:40px;margin:18px auto 0;background:linear-gradient(#2D5B88,transparent)}
+@media(max-width:860px){.pains{grid-template-columns:minmax(0,1fr);gap:14px}.pain{padding:22px 20px}}
 .dv{display:grid;gap:0;border:1px solid #D5D9E0;background:#fff}
 .vf{position:relative;aspect-ratio:1280/760;background:#F3F6FA;overflow:hidden}
 .vf video{display:block;width:100%;height:100%;object-fit:cover}
@@ -578,6 +587,12 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 </div>
   </div>
 </section>
+
+<section class="sec ap" id="issues"><div class="w">
+  <div class="ttl"><h2>こんな課題、ありませんか？</h2></div>
+  <div class="pains"><div class="pain"><span class="pa">CS責任者</span><b>ベテランの退職が決まった。担当顧客の事情は、本人の頭の中にしかない</b><p>CRMに残っているのは、履歴と議事録だけ。約束や経緯は書かれていない</p></div><div class="pain"><span class="pa">後任の担当者</span><b>「前の方はOKと言ってましたよ」と、顧客に言われる</b><p>何をいつ約束したのか分からず、関係を作り直すところから</p></div><div class="pain"><span class="pa">事業責任者</span><b>担当が替わるたびに、更新や解約の判断が揺れる</b><p>引き継ぎ書を頼んでも、離任前の本人は通常業務で手が回らない</p></div></div>
+  <p class="pains-to">tsuguなら、前任者がいるうちに、頭の中まで引き継げます。</p>
+</div></section>
 
 <section class="sec dmo" id="demo"><div class="w">
   <div class="ttl"><h2>引き継ぎ書ができるまで</h2><p>やりとりを集めて、記録に残らない暗黙知は前任者に聞く。それだけで引き継ぎ書ができあがります。</p></div>

@@ -18,7 +18,7 @@
 .gx-p{position:absolute;left:0;right:0;top:100%;display:none;background:#fff;border-top:1px solid #E3E6EA;box-shadow:0 28px 48px rgba(21,24,30,.16)}
 .gx-it.open .gx-p{display:block;animation:gxIn .45s cubic-bezier(.16,1,.3,1)}
 @keyframes gxIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-.gx-pw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:40px;padding-block:36px 40px}
+.gx-pw{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:40px;padding-block:36px 40px}
 .gx-in{padding-right:24px;border-right:1px solid #E3E6EA}
 .gx-h{margin:0 0 12px;font-size:1.55rem;font-weight:900;letter-spacing:.02em;color:#15181E}
 .gx-in p:not(.gx-h){margin:0 0 20px;font-size:.88rem;line-height:1.85;color:#3A3F47}
@@ -44,7 +44,7 @@
 .gx-bg{display:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;cursor:pointer;place-content:center;gap:5px}
 .gx-bg i{display:block;width:22px;height:2px;background:#15181E;transition:transform .2s,opacity .2s}
 .gx.open .gx-bg i:nth-child(1){transform:translateY(7px) rotate(45deg)}.gx.open .gx-bg i:nth-child(2){opacity:0}.gx.open .gx-bg i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(max-width:1080px){.gx-pw{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}.gx-ft{display:none}}
+@media(max-width:1080px){.gx-pw{grid-template-columns:minmax(0,1fr)}.gx-ft{display:none}}
 @media(max-width:900px){
 .gx-w{height:60px}.gx-logo svg{height:21px}
 .gx-bg{display:grid}
