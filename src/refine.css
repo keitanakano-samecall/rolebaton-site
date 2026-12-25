@@ -60,22 +60,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .pop .btn{border-radius:999px!important}
 @keyframes rfPop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 
-/* 会社サイトのトップ：暗いヒーロー、ゆっくり動くグリッドと光 */
-.hero{background:#0B0D12!important;color:#fff;min-height:min(86vh,820px);display:flex;align-items:center;padding:clamp(96px,12vw,160px) 0!important;isolation:isolate}
-.hero .bgb{display:none}
-.hero::before{content:"";position:absolute;inset:-64px;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 75% 40%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 75% 40%,#000 0%,transparent 75%);animation:rfGrid 24s linear infinite}
-.hero::after{content:"";position:absolute;z-index:-1;width:min(70vw,900px);aspect-ratio:1;right:-18vw;top:-30%;border-radius:50%;background:radial-gradient(circle,rgba(45,91,136,.55) 0%,rgba(45,91,136,0) 65%);filter:blur(20px);animation:rfGlow 14s ease-in-out infinite alternate}
-.hero .w{width:100%}
-.hero h1{color:#fff!important;animation:none!important}
-.hero h1 em{color:#8FB3D9}
-.hero h1 span{display:inline-block;animation:rfLine 1.3s var(--ez) both}
-.hero h1 span+br+span{animation-delay:.14s}
-.hero .ld{color:rgba(255,255,255,.72)!important}
-.hero .btn{background:#fff!important;color:#15181E!important;border-color:#fff!important}
-.hero .btn.ol{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.5)!important}
-.hero .btn.ol:hover{border-color:#fff!important;background:rgba(255,255,255,.08)!important}
-@keyframes rfGrid{to{transform:translate(64px,64px)}}
-@keyframes rfGlow{from{transform:translate(0,0) scale(1)}to{transform:translate(-8vw,12vh) scale(1.15)}}
+/* ヒーロー：見出しを1行ずつ */
+.hero h1{animation:rfLine 1.2s var(--ez) both!important}
 @keyframes rfLine{from{opacity:0;transform:translateY(60%);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -20% 0)}}
 
 /* サービスページのヒーロー：見出しも行ごとに */
@@ -89,6 +75,6 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .cta{background:#0B0D12!important}
 .cta .btn{border-radius:999px!important}
 
-@media (prefers-reduced-motion: reduce){.hero::before,.hero::after,.hero h1 span,.sh h1,.pop{animation:none!important}.js .thr{filter:none;opacity:1;transform:none}.btn:hover{transform:none}}
+@media (prefers-reduced-motion: reduce){.hero h1,.sh h1,.pop{animation:none!important}.js .thr{filter:none;opacity:1;transform:none}.btn:hover{transform:none}}
 .hd{border-bottom:1px solid var(--hair)!important;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
 .sh .bgb,.cta .bgb{display:none}
