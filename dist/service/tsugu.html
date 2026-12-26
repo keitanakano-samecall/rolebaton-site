@@ -1033,7 +1033,7 @@ const sc=()=>document.documentElement.classList.toggle("scrolled",scrollY>8);add
   <div class="btns"><a class="btn" href="/service/contact?type=spot">スポットで依頼する</a></div>
 </div></section>
 </main>
-<aside class="pop" id="pop" aria-label="無料PoCのご案内" hidden><button type="button" class="px" aria-label="閉じる">×</button><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><div><b>無料PoC 受付中（先着5社）</b><span>引き継ぎ書づくりの検証にご協力いただける企業様を募集しています。ヒアリングへのご協力が条件です。</span></div><a class="btn sm" href="/service/contact?type=poc">PoCに申し込む</a></aside>
+<aside class="pop" id="pop" aria-label="急ぎの引き継ぎのご案内" hidden><button type="button" class="px" aria-label="閉じる">×</button><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><div><b>急ぎの引き継ぎ、承ります</b><span>前任者1名分から、最短5営業日で引き継ぎ書をお渡しします。</span></div><a class="btn sm" href="/service/contact?type=spot">依頼する</a></aside>
 <script>(()=>{const p=document.getElementById("pop");let c=false;try{c=sessionStorage.getItem("rbpoc")==="1"}catch(e){}const s=()=>{if(!c&&scrollY>500)p.hidden=false};addEventListener("scroll",s,{passive:true});s();p.querySelector(".px").onclick=()=>{p.hidden=true;c=true;try{sessionStorage.setItem("rbpoc","1")}catch(e){}};})();</script>
 
 <footer><div class="w">
