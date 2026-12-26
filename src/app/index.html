@@ -678,7 +678,7 @@ function vSys(){
 }
 function sysModal(id){
   const dir = id === "gw", s = dir ? S.dir : S.src.find(x => x.id === id), on = s.st === "接続済み";
-  $("ov").innerHTML = `<div class="mdl" role="dialog" aria-label="${esc(s.nm)}"><form class="card" id="fsys" data-id="${id}"><div class="ch"><h2 style="display:flex;gap:8px;align-items:center">${ico(id)}${esc(s.nm)}</h2><div class="r">${chip(s.st, on ? "c-g" : "")}</div></div><div class="cb" style="display:grid;gap:14px">
+  $("ov").innerHTML = `<div class="mdl" role="dialog" aria-label="${esc(s.nm)}"><form class="card" id="fsys" data-id="${id}"><div class="ch"><h2>${esc(s.nm)}</h2><div class="r">${chip(s.st, on ? "c-g" : "")}</div></div><div class="cb" style="display:grid;gap:14px">
     <label class="fl">接続アカウント<input class="in" id="sy-acct" value="${esc(s.acct || "admin@example.com")}" required autocomplete="off"></label>
     ${dir ? "" : `<fieldset style="border:0;padding:0;margin:0;display:grid;gap:2px"><legend class="sub" style="margin-bottom:4px">取り込み対象</legend>${s.it.map((it, j) => `<label style="display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px"><input type="checkbox" data-sy="${j}" ${it[1] ? "checked" : ""}>${esc(it[0])}</label>`).join("")}</fieldset>`}
     <label class="fl">同期<select class="f" id="sy-freq">${["毎時","毎日","手動"].map(f => `<option ${f === s.freq ? "selected" : ""}>${f}</option>`).join("")}</select></label>
@@ -999,15 +999,16 @@ const INSTR = "判断が絡む作業は、先にRolebatonで判断とガード�
 const TOOLS = [["search_decisions","判断を探す"],["get_skill","スキルとガードレールを取得"],["check_guardrails","ガードレールを確認"],["report_decision","結果や台帳にない場面を書き戻す"]];
 const LKC = {"判断を返した":"c-ok", "スキルを実行":"c-b", "人に回した":"c-b", "注意を付けて返した":"c-due", "台帳になし":"c-r", "送信前に停止":"c-r"};
 function vAiSet(){
-  return `<h2 class="sec">アシスタント</h2><div class="sys">${S.aic.map(a => { const on = a.st === "接続済み";
-    return `<div class="card${on ? "" : " off"}"><div class="ch"><h2>${ico(a.id)}${esc(a.nm)}</h2><div class="r">${chip(a.st, on ? "c-g" : "")}</div></div><div class="cb">${dl([["接続方法", "MCP"], ["参照できる範囲", a.scope], ["期限切れの判断", a.stale], ["書き戻し", a.wb ? "する" : "しない"], ["利用者", on ? a.users + "人" : "—"], ["最終利用", a.last || "—"]])}</div>
-      <div class="ft">${on ? `<button class="btn" data-a="aicfg" data-id="${a.id}">設定</button>` : `<button class="btn pri" data-a="aicfg" data-id="${a.id}">接続</button>`}</div></div>`; }).join("")}</div>
-  <div class="g2">${card("MCPサーバー", `<div class="cb">${dl([["URL", MCPU], ["認証", "OAuth（Google Workspace）"]])}<div style="margin-top:10px"><button class="btn" data-a="copy" data-t="url">URLをコピー</button></div></div>${tbl("", ["ツール","内容"], TOOLS.map(t => `<tr><td><code>${t[0]}</code></td><td>${t[1]}</td></tr>`))}`)}
-    ${card("共通の指示", `<div class="cb"><pre class="skl" style="max-height:none">${esc(INSTR)}</pre><div style="margin-top:10px"><button class="btn" data-a="copy" data-t="instr">コピー</button></div></div>`)}</div>`;
+  const on = S.aic.filter(a => a.st === "接続済み").length;
+  return `<div class="card"><div class="ch"><h2>アシスタント（${on}／${S.aic.length} 接続済み）</h2></div>${tbl("stack", ["アシスタント","状況","参照できる範囲","期限切れの判断","書き戻し",'<span class="n">利用者</span>',"最終利用",""], S.aic.map(a => { const c = a.st === "接続済み";
+    return `<tr><td><b>${esc(a.nm)}</b><div class="sub">MCP</div></td><td>${c ? chip("接続済み", "c-g") : `<span class="sub">未接続</span>`}</td><td>${c ? esc(a.scope) : "—"}</td><td>${c ? esc(a.stale) : "—"}</td><td>${c ? (a.wb ? "する" : "しない") : "—"}</td><td class="n">${c ? a.users + "人" : "—"}</td><td>${esc(a.last || "—")}</td><td class="n">${c ? `<button class="btn" data-a="aicfg" data-id="${a.id}">設定</button>` : `<button class="btn pri" data-a="aicfg" data-id="${a.id}">接続</button>`}</td></tr>`; }))}</div>
+  <div class="card"><div class="ch"><h2>MCPサーバー</h2><div class="r"><button class="btn" data-a="copy" data-t="url">URLをコピー</button></div></div>${tbl("stack", ["項目","内容"], [["URL", `<code>${esc(MCPU)}</code>`], ["認証", "OAuth（Google Workspace）"]].map(([k, v]) => `<tr><td style="width:14em" class="sub">${k}</td><td>${v}</td></tr>`))}</div>
+  <div class="card"><div class="ch"><h2>ツール（${TOOLS.length}）</h2></div>${tbl("stack", ["ツール","内容"], TOOLS.map(t => `<tr><td style="width:14em"><code>${t[0]}</code></td><td>${t[1]}</td></tr>`))}</div>
+  <div class="card"><div class="ch"><h2>共通の指示</h2><div class="r"><button class="btn" data-a="copy" data-t="instr">コピー</button></div></div><div class="cb"><pre class="skl" style="max-height:none">${esc(INSTR)}</pre></div></div>`;
 }
 function aicModal(id){
   const a = S.aic.find(x => x.id === id), all = a.scope === "すべての部署" || a.scope === "—";
-  $("ov").innerHTML = `<div class="mdl" role="dialog" aria-label="${esc(a.nm)}"><form class="card" id="faic" data-id="${id}"><div class="ch"><h2>${ico(a.id)} ${esc(a.nm)}</h2></div><div class="cb" style="display:grid;gap:12px">
+  $("ov").innerHTML = `<div class="mdl" role="dialog" aria-label="${esc(a.nm)}"><form class="card" id="faic" data-id="${id}"><div class="ch"><h2>${esc(a.nm)}</h2></div><div class="cb" style="display:grid;gap:12px">
     <fieldset style="border:0;padding:0;margin:0;display:grid;gap:2px"><legend class="sub" style="font-size:13px;margin-bottom:4px">参照できる範囲</legend>${depts().map(dp => `<label style="display:flex;gap:8px;align-items:center;min-height:34px;font-size:14px"><input type="checkbox" data-sc="${esc(dp)}" ${all || a.scope.includes(dp) ? "checked" : ""}>${esc(dp)}</label>`).join("")}</fieldset>
     <label class="fl">見直し期限切れの判断<select class="f" id="ac-st">${["返さない","注意を付けて返す"].map(o => `<option ${o === a.stale ? "selected" : ""}>${o}</option>`).join("")}</select></label>
     <label style="display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px"><input type="checkbox" id="ac-wb" ${a.wb || a.st !== "接続済み" ? "checked" : ""}>結果と台帳にない場面を書き戻す</label>
