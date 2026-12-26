@@ -1,4 +1,6 @@
 // samecall.ai/app/api/* … 画面モックのデータを D1 に読み書きする（ロジック・入力チェックは持たない）
+// samecall.ai/mcp/<token> … 判断台帳の MCP サーバー（mcp.js）
+import { mcp } from "./mcp.js";
 // 画面の状態のうち、残すものだけをテーブルに分けて保存する
 const T = {
   hs:     ["handovers",   {name:"nm", dept:"dept", kind:"kind", leave_date:"leave"}],
@@ -37,7 +39,10 @@ function upsert(env, ws, k, row, i, now) {
 
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url), path = url.pathname.replace(/^\/app\/api/, ""), ws = wsOf(url);
+    const url = new URL(req.url);
+    const mm = url.pathname.match(/^\/mcp(?:\/([A-Za-z0-9_-]{1,80}))?\/?$/);
+    if (mm) return env.DB ? mcp(req, env, mm[1] || "") : json({error: "no database"}, 503);
+    const path = url.pathname.replace(/^\/app\/api/, ""), ws = wsOf(url);
     if (!env.DB) return json({error: "no database"}, 503);
     try {
       if (req.method === "GET" && path === "/state") return json(await state(env, ws));

@@ -1401,15 +1401,15 @@ function drawer(){
 /* ---------- AIアシスタント連携 ---------- */
 R.AIC.forEach(a => { SI[a.id] = a; });
 S.aic = R.AIC.map(a => clone(a)); S.log = R.LOG.map(x => x.slice()); S.ref = Object.assign({}, R.REF); S.chat = []; S.busy = false; S.asst = "cl";
-const MCPU = "https://mcp.samecall.example/v1";
+const MCPU = "https://samecall.ai/mcp/••••••••";
 const INSTR = "判断が絡む作業は、先にSamecallで判断とガードレールを確認してから進める。\n見直し期限が切れた判断は、オーナーへの確認をすすめる。\nSamecallに判断がない場面は、Samecallに判断の候補として書き戻す。";
-const TOOLS = [["search_decisions","判断を探す"],["get_skill","スキルとガードレールを取得"],["check_guardrails","ガードレールを確認"],["report_decision","結果や台帳にない場面を書き戻す"]];
+const TOOLS = [["search_decisions","判断台帳から関係する基準を探す"],["get_decision","基準を番号で取得"],["report_decision","結果（基準で回答・範囲外で人に回した・基準がなかった）を書き戻す"]];
 const LKC = {"判断を返した":"c-ok", "スキルを実行":"c-b", "人に回した":"c-b", "注意を付けて返した":"c-due", "台帳になし":"c-r", "送信前に停止":"c-r"};
 function vAiSet(){
   const on = S.aic.filter(a => a.st === "接続済み").length;
   return `<div class="card"><div class="ch"><h2>アシスタント（${on}／${S.aic.length} 接続済み）</h2></div>${tbl("stack", ["アシスタント","状況","参照できる範囲","期限切れの判断","書き戻し",'<span class="n">利用者</span>',"最終利用",""], S.aic.map(a => { const c = a.st === "接続済み";
     return `<tr><td><b>${esc(a.nm)}</b><div class="sub">MCP</div></td><td>${c ? chip("接続済み", "c-g") : `<span class="sub">未接続</span>`}</td><td>${c ? esc(a.scope) : "—"}</td><td>${c ? esc(a.stale) : "—"}</td><td>${c ? (a.wb ? "する" : "しない") : "—"}</td><td class="n">${c ? a.users + "人" : "—"}</td><td>${esc(a.last || "—")}</td><td class="n">${c ? `<button class="btn" data-a="aicfg" data-id="${a.id}">設定</button>` : `<button class="btn pri" data-a="aicfg" data-id="${a.id}">接続</button>`}</td></tr>`; }))}</div>
-  <div class="card"><div class="ch"><h2>MCPサーバー</h2><div class="r"><button class="btn" data-a="copy" data-t="url">URLをコピー</button></div></div>${tbl("stack", ["項目","内容"], [["URL", `<code>${esc(MCPU)}</code>`], ["認証", "OAuth（Google Workspace）"]].map(([k, v]) => `<tr><td style="width:14em" class="sub">${k}</td><td>${v}</td></tr>`))}</div>
+  <div class="card"><div class="ch"><h2>MCPサーバー</h2><div class="r"><button class="btn" data-a="copy" data-t="url">URLをコピー</button></div></div>${tbl("stack", ["項目","内容"], [["URL", `<code>${esc(MCPU)}</code>`], ["認証", "URLに含むトークン（デモ）"]].map(([k, v]) => `<tr><td style="width:14em" class="sub">${k}</td><td>${v}</td></tr>`))}</div>
   <div class="card"><div class="ch"><h2>ツール（${TOOLS.length}）</h2></div>${tbl("stack", ["ツール","内容"], TOOLS.map(t => `<tr><td style="width:14em"><code>${t[0]}</code></td><td>${t[1]}</td></tr>`))}</div>
   <div class="card"><div class="ch"><h2>共通の指示</h2><div class="r"><button class="btn" data-a="copy" data-t="instr">コピー</button></div></div><div class="cb"><pre class="skl" style="max-height:none">${esc(INSTR)}</pre></div></div>`;
 }
