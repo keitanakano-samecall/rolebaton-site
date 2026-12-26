@@ -272,6 +272,67 @@ CONTACT = '''<div class="pgh"><h1 class="hd2"><span>CONTACT</span>お問い合�
 </div>
 </div>'''
 
+POC = '''<div class="pgh"><h1 class="hd2"><span>PoC</span>Samecall 有償PoC</h1></div>
+<div class="pg2 pg-poc">
+<div class="pg-side">
+  <p class="pg-cp">1部署・6週間で、判断をそろえてAIに渡すところまでを、実際の業務で試します。</p>
+  <p class="pg-tx">効果は、AIの利用量ではなく、見直しと食い違いがどれだけ減ったかで、前後を比べてお示しします。</p>
+</div>
+<div>
+<h2 class="pg-h2">進め方</h2>
+<dl class="pg-rows">
+  <div><dt>STEP 1<small>第1週</small></dt><dd><b>測って、決める</b><p>対象の業務と論点を決め、いまの確認工数と食い違いの件数を測ります。</p></dd></div>
+  <div><dt>STEP 2<small>第2〜3週</small></dt><dd><b>見つけて、そろえる</b><p>過去のやり取りから食い違いと1人に偏った判断を洗い出し、決める人が基準を確定します。</p></dd></div>
+  <div><dt>STEP 3<small>第4〜5週</small></dt><dd><b>渡して、見張る</b><p>任せる範囲と止める条件を決めてAIに渡し、送信前チェックを実際の業務で動かします。</p></dd></div>
+  <div><dt>STEP 4<small>第6週</small></dt><dd><b>比べて、判断する</b><p>第1週と第6週を比べたレポートをもとに、本導入するか・どの部署に広げるかを一緒に判断します。</p></dd></div>
+</dl>
+<h2 class="pg-h2">PoCで測ること</h2>
+<dl class="pg-rows">
+  <div><dt>確認工数</dt><dd><p>AIや担当者の回答を、人が見直している時間（1件あたり）</p></dd></div>
+  <div><dt>食い違いの件数</dt><dd><p>同じ論点で答えが割れた件数と、送信前に止めた件数</p></dd></div>
+  <div><dt>AIに任せられる範囲</dt><dd><p>判断台帳に基準がある論点の割合</p></dd></div>
+  <div><dt>判断の残り方</dt><dd><p>決めた人・理由・見直し期限が残っている論点の数</p></dd></div>
+</dl>
+<h2 class="pg-h2">料金と体制</h2>
+<dl class="pg-rows">
+  <div><dt>料金</dt><dd><p>お見積り（1部署・6週間）。対象の業務とツールをうかがってお出しします。</p></dd></div>
+  <div><dt>お渡しするもの</dt><dd><ul><li>食い違いの一覧と、最初の判断台帳</li><li>AIに任せる範囲と止める条件</li><li>確認工数・食い違い件数の前後比較レポート</li></ul></dd></div>
+  <div><dt>ご負担</dt><dd><p>責任者の方は週30分の定例、決める人は週2回・30分ほどの確認です。ほかに、対象ツールの閲覧権限の設定（またはやり取りのエクスポート）をお願いします。現場の方の業務は変わりません。</p></dd></div>
+</dl>
+</div>
+</div>
+<div class="pg-fmw" id="form">
+<h2 class="pg-h2">PoCのご相談</h2>
+<p class="pg-tx">対象にしたい業務や、いまお使いのツールをお書きください。担当者よりメールでご連絡します。</p>
+<div class="card pg-fm">
+<form class="fm" id="fm" novalidate>
+  <fieldset><legend>ご用件<span class="rq">必須</span></legend>
+    <div class="chs">
+      <label><input type="radio" name="kind" value="資料請求">資料請求</label>
+      <label><input type="radio" name="kind" value="スポットの依頼">スポットの依頼</label>
+      <label><input type="radio" name="kind" value="継続プランの相談">継続プランの相談</label>
+      <label><input type="radio" name="kind" value="PoCの相談" checked>PoCの相談</label>
+      <label><input type="radio" name="kind" value="その他">その他</label>
+    </div>
+  </fieldset>
+  <div class="cf2">
+    <div><label for="company">会社名<span class="rq">必須</span></label><input type="text" id="company" name="company" autocomplete="organization" maxlength="100" required></div>
+    <div><label for="name">お名前<span class="rq">必須</span></label><input type="text" id="name" name="name" autocomplete="name" maxlength="60" required></div>
+  </div>
+  <div class="cf2">
+    <div><label for="email">メールアドレス<span class="rq">必須</span></label><input type="email" id="email" name="email" autocomplete="email" maxlength="120" required></div>
+    <div><label for="tel">電話番号<span class="op">任意</span></label><input type="tel" id="tel" name="tel" autocomplete="tel" maxlength="20"></div>
+  </div>
+  <div><label for="message">お問い合わせ内容<span class="op">任意</span></label><textarea id="message" name="message" maxlength="2000"></textarea></div>
+  <div class="hp" aria-hidden="true"><label for="website">website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  <label class="agree"><input type="checkbox" id="agree" required><span><a href="/privacy" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
+  <div class="msg" id="msg" hidden></div>
+  <button class="btn" type="submit" id="send">送信する</button>
+</form>
+<div class="done" id="done" hidden><h2>送信しました</h2><p>担当者よりメールでご連絡します。</p><a class="btn ol" href="/">トップへ戻る</a></div>
+</div>
+</div>'''
+
 CONTACT_JS = '''<script>
 (() => {
   const ENDPOINT = __EP__;
@@ -411,13 +472,14 @@ def no_index(text):
 w = lambda name, text: open(os.path.join(D, name), "w").write(no_index(prefix(foot(brand(corp(text), name)))))
 w("tsugu.html", spot)
 w("samecall.html", sc)
+w("poc.html", subpage("Samecall 有償PoC｜Samecall", "Samecallの有償PoC。1部署・6週間で、判断をそろえてAIに渡すところまでを実際の業務で試し、効果を前後で比べます。", "/poc", POC, script=CONTACT_JS, wide=True))
 w("contact.html", subpage("お問い合わせ｜Rolebaton", "Rolebatonへのお問い合わせ・資料請求・スポットのご依頼はこちらから。", "/contact", CONTACT, script=CONTACT_JS, wide=True))
 w("privacy.html", subpage("個人情報の取り扱い｜Rolebaton", "Rolebatonの個人情報の取り扱いについて。", "/privacy", PRIVACY))
 w("404.html", subpage("ページが見つかりません｜Rolebaton", "", "/404", NOTFOUND, noindex=True))
 if not P:
     w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in ["/samecall", "/tsugu", "/contact", "/privacy"]) + "</urlset>\n")
+  + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in ["/samecall", "/poc", "/tsugu", "/contact", "/privacy"]) + "</urlset>\n")
 open(os.path.join(OUT, "_redirects"), "w").write(f"{P} {G}/#solution 301\n{P}/ {G}/#solution 301\n{P}/index.html {G}/#solution 301\n/rolebaton {G}/#solution 301\n{P}/spot {P}/tsugu 301\n{P}/scenes {G}/#solution 301\n{P}/scenes.html {G}/#solution 301\n{P}/spot.html {P}/tsugu 301\n/rolebaton/* {P}/:splat 301\n")
 open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n"
   "  Strict-Transport-Security: max-age=31536000\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/app/*\n  X-Robots-Tag: noindex\n")

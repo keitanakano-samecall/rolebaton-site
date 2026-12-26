@@ -129,3 +129,12 @@ b,strong,h4,h5,h6,summary,th{font-weight:600!important}
 .pgh .hd2>span{font:600 clamp(2.6rem,6.4vw,5.4rem)/1 var(--fp);letter-spacing:-.035em;color:var(--ink)}
 .cpg .pg-fm .fm .btn{border-radius:99px}
 .pains:not(.pr) .pain b:last-child{margin-bottom:0}
+/* PoCページ */
+.pg-poc{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+.pg-h2{margin:0 0 20px;font-size:clamp(1.2rem,1.8vw,1.45rem);color:var(--ink)}
+.pg-poc .pg-rows{margin:0 0 clamp(48px,6vw,72px)}
+.pg-rows dt small{display:block;margin-top:2px;font-size:.8rem;font-weight:500;color:var(--muted)}
+.pg-rows dd b{display:block;margin-bottom:4px;color:var(--ink)}
+.pg-fmw{max-width:860px;margin:clamp(24px,4vw,48px) auto 0;padding-top:clamp(48px,6vw,72px);border-top:1px solid var(--line)}
+.pg-fmw .pg-tx{margin-bottom:24px}
+@media(max-width:900px){.pg-poc{grid-template-columns:minmax(0,1fr)}}
