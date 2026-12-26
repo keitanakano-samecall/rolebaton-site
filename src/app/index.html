@@ -730,7 +730,7 @@ const lack = d => [d.why ? "" : "理由が未登録", stale(d) ? "見直しが�
 const hrs = a => Math.round(a.n * a.m / 6) / 10;
 const APPS = {
   ho:{nm:"引き継ぎ", c:"var(--or)", i:"引", home:"handovers", nav:[["handovers","引き継ぎ","h"],["docs","引き継ぎ書","doc"],["settings","設定","s"]]},
-  dv:{nm:"判断台帳", c:"#0B827C", i:"判", home:"dv", nav:[["dv","ホーム","dv"],["-","決める"],["dv-issues","決める論点","dvs"],["dv-inbox","AIに任せられそうな判断","dvi"],["dv-flow","全社とプロジェクト","dvf"],["-","任せる"],["dv-ai","AIのスキル","dva"],["-","見張る"],["dv-log","AIの回答","dvw"],["dv-review","見直しが必要な基準","dvv"],["-","台帳"],["decisions","すべての基準","d"],["-","現場から見ると"],["dv-chat","AIに聞く","dvc"],["dv-find","基準を探す","dvk"],["settings","設定","s"]]}
+  dv:{nm:"判断台帳", c:"#0B827C", i:"判", home:"dv", nav:[["dv","ホーム","dv"],["-","決める"],["dv-issues","決める論点","dvs"],["dv-inbox","AIに任せられそうな判断","dvi"],["dv-flow","全社とプロジェクト","dvf"],["-","任せる"],["dv-ai","AIのスキル","dva"],["-","振り返る"],["dv-log","AIの回答","dvw"],["dv-review","見直しが必要な基準","dvv"],["-","台帳"],["decisions","すべての基準","d"],["dv-find","基準を探す","dvk"],["settings","設定","s"]]}
 };
 const PF = f => S.people.find(p => fam(p) === f);
 const impc = i => i === "高" ? "c-r" : i === "中" ? "c-due" : "";
@@ -883,7 +883,7 @@ function vIssue(x){
   <div class="card"><div class="oh">${OI("#0B827C", "論")}<div><small>論点 ・ ${x.id}</small><h1>${esc(x.nm)}</h1></div><div class="r">${chip(x.kind, kC(x.kind))}</div></div>
     <div class="path" aria-label="ステージ">${IST.map((s, i) => `<span class="${i < si ? "ok" : i === si ? "cur" : ""}">${s}</span>`).join("")}</div></div>
   <div class="two"><div class="stk">
-    ${sd ? card("組織の基準", `<div class="cb">${rcD(sd)}</div>`, w ? `<a class="btn" href="#ax-${w.id}">スキルを開く</a>` : `<span style="display:inline-flex;gap:8px"><a class="btn" href="#dv-chat">AIで試す</a><button class="btn pri" data-a="is2ai" data-id="${x.id}">AIに引き継ぐ</button></span>`)
+    ${sd ? card("組織の基準", `<div class="cb">${rcD(sd)}</div>`, w ? `<a class="btn" href="#ax-${w.id}">スキルを開く</a>` : `<span style="display:inline-flex;gap:8px"><button class="btn pri" data-a="is2ai" data-id="${x.id}">AIに引き継ぐ</button></span>`)
       : x.st === "新規" ? card("組織の基準", `<div class="cb"><button class="btn pri" data-a="isgo" data-id="${x.id}">基準を決める</button></div>`) : card("組織の基準を決める", form)}
     ${x.ai ? card(`AIが返した答え（${x.ai.length}）`, tbl("stack", ["日付","誰が","顧客","AI","答え"], x.ai.map(r => `<tr><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="sub">${esc(r[3])}</td><td><b>「${esc(r[4])}」</b></td></tr>`)), sd ? chip("基準に統一済み", "c-ok") : chip(`答えが${new Set(x.ai.map(r => r[4])).size}通り`, "c-r")) : ""}
     ${ds.length ? card(`いまの判断（${ds.length}）`, tbl("stack", ["部署","基準","判断している人",""], ds.map(d => `<tr><td style="white-space:nowrap">${esc(dDept(d))}</td><td><a href="#${d.id.toLowerCase()}">${esc(d.rule)}</a><div class="sub">${d.id}${d.exc ? " ・ 例外：" + esc(d.exc) : ""}</div></td><td>${esc(d.dep)}</td><td>${d.sup ? chip("置き換え済み", "") : ""}</td></tr>`))) : ""}
@@ -1019,7 +1019,7 @@ function vLog(){
   const tot = Object.values(S.ref).reduce((a, b) => a + b, 0), L = S.log, found = L.filter(x => x[4] !== "台帳になし").length;
   const top = Object.entries(S.ref).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id, n]) => [D(id), n]).filter(x => x[0]);
   const miss = L.filter(x => x[4] === "台帳になし");
-  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1>AIの回答</h1></div><div class="r"><a class="btn pri" href="#dv-chat">AIアシスタントで試す</a></div></div></div>
+  return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1>AIの回答</h1></div><div class="r"></div></div></div>
   <div class="kpi"><div class="card"><span>参照（30日）</span><b>${tot}</b></div><div class="card"><span>基準が見つかった</span><b>${Math.round(found / L.length * 100)}%</b></div><div class="card"><span>基準になかった</span><b class="r">${miss.length}</b></div><div class="card"><span>人に回した</span><b>${L.filter(x => x[4] === "人に回した").length}</b></div></div>
   <div class="g2">${card("よく参照される基準", tbl("stack", ["判断",'<span class="n">参照</span>',"見直し","オーナー"], top.map(([d, n]) => `<tr><td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${d.id} ・ ${esc(dDept(d))}</div></td><td class="n">${n}</td><td>${stale(d) ? chip("必要", "c-due") : chip(d.ck, "")}</td><td>${esc(own(d))}</td></tr>`)))}
     ${card(`基準になかった質問（${miss.length}）`, `<div class="cb"><ul class="dcl">${miss.map(x => `<li><span style="display:inline-flex;gap:8px;align-items:center">${ico(x[1])}<b>${esc(x[3])}</b></span><small><span>${esc(x[2])}</span><span>${esc(x[0])}</span>${/IS-\d+/.test(x[6]) ? `<a href="#${x[6].match(/IS-\d+/)[0].toLowerCase()}">${chip(x[6], "c-b")}</a>` : ""}</small></li>`).join("")}</ul></div>`, `<a href="#dv-issues">論点</a>`)}</div>
@@ -1064,7 +1064,7 @@ function vFind(){
   const q = (S.fq || "").trim(), xs = S.ds.filter(d => inSc(d) && !d.sup && (!q || [d.sc, d.rule, d.exc].join(" ").includes(q)));
   return `<div class="card"><div class="oh"><div><h1>基準を探す</h1></div><div class="r"><input class="in" id="fq" value="${esc(S.fq || "")}" placeholder="例：値引き、経費、障害" aria-label="基準を検索" style="width:280px" autocomplete="off"></div></div>
     <ul class="fnd">${xs.map(d => `<li><div class="fh"><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a>${scChip(scOf(d))}</div><p>${esc(d.rule)}</p>${d.exc ? `<p class="sub">例外：${esc(d.exc)}</p>` : ""}<small>決めた人 ${esc(own(d))} ・ 見直し ${nextRv(d)}</small></li>`).join("")}</ul>
-    ${xs.length ? "" : `<div class="cb sub">見つかりません。AIに聞くと、決める人に質問として届きます。</div>`}</div>`;
+    ${xs.length ? "" : `<div class="cb sub">見つかりません</div>`}</div>`;
 }
 function ask(q){
   if (S.busy || !q.trim()) return; S.busy = true;
