@@ -625,6 +625,33 @@ main{align-content:start}
 .fnd .fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .fnd p{margin:0;font-size:14px}
 .fnd small{color:#6B7079;font-size:12px}
+/* 引き継ぎのホーム：スケジュール */
+.glg{display:flex;align-items:center;gap:6px 14px;font-size:12px;color:#6B7079;flex-wrap:wrap}
+.glg i{display:inline-block;margin-right:-8px}
+.glg i.b{width:14px;height:8px;border-radius:2px;background:#C9DAEC}
+.glg i.p{width:8px;height:8px;background:#15181E;transform:rotate(45deg)}
+.glg i.t{width:2px;height:12px;background:#B42318}
+.gc{margin-top:4px}
+.gr{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:center;border-bottom:1px solid #EEF0F2}
+.gr.ghd{border-bottom:1px solid #E3E6EA}
+.gl{padding:14px 16px 14px 0;display:grid;gap:2px}
+.gl small{font-size:12px;color:#6B7079}
+.gk{position:relative;height:64px}
+.ghd .gk{height:34px}
+.gm{position:absolute;top:0;bottom:0;border-left:1px solid #E3E6EA}
+.gw{position:absolute;top:0;bottom:0;border-left:1px dashed #F0F1F3}
+.gt{position:absolute;top:0;bottom:0;border-left:2px solid #B42318;z-index:2}
+.gmh{position:absolute;top:8px;padding-left:8px;font-size:12.5px;font-weight:600;color:#3A3F47;white-space:nowrap}
+.gtl{position:absolute;top:9px;transform:translateX(-50%);font-size:11px;font-weight:600;color:#B42318;background:#fff;padding:0 4px;z-index:3}
+.gb{position:absolute;top:22px;height:20px;border-radius:4px;background:#C9DAEC;display:flex;align-items:center;overflow:hidden;z-index:1}
+.gb em{font-style:normal;font-size:11.5px;font-weight:600;color:#1F4469;padding:0 8px;white-space:nowrap}
+.gp{position:absolute;top:18px;transform:translateX(-4px);display:flex;flex-direction:column;gap:0;font-size:10.5px;color:#6B7079;padding-left:14px;line-height:1.25;z-index:3;white-space:nowrap}
+.gp::before{content:"";position:absolute;left:0;top:10px;width:9px;height:9px;background:#15181E;transform:rotate(45deg)}
+.gp b{font-size:12px;color:#15181E}
+.gp.r2::before{background:#fff;border:2px solid #15181E;width:6px;height:6px}
+@media(max-width:700px){.gr{grid-template-columns:110px minmax(0,1fr)}.gl small{display:none}}
+.gmh{text-align:left;box-sizing:border-box}
+@media(max-width:700px){.gy{display:none}.gtl{display:none}}
 </style>
 </head>
 <body>
@@ -718,6 +745,29 @@ function vList(){
   return `<div class="card"><div class="oh">${OI("var(--or)", "引")}<div><small>引き継ぎ</small><h1>すべての引き継ぎ</h1></div><div class="r"><a class="btn pri" href="#new">新規</a></div></div>
   ${tbl("stack", ["前任者","部署","種別","離任日","ステージ",'<span class="n">担当業務</span>','<span class="n">不足情報</span>','<span class="n">質問</span>',"作成者"], S.hs.map(h => { const sg = stage(h), og = openGaps(h);
     return `<tr><td><a href="#${h.id}"><b>${esc(h.nm)}</b></a>${h.title ? `<div class="sub">${esc(h.title)}</div>` : ""}</td><td>${esc(h.dept)}</td><td>${esc(h.kind)}</td><td>${esc(h.leave)}</td><td>${chip(STAGES[sg], sg === 5 ? "c-g" : sg === 2 ? "c-o" : "c-b")}</td><td class="n">${h.units.length}</td><td class="n">${og ? `<span style="color:var(--red)">${og}</span>` : 0}</td><td class="n">${h.qs.filter(q => q.st === "回答済み").length} / ${h.qs.length}</td><td>${esc(h.by)}</td></tr>`; }))}</div>`;
+}
+
+/* ---------- 引き継ぎのホーム ---------- */
+const pd = s => { const [y, m, d] = String(s).split("/").map(Number); return new Date(y, m - 1, d); };
+const hStart = h => { const L = pd(h.leave), [m, d] = String(h.created || "").split("/").map(Number); if (!m) return new Date(L.getFullYear(), L.getMonth() - 1, 1); return new Date(m > L.getMonth() + 1 ? L.getFullYear() - 1 : L.getFullYear(), m - 1, d); };
+const fmd = t => `${t.getMonth() + 1}/${t.getDate()}`;
+function vHo(){
+  const now = new Date(), live = S.hs.filter(h => !h.done).sort((a, b) => pd(a.leave) - pd(b.leave)), days = h => Math.ceil((pd(h.leave) - now) / 864e5);
+  const soon = live.filter(h => days(h) <= 31).length, wait = live.filter(h => h.req).length, gaps = live.reduce((t, h) => t + openGaps(h), 0);
+  const t0 = new Date(now.getFullYear(), now.getMonth(), 1), t1 = new Date(now.getFullYear(), now.getMonth() + 3, 1), span = t1 - t0, X = t => Math.max(0, Math.min(100, (t - t0) / span * 100));
+  const months = [0, 1, 2].map(i => new Date(t0.getFullYear(), t0.getMonth() + i, 1)), weeks = [];
+  for (let t = new Date(t0); t < t1; t.setDate(t.getDate() + 1)) if (t.getDay() === 1) weeks.push(new Date(t));
+  const grid = `${months.map(m => `<i class="gm" style="left:${X(m)}%"></i>`).join("")}${weeks.map(w => `<i class="gw" style="left:${X(w)}%"></i>`).join("")}<i class="gt" style="left:${X(now)}%"></i>`;
+  const row = h => { const a = X(hStart(h)), b = X(pd(h.leave)), sg = stage(h), r = h.retire && h.retire !== h.leave ? X(pd(h.retire)) : null;
+    return `<div class="gr"><div class="gl"><a href="#${h.id}"><b>${esc(h.nm)}</b></a><small>${esc(h.dept)} ・ ${esc(h.kind)}</small></div><div class="gk">${grid}
+      <span class="gb" style="left:${a}%;width:${Math.max(b - a, .5)}%"><em>${esc(STAGES[sg])}</em></span>
+      <span class="gp" style="left:${b}%" title="離任日 ${esc(h.leave)}"><b>${fmd(pd(h.leave))}</b>離任</span>
+      ${r !== null ? `<span class="gp r2" style="left:${r}%" title="退職日 ${esc(h.retire)}"><b>${fmd(pd(h.retire))}</b>退職</span>` : ""}</div></div>`; };
+  return `<div class="card"><div class="oh"><div><h1>ホーム</h1></div><div class="r"><a class="btn pri" href="#new">新規</a></div></div></div>
+  <div class="kpi"><div class="card"><span>進行中の引き継ぎ</span><b>${live.length}</b><span>完了 ${S.hs.length - live.length}</span></div><div class="card"><span>1か月以内に離任</span><b class="${soon ? "r" : ""}">${soon}</b><span>人</span></div><div class="card"><span>後任の確認待ち</span><b>${wait}</b><span>件</span></div><div class="card"><span>不足している情報</span><b class="${gaps ? "r" : ""}">${gaps}</b><span>質問で補う</span></div></div>
+  <div class="card"><div class="ch"><h2>スケジュール</h2><div class="r"><span class="glg"><i class="b"></i>引き継ぎ期間<i class="p"></i>離任日<i class="t"></i>今日</span></div></div>
+    <div class="gc"><div class="gr ghd"><div class="gl"></div><div class="gk">${months.map((m, i) => `<span class="gmh" style="left:${X(m)}%;width:${X(months[i + 1] || t1) - X(m)}%">${m.getFullYear() !== now.getFullYear() || i === 0 ? `<span class="gy">${m.getFullYear()}年</span>` : ""}${m.getMonth() + 1}月</span>`).join("")}<span class="gtl" style="left:${X(now)}%">今日</span></div></div>
+    ${live.map(row).join("") || `<div class="cb sub">進行中の引き継ぎはありません</div>`}</div></div>`;
 }
 
 /* ---------- 新規作成 ---------- */
@@ -1085,7 +1135,7 @@ const aiOf = id => S.ai.find(a => a.id === id);
 const lack = d => [d.why ? "" : "理由が未登録", stale(d) ? "見直しが必要" : ""].filter(Boolean);
 const hrs = a => Math.round(a.n * a.m / 6) / 10;
 const APPS = {
-  ho:{nm:"引き継ぎ", c:"var(--or)", i:"引", home:"handovers", nav:[["handovers","引き継ぎ","h"],["docs","引き継ぎ書","doc"],["settings","設定","s"]]},
+  ho:{nm:"引き継ぎ", c:"var(--or)", i:"引", home:"ho", nav:[["ho","ホーム","hh"],["handovers","すべての引き継ぎ","h"],["docs","引き継ぎ書","doc"],["settings","設定","s"]]},
   dv:{nm:"判断台帳", c:"#0B827C", i:"判", home:"dv", nav:[["dv","ホーム","dv"],["-","決める"],["dv-issues","決める論点","dvs"],["dv-inbox","AIに任せられそうな判断","dvi"],["dv-flow","全社とプロジェクト","dvf"],["-","任せる"],["dv-ai","AIのスキル","dva"],["-","振り返る"],["dv-log","AIの回答","dvw"],["dv-review","見直しが必要な基準","dvv"],["-","台帳"],["decisions","すべての基準","d"],["dv-find","基準を探す","dvk"],["settings","設定","s"]]}
 };
 const PF = f => S.people.find(p => fam(p) === f);
@@ -1513,7 +1563,8 @@ async function pdfOut(h, us, btn){
 
 /* ---------- ルーティング ---------- */
 function route(){
-  const r = location.hash.slice(1) || "handovers"; let m;
+  const r = location.hash.slice(1) || "ho"; let m;
+  if (r === "ho") return [vHo, "hh"];
   if (r === "new") return [vNew, "h"];
   if (r === "new-data") return [vData, "h"];
   if (r === "sync") return [vSync, "h"];
@@ -1544,7 +1595,7 @@ function route(){
 function render(){
   const [v, n] = route();
   $("main").innerHTML = v();
-  if (/^dv/.test(n)) S.app = "dv"; else if (["h", "doc"].includes(n)) S.app = "ho";
+  if (/^dv/.test(n)) S.app = "dv"; else if (["h", "doc", "hh"].includes(n)) S.app = "ho";
   const A = APPS[S.app], nb = S.cand.filter(c => c.st === "新着").length;
   $("appn").textContent = A.nm;
   $("nav").innerHTML = (S.app === "dv" ? `<div class="scp"><select class="in" id="scope" aria-label="範囲"><option value="all" ${!S.scope || S.scope === "all" ? "selected" : ""}>全社</option><optgroup label="プロジェクト">${PRJ.map(p => `<option value="${p.id}" ${S.scope === p.id ? "selected" : ""}>${esc(p.nm)}</option>`).join("")}</optgroup></select></div>` : "") + A.nav.map(([hh, l, k]) => hh === "-" ? `<p class="ng">${l}</p>` : `<a href="#${hh}" ${k === n ? 'aria-current="page"' : ""}${k === "s" ? ' style="margin-left:auto"' : ""}>${l}${k === "dvi" && nb ? `<span class="bdg">${nb}</span>` : ""}${k === "dvs" && S.iss.some(x => x.st === "新規") ? `<span class="bdg">${S.iss.filter(x => x.st === "新規").length}</span>` : ""}</a>`).join("");
