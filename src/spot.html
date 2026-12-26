@@ -589,6 +589,7 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .pzt td{color:var(--text);font-variant-numeric:tabular-nums}
 .pzt .pr{margin:0;font-size:1.05rem;color:#15181E}
 #price .ld{max-width:960px;margin:0 auto 24px}
+@media(max-width:640px){.pzt table{min-width:0}.pzt thead{display:none}.pzt tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:4px;padding:18px 22px;border-bottom:1px solid var(--line)}.pzt tbody tr:last-child{border-bottom:0}.pzt tbody th,.pzt tbody td{padding:0;border:0}.pzt tbody th{grid-row:1;grid-column:1;width:auto}.pzt tbody td:last-child{grid-row:1;grid-column:2;justify-self:end}.pzt tbody td[data-l]{grid-column:1/-1;font-size:.86rem;color:var(--muted)}.pzt tbody td[data-l]::before{content:attr(data-l) "：";color:var(--muted)}.pzt tbody tr th+td{margin-top:8px}.pzt tbody td:last-child{display:flex;align-items:baseline;gap:6px}.pzt tbody td:last-child::after{content:"税別";font-size:.72rem;color:var(--muted)}.pzt tbody tr:last-child td:last-child::after{content:none}}
 .pzt-nt{max-width:960px;margin:20px auto 0;font-size:.86rem;line-height:1.8;color:var(--muted)}
 </style>
 
@@ -660,9 +661,9 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
   <div class="mx pzt"><table>
     <thead><tr><th>目安</th><th>読み込む期間</th><th>対象のツール</th><th>お渡しまで</th><th>料金（税別）</th></tr></thead>
     <tbody>
-      <tr><th>S</th><td>直近6か月</td><td>2つまで</td><td>最短5営業日</td><td><b class="pr">10万円〜</b></td></tr>
-      <tr><th>M</th><td>直近1年</td><td>3〜4つ</td><td>7営業日〜</td><td><b class="pr">20万円〜</b></td></tr>
-      <tr><th>L</th><td>1年を超える</td><td>5つ以上</td><td>10営業日〜</td><td><b class="pr">お見積り</b></td></tr>
+      <tr><th>S</th><td data-l="読み込む期間">直近6か月</td><td data-l="対象のツール">2つまで</td><td data-l="お渡しまで">最短5営業日</td><td><b class="pr">10万円〜</b></td></tr>
+      <tr><th>M</th><td data-l="読み込む期間">直近1年</td><td data-l="対象のツール">3〜4つ</td><td data-l="お渡しまで">7営業日〜</td><td><b class="pr">20万円〜</b></td></tr>
+      <tr><th>L</th><td data-l="読み込む期間">1年を超える</td><td data-l="対象のツール">5つ以上</td><td data-l="お渡しまで">10営業日〜</td><td><b class="pr">お見積り</b></td></tr>
     </tbody>
   </table></div>
   <p class="pzt-nt">どの目安にも、引き継ぎ書（画面・PDF）、人のつながりとシステムの依存の一覧、前任者へのインタビュー（30分×2回）が含まれます。実際のやりとりの量によって前後するため、正式な金額はお見積りでお伝えします。</p>
