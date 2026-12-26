@@ -145,8 +145,8 @@ spot = open(os.path.join(SRC, "spot.html")).read()
 spot = common(spot)
 spot = sub1(spot, "{{WORKFLOW}}", open(os.path.join(SRC, "workflow.html")).read())
 spot = sub1(spot, "<head>\n", "<head>\n" + head_meta(
-    "tsugu｜AI引き継ぎサービス ― 引き継ぎ書に書けないことまで、引き継ぎ書よりも簡単に。",
-    "退職・担当替えする前任者1名分から、最短5営業日で。担当していた取引先ごとに、約束と判断をまとめた引き継ぎ書をお渡しします。10万円〜／前任者1名分。",
+    "tsugu｜引き継ぎ書作成サービス ― 引き継ぎ書に書けないことまで、引き継ぎ書よりも簡単に。",
+    "退職・担当替えする前任者1名分から、最短5営業日で。約束と判断をまとめた引き継ぎ書をお渡しします。10万円〜／前任者1名分。",
     "/tsugu") + "\n")
 spot = sub1(spot, '<a class="btn" href="#contact">スポットで依頼する</a>', '<a class="btn" href="/contact?type=spot">スポットで依頼する</a>')
 spot = re.sub(r'href="mailto:keita\.nakano@rolebaton\.com\?subject=[^"]*"', 'href="/contact?type=spot"', spot)
@@ -239,7 +239,7 @@ CONTACT = '''<div class="pgh"><h1 class="hd2"><span>CONTACT</span>お問い合�
   <p class="pg-cp">資料請求、引き継ぎのご依頼、PoCのご相談など、お気軽にお問い合わせください。</p>
   <p class="pg-tx">内容を確認のうえ、担当者よりメールでご連絡します。</p>
   <ul class="pg-ln">
-    <li><a href="/tsugu"><b>tsugu｜AI引き継ぎ</b><small>前任者1名分から、最短5営業日</small><i></i></a></li>
+    <li><a href="/tsugu"><b>tsugu｜引き継ぎ書作成</b><small>前任者1名分から、最短5営業日</small><i></i></a></li>
     <li><a href="/samecall"><b>Samecall｜判断ナレッジ管理</b><small>1部署・6週間の有償PoC</small><i></i></a></li>
   </ul>
 </div>
@@ -439,7 +439,7 @@ def brand(text, name):
     logo = re.compile(r'<a class="logo" href="([^"]*)"><svg.*?</svg>Rolebaton</a>', re.S)
     text = logo.sub(lambda m: f'<a class="logo sl" href="{m.group(1)}">{label}</a>', text, count=1)
     text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a><p class="ftag">判断が、人にもAIにも依存しない組織へ。</p>', text)
-    text = text.replace("「Rolebaton」の企画・開発・提供", "AI引き継ぎサービス「tsugu」の開発・提供<br>判断ナレッジ管理「Samecall」の開発・提供")
+    text = text.replace("「Rolebaton」の企画・開発・提供", "引き継ぎ書作成サービス「tsugu」の開発・提供<br>判断ナレッジ管理「Samecall」の開発・提供")
     text = text.replace("Rolebaton", "Samecall")
     for a, z in PALETTE.items():
         text = re.sub(a, z, text, flags=re.I)
@@ -456,7 +456,7 @@ def corp(text):
 # フッターの列は会社サイト（samecall-site）と同じ並び
 FOOT_COLS = (f'<div><h4>会社</h4><ul><li><a href="{G}/#solution">ソリューション</a></li><li><a href="{G}/company">会社概要</a></li>'
              f'<li><a href="{G}/mission">ミッション・ビジョン</a></li><li><a href="{G}/news">お知らせ</a></li><li><a href="{G}/careers">採用</a></li></ul></div>\n'
-             '<div><h4>ソリューション</h4><ul><li><a href="/tsugu">tsugu（AI引き継ぎ）</a></li><li><a href="/samecall">Samecall（判断ナレッジ管理）</a></li></ul></div>\n'
+             '<div><h4>ソリューション</h4><ul><li><a href="/tsugu">tsugu（引き継ぎ書作成）</a></li><li><a href="/samecall">Samecall（判断ナレッジ管理）</a></li></ul></div>\n'
              '<div><h4>お問い合わせ</h4><ul><li><a href="/contact?type=doc">資料請求</a></li><li><a href="/contact">お問い合わせ</a></li><li><a href="/privacy">個人情報の取り扱い</a></li></ul></div>\n')
 
 
