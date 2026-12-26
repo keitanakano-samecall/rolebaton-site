@@ -652,6 +652,10 @@ main{align-content:start}
 @media(max-width:700px){.gr{grid-template-columns:110px minmax(0,1fr)}.gl small{display:none}}
 .gmh{text-align:left;box-sizing:border-box}
 @media(max-width:700px){.gy{display:none}.gtl{display:none}}
+.kpi b small{font-size:14px;font-weight:600;margin-left:3px;color:#3A3F47;letter-spacing:0}
+.kpi b.r small{color:#B42318}
+.kpi>.card{display:grid;gap:4px;align-content:start}
+.kpi>.card>span:last-child{font-size:12.5px;color:#6B7079;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -764,7 +768,7 @@ function vHo(){
       <span class="gp" style="left:${b}%" title="離任日 ${esc(h.leave)}"><b>${fmd(pd(h.leave))}</b>離任</span>
       ${r !== null ? `<span class="gp r2" style="left:${r}%" title="退職日 ${esc(h.retire)}"><b>${fmd(pd(h.retire))}</b>退職</span>` : ""}</div></div>`; };
   return `<div class="card"><div class="oh"><div><h1>ホーム</h1></div><div class="r"><a class="btn pri" href="#new">新規</a></div></div></div>
-  <div class="kpi"><div class="card"><span>進行中の引き継ぎ</span><b>${live.length}</b><span>完了 ${S.hs.length - live.length}</span></div><div class="card"><span>1か月以内に離任</span><b class="${soon ? "r" : ""}">${soon}</b><span>人</span></div><div class="card"><span>後任の確認待ち</span><b>${wait}</b><span>件</span></div><div class="card"><span>不足している情報</span><b class="${gaps ? "r" : ""}">${gaps}</b><span>質問で補う</span></div></div>
+  <div class="kpi"><div class="card"><span>進行中の引き継ぎ</span><b>${live.length}<small>件</small></b><span>完了 ${S.hs.length - live.length}件</span></div><div class="card"><span>1か月以内に離任</span><b class="${soon ? "r" : ""}">${soon}<small>人</small></b><span>${live.filter(h => days(h) <= 31).map(h => `${esc(h.nm)}（${fmd(pd(h.leave))}）`).join("、") || "—"}</span></div><div class="card"><span>後任の確認待ち</span><b>${wait}<small>件</small></b><span>${live.filter(h => h.req).map(h => esc(h.nm)).join("、") || "—"}</span></div><div class="card"><span>不足している情報</span><b class="${gaps ? "r" : ""}">${gaps}<small>件</small></b><span>質問で補う</span></div></div>
   <div class="card"><div class="ch"><h2>スケジュール</h2><div class="r"><span class="glg"><i class="b"></i>引き継ぎ期間<i class="p"></i>離任日<i class="t"></i>今日</span></div></div>
     <div class="gc"><div class="gr ghd"><div class="gl"></div><div class="gk">${months.map((m, i) => `<span class="gmh" style="left:${X(m)}%;width:${X(months[i + 1] || t1) - X(m)}%">${m.getFullYear() !== now.getFullYear() || i === 0 ? `<span class="gy">${m.getFullYear()}年</span>` : ""}${m.getMonth() + 1}月</span>`).join("")}<span class="gtl" style="left:${X(now)}%">今日</span></div></div>
     ${live.map(row).join("") || `<div class="cb sub">進行中の引き継ぎはありません</div>`}</div></div>`;
@@ -1226,7 +1230,7 @@ function vDv(){
   todo.unshift(...flwDown().filter(f => all ? f.done.length < f.to.length : !f.done.includes(S.scope)).map(f => ["反映待ち", f.nm, all ? `未反映 ${f.to.length - f.done.length}プロジェクト` : f.chg, "#dv-flow", "c-r"]),
     ...(all ? flwUp().filter(f => f.st === "未判断").map(f => ["全社に広げる候補", f.nm, f.vals.map(v => scNm(v[0])).join("・"), "#dv-flow", "c-v"]) : []));
   return `<div class="card"><div class="oh">${OI("#0B827C", "判")}<div><h1>${S.scope && S.scope !== "all" ? esc(scNm(S.scope)) : "全社"}のホーム</h1></div><div class="r"><select class="in" aria-label="期間" style="width:auto"><option>過去30日</option><option>過去90日</option></select></div></div></div>
-  <div class="kpi"><div class="card"><span>基準で回答</span><b>${rate}%</b><span>AIの回答 ${tot}件のうち</span></div><div class="card"><span>送信前に止めた</span><b>${sum(2)}</b><span>決める人に戻した</span></div><div class="card"><span>食い違い</span><b class="r">${split}</b><span>答えが割れている論点</span></div><div class="card"><span>確認工数</span><b>−${saved}<small style="font-size:14px;margin-left:2px">時間／月</small></b><span>人が見るのは例外だけ</span></div></div>
+  <div class="kpi"><div class="card"><span>基準で回答</span><b>${rate}%</b><span>AIの回答 ${tot}件のうち</span></div><div class="card"><span>送信前に止めた</span><b>${sum(2)}<small>件</small></b><span>決める人に戻した</span></div><div class="card"><span>食い違い</span><b class="r">${split}<small>件</small></b><span>答えが割れている論点</span></div><div class="card"><span>確認工数</span><b>−${saved}<small style="font-size:14px;margin-left:2px">時間／月</small></b><span>人が見るのは例外だけ</span></div></div>
   <div class="hg"><div class="stk">
     ${card("AIの回答（週ごと）", `<div class="cb">${aiChart()}</div>`, `<a href="#dv-log">回答ログ</a>`)}
     ${card(`スキル（${S.wf.filter(wSc).length}）`, tbl("stack", ["スキル","任せ方",'<span class="n">判断</span>','<span class="n">参照／30日</span>',"状態"], S.wf.filter(wSc).map(w => { const d = wDs(w)[0], n = w.ids.reduce((t, id) => t + (S.ref[id] || 0), 0);
