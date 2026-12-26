@@ -149,3 +149,5 @@ b,strong,h4,h5,h6,summary,th{font-weight:600!important}
 .pg-intro{max-width:46em}.pg-intro p{margin:0;line-height:1.9;color:var(--text)}
 .pg-intro .pg-cp{margin:0 0 16px;font-size:clamp(1.3rem,2.2vw,1.75rem);font-weight:600;line-height:1.5;color:var(--ink)}
 .pg-intro .crb{margin-top:28px}
+.pg-val p+p{margin-top:12px}.pg-val b{display:block;margin-bottom:2px;color:var(--ink)}.pg-val .pg-val-nt{margin-top:18px;font-size:.9rem;color:var(--muted)}
+.pg-apply{margin-top:clamp(48px,6vw,72px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:28px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}.pg-apply p{margin:0;font-weight:600;color:var(--ink)}
