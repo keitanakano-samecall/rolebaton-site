@@ -923,28 +923,34 @@ function flwModal(id){
     <p style="margin:0 0 12px">${esc(f.why)}</p>${tbl("", ["範囲","いまの基準"], f.vals.map(([p, v]) => `<tr><td style="width:12em"><b>${esc(scNm(p))}</b></td><td>${esc(v)}</td></tr>`))}
   </div><footer>${f.st !== "未判断" ? chip(f.st, FUC[f.st]) + `<button class="btn" type="button" data-a="close" style="margin-left:auto">閉じる</button>` : all ? `<button class="btn" type="button" data-a="close" style="margin-right:auto">閉じる</button><button class="btn" data-a="flwex" data-id="${f.id}">プロジェクトの例外にする</button><button class="btn pri" data-a="flwup" data-id="${f.id}">全社の基準にする</button>` : `${chip("全社で判断中", "c-b")}<button class="btn" type="button" data-a="close" style="margin-left:auto">閉じる</button>`}</footer></div></div>`;
 }
+const dlH = rows => `<dl class="dl">${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${b}</dd>`).join("")}</dl>`;
+const kNm = k => k === "台帳にない" ? "基準がない" : k === "判断が割れている" ? "答えが割れている" : k;
 function vIssue(x){
   const ds = x.ids.map(D).filter(Boolean), cs = x.cand.map(id => S.cand.find(c => c.id === id)).filter(Boolean), sd = x.std && D(x.std), w = x.wf && W(x.wf), si = IST.indexOf(x.st);
   const d0 = ds[0] || {}, opt = (xs, v) => xs.map(n => `<option ${n === v ? "selected" : ""}>${esc(n)}</option>`).join("");
-  const form = `<form id="fstd" data-id="${x.id}" class="cb" style="display:grid;gap:12px">
+  const scs = ds.length ? [...new Set(ds.map(scOf))] : [(PRJ.find(p => p.ow === x.ow) || {}).id].filter(Boolean), sec = (t, body, right) => `<section class="iss"><div class="ch"><h2>${t}</h2>${right ? `<div class="r">${right}</div>` : ""}</div>${body}</section>`;
+  const form = `<form id="fstd" data-id="${x.id}" style="display:grid;gap:12px">
     <label class="fl">判断する場面<input class="in" id="s-sc" value="${esc(x.nm)}" required></label>
-    <label class="fl">組織の基準<textarea class="in" id="s-rule" rows="2" required>${esc((x.draft || {}).rule || "")}</textarea></label>
+    <label class="fl">基準<textarea class="in" id="s-rule" rows="3" required>${esc((x.draft || {}).rule || "")}</textarea></label>
     <label class="fl">理由<textarea class="in" id="s-why" rows="2">${esc((x.draft || {}).why || "")}</textarea></label>
     <label class="fl">例外<input class="in" id="s-exc"></label>
-    <div class="g2" style="gap:12px"><label class="fl">オーナー<select class="f" id="s-ow">${opt([...new Set(S.people.filter(p => p.st !== "退職").map(fam))], x.ow)}</select></label>
-    <label class="fl">部署<select class="f" id="s-dept">${opt(S.org.map(o => o.nm), d0.h || d0.dept ? dDept(d0) : (S.people.find(p => fam(p) === x.ow) || {}).dept)}</select></label></div>
+    <label class="fl">決める人<select class="f" id="s-ow">${opt([...new Set(S.people.filter(p => p.st !== "退職").map(fam))], x.ow)}</select></label>
+    <label class="fl">部署<select class="f" id="s-dept">${opt(S.org.map(o => o.nm), d0.h || d0.dept ? dDept(d0) : (S.people.find(p => fam(p) === x.ow) || {}).dept)}</select></label>
     <div><button class="btn pri" type="submit">基準を決める</button></div></form>`;
+  const decide = sd ? `${dlH([["基準", `<a href="#${sd.id.toLowerCase()}">${esc(sd.rule)}</a>`], ["理由", esc(sd.why || "—")], ["例外", esc(sd.exc || "—")], ["決める人", esc(own(sd))], ["番号", sd.id]])}<div style="margin-top:14px">${w ? `<a class="btn" href="#ax-${w.id}">スキルを開く</a>` : `<button class="btn pri" data-a="is2ai" data-id="${x.id}">AIに引き継ぐ</button>`}</div>`
+    : x.st === "新規" ? `<button class="btn pri" data-a="isgo" data-id="${x.id}">基準を決める</button>` : form;
   return `<div class="bc"><a href="#dv-issues">論点</a><span>›</span><span>${x.id}</span></div>
-  <div class="card"><div class="oh">${OI("#0B827C", "論")}<div><small>論点 ・ ${x.id}</small><h1>${esc(x.nm)}</h1></div><div class="r">${chip(x.kind, kC(x.kind))}</div></div>
-    <div class="path" aria-label="ステージ">${IST.map((s, i) => `<span class="${i < si ? "ok" : i === si ? "cur" : ""}">${s}</span>`).join("")}</div></div>
-  <div class="two"><div class="stk">
-    ${sd ? card("組織の基準", `<div class="cb">${rcD(sd)}</div>`, w ? `<a class="btn" href="#ax-${w.id}">スキルを開く</a>` : `<span style="display:inline-flex;gap:8px"><button class="btn pri" data-a="is2ai" data-id="${x.id}">AIに引き継ぐ</button></span>`)
-      : x.st === "新規" ? card("組織の基準", `<div class="cb"><button class="btn pri" data-a="isgo" data-id="${x.id}">基準を決める</button></div>`) : card("組織の基準を決める", form)}
-    ${x.ai ? card(`AIが返した答え（${x.ai.length}）`, tbl("stack", ["日付","誰が","顧客","AI","答え"], x.ai.map(r => `<tr><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="sub">${esc(r[3])}</td><td><b>「${esc(r[4])}」</b></td></tr>`)), sd ? chip("基準に統一済み", "c-ok") : chip(`答えが${new Set(x.ai.map(r => r[4])).size}通り`, "c-r")) : ""}
-    ${ds.length ? card(`いまの判断（${ds.length}）`, tbl("stack", ["部署","基準","判断している人",""], ds.map(d => `<tr><td style="white-space:nowrap">${esc(dDept(d))}</td><td><a href="#${d.id.toLowerCase()}">${esc(d.rule)}</a><div class="sub">${d.id}${d.exc ? " ・ 例外：" + esc(d.exc) : ""}</div></td><td>${esc(d.dep)}</td><td>${d.sup ? chip("置き換え済み", "") : ""}</td></tr>`))) : ""}
-    ${cs.length ? card(`判断の候補（${cs.length}）`, `<div class="cb"><ul class="dcl">${cs.map(c => `<li><span style="display:inline-flex;gap:8px;align-items:center">${ico(c.src)}<b>${esc(c.who)}</b></span><div>「${esc(c.quote)}」</div><small><span>${esc(c.where)}</span><span>${esc(c.dt)}</span></small></li>`).join("")}</ul></div>`) : ""}
-    ${x.qs.length ? card(`AIへの質問（${x.qs.length}）`, `<div class="cb"><ul class="dcl">${x.qs.map(q => `<li><b>${esc(q)}</b></li>`).join("")}</ul></div>`) : ""}
-  </div><div class="stk">${card("管理", `<div class="cb">${dl([["オーナー", x.ow], ["出どころ", x.kind], ["起票", x.dt], ["関係する部署", isDepts(x) || "—"]])}</div>`)}</div></div>`;
+  <div class="card"><div class="oh"><div><h1>${esc(x.nm)}</h1></div><div class="r">${chip(kNm(x.kind), ISK[kNm(x.kind)] || "")}</div></div>
+    <ol class="steps" aria-label="ステージ">${IST.map((t, i) => `<li class="${i < si ? "ok" : i === si ? "cur" : ""}"${i === si ? ' aria-current="step"' : ""}>${t}</li>`).join("")}</ol></div>
+  <div class="isd"><div>
+    ${ds.length ? sec(`いまの基準（${ds.length}）`, tbl("stack", ["範囲","基準","判断している人",""], ds.map(d => `<tr><td style="white-space:nowrap">${scChip(scOf(d))}</td><td><a href="#${d.id.toLowerCase()}">${esc(d.rule)}</a><div class="sub">${d.id}${d.exc ? " ・ 例外：" + esc(d.exc) : ""}</div></td><td>${esc(d.dep)}</td><td>${d.sup ? chip("置き換え済み", "") : ""}</td></tr>`))) : ""}
+    ${x.ai ? sec(`AIが返した答え（${x.ai.length}）`, tbl("stack", ["日付","利用者","顧客","アシスタント","答え"], x.ai.map(r => `<tr><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><b>「${esc(r[4])}」</b></td></tr>`)), sd ? chip("基準に統一済み", "c-ok") : chip(`答えが${new Set(x.ai.map(r => r[4])).size}通り`, "c-r")) : ""}
+    ${cs.length ? sec(`会話での発言（${cs.length}）`, tbl("stack", ["発言者","発言","場所","日時"], cs.map(c => `<tr><td style="white-space:nowrap">${esc(c.who)}</td><td>「${esc(c.quote)}」</td><td>${esc(SI[c.src].nm)}<div class="sub">${esc(c.where)}</div></td><td style="white-space:nowrap">${esc(c.dt)}</td></tr>`))) : ""}
+    ${x.qs.length ? sec(`AIへの質問（${x.qs.length}）`, tbl("stack", ["質問"], x.qs.map(q => `<tr><td>${esc(q)}</td></tr>`))) : ""}
+  </div><aside>
+    ${sec(sd ? "決まった基準" : "基準を決める", `<div class="isp">${decide}</div>`)}
+    ${sec("詳細", `<div class="isp">${dlH([["状態", chip(x.st, isC(x.st))], ["担当", esc(x.ow)], ["範囲", scs.length ? scs.map(scChip).join(" ") : "—"], ["起票", esc(x.dt)], ["番号", x.id]])}</div>`)}
+  </aside></div>`;
 }
 function isModal(){
   $("ov").innerHTML = `<div class="mdl" role="dialog" aria-label="論点を追加"><form class="card" id="fis"><div class="ch"><h2>論点を追加</h2></div><div class="cb" style="display:grid;gap:12px">
