@@ -323,3 +323,14 @@ main{align-content:start}
 .fb{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 .prm{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #E9EBEE;font-size:13px}
 .prm div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px}.prm span{color:#6B7079}
+/* ホーム：自動で入ってきたもの */
+.auto{list-style:none;margin:0;padding:0}
+.auto a{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid #EEF0F2;color:#15181E;text-decoration:none}
+.auto a:hover span{color:#2D5B88}
+.auto b{font:700 20px var(--fp);letter-spacing:-.01em}
+/* 基準を探す */
+.fnd{list-style:none;margin:0;padding:0;border-top:1px solid #E9EBEE}
+.fnd li{padding:16px 0;border-bottom:1px solid #EEF0F2;display:grid;gap:4px}
+.fnd .fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fnd p{margin:0;font-size:14px}
+.fnd small{color:#6B7079;font-size:12px}

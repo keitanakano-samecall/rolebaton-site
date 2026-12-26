@@ -614,6 +614,17 @@ main{align-content:start}
 .fb{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 .prm{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #E9EBEE;font-size:13px}
 .prm div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px}.prm span{color:#6B7079}
+/* ホーム：自動で入ってきたもの */
+.auto{list-style:none;margin:0;padding:0}
+.auto a{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid #EEF0F2;color:#15181E;text-decoration:none}
+.auto a:hover span{color:#2D5B88}
+.auto b{font:700 20px var(--fp);letter-spacing:-.01em}
+/* 基準を探す */
+.fnd{list-style:none;margin:0;padding:0;border-top:1px solid #E9EBEE}
+.fnd li{padding:16px 0;border-bottom:1px solid #EEF0F2;display:grid;gap:4px}
+.fnd .fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fnd p{margin:0;font-size:14px}
+.fnd small{color:#6B7079;font-size:12px}
 </style>
 </head>
 <body>
@@ -1075,7 +1086,7 @@ const lack = d => [d.why ? "" : "理由が未登録", stale(d) ? "見直しが�
 const hrs = a => Math.round(a.n * a.m / 6) / 10;
 const APPS = {
   ho:{nm:"引き継ぎ", c:"var(--or)", i:"引", home:"handovers", nav:[["handovers","引き継ぎ","h"],["docs","引き継ぎ書","doc"],["settings","設定","s"]]},
-  dv:{nm:"判断台帳", c:"#0B827C", i:"判", home:"dv", nav:[["dv","ホーム","dv"],["-","基準をつくる"],["dv-inbox","AIに任せられそうな判断","dvi"],["dv-issues","決める論点","dvs"],["-","AIに渡す"],["dv-ai","AIのスキル","dva"],["-","運用する"],["dv-log","AIの回答","dvw"],["dv-review","見直しが必要な基準","dvv"],["-","台帳"],["decisions","すべての基準","d"],["dv-flow","全社とプロジェクト","dvf"],["settings","設定","s"]]}
+  dv:{nm:"判断台帳", c:"#0B827C", i:"判", home:"dv", nav:[["dv","ホーム","dv"],["-","決める"],["dv-issues","決める論点","dvs"],["dv-inbox","AIに任せられそうな判断","dvi"],["dv-flow","全社とプロジェクト","dvf"],["-","任せる"],["dv-ai","AIのスキル","dva"],["-","見張る"],["dv-log","AIの回答","dvw"],["dv-review","見直しが必要な基準","dvv"],["-","台帳"],["decisions","すべての基準","d"],["-","現場から見ると"],["dv-chat","AIに聞く","dvc"],["dv-find","基準を探す","dvk"],["settings","設定","s"]]}
 };
 const PF = f => S.people.find(p => fam(p) === f);
 const impc = i => i === "高" ? "c-r" : i === "中" ? "c-due" : "";
@@ -1171,7 +1182,8 @@ function vDv(){
     ${card(`スキル（${S.wf.filter(wSc).length}）`, tbl("stack", ["スキル","任せ方",'<span class="n">判断</span>','<span class="n">参照／30日</span>',"状態"], S.wf.filter(wSc).map(w => { const d = wDs(w)[0], n = w.ids.reduce((t, id) => t + (S.ref[id] || 0), 0);
       return `<tr><td><a href="#ax-${w.id}"><b>${esc(w.nm)}</b></a><div class="sub">${esc(dDept(d))}</div></td><td>${chip(wMode(w), modeC(wMode(w)))}</td><td class="n">${w.ids.length}</td><td class="n">${n}</td><td>${chip(WST[w.sg], w.sg >= 3 ? "c-ok" : "c-b")}</td></tr>`; })), `<a href="#dv-ai">すべて</a>`)}
   </div><div class="stk">
-    ${card(`対応が必要（${todo.length}）`, `<ul class="tdl">${todo.slice(0, 7).map(([k, t, m, h, c]) => `<li><a href="${h}">${chip(k, c)}<b>${esc(t)}</b><small>${esc(m)}</small></a></li>`).join("")}</ul>`)}
+    ${card("自動で入ってきたもの", `<ul class="auto">${[["会話から見つかった判断", S.cand.filter(c => c.st === "新着").length, "#dv-inbox"], ["基準になかった質問", miss.length, "#dv-log"], ["送信前に止めた回答", sum(2), "#dv-log"]].map(([l, n, h]) => `<li><a href="${h}"><span>${l}</span><b>${n}</b></a></li>`).join("")}</ul>`)}
+    ${card(`決めること（${todo.length}）`, `<ul class="tdl">${todo.slice(0, 7).map(([k, t, m, h, c]) => `<li><a href="${h}">${chip(k, c)}<b>${esc(t)}</b><small>${esc(m)}</small></a></li>`).join("")}</ul>`)}
     ${card("AIに任せられそうな判断", `<ul class="tdl">${rec.slice(0, 3).map(([a, d]) => `<li><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b><small>${esc(dDept(d))} ・ 月 ${a.n}件 ・ ${hrs(a)}時間</small></a></li>`).join("")}</ul>`, `<a href="#dv-inbox">すべて</a>`)}
   </div></div>`;
 }
@@ -1398,11 +1410,17 @@ function scen(q){
 const msgH = m => m.r === "u" ? `<div class="mu">${esc(m.t)}</div>` : `<div class="ma">${ico(m.a)}<div>${m.s.steps.slice(0, m.k + 1).map((t, i) => `<div class="tl">${i < m.k || m.done ? "<b>✓</b>" : '<span class="spin"></span>'}${esc(t)}</div>`).join("")}${m.done ? `<p>${esc(m.s.ans)}</p>${m.s.card || ""}${m.s.act ? `<div style="margin-top:10px">${m.s.act}</div>` : ""}` : ""}</div></div>`;
 function vChat(){
   const on = S.aic.filter(a => a.st === "接続済み");
-  return `<div class="bc"><a href="#dv-log">参照ログ</a><span>›</span><span>AIアシスタントで試す</span></div>
-  <div class="card"><div class="ch"><h2>AIアシスタント</h2><div class="r"><select class="f" id="ch-a" aria-label="アシスタント" style="width:auto">${on.map(a => `<option value="${a.id}" ${a.id === S.asst ? "selected" : ""}>${esc(a.nm)}</option>`).join("")}</select></div></div>
+  return `<div class="card"><div class="oh"><div><h1>AIに聞く</h1></div></div></div>
+  <div class="card"><div class="ch"><h2>いつものAIアシスタント</h2><div class="r"><select class="f" id="ch-a" aria-label="アシスタント" style="width:auto">${on.map(a => `<option value="${a.id}" ${a.id === S.asst ? "selected" : ""}>${esc(a.nm)}</option>`).join("")}</select></div></div>
     <div class="cht" id="cht" aria-live="polite">${S.chat.map(msgH).join("")}</div>
     ${S.chat.length ? "" : `<div class="qs" id="qs">${QS.map(q => `<button data-a="chq" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`}
     <form class="cin" id="fchat"><input class="in" id="ch-q" autocomplete="off" aria-label="メッセージ" placeholder="メッセージを入力"><button class="btn pri" type="submit" ${S.busy ? "disabled" : ""}>送信</button></form></div>`;
+}
+function vFind(){
+  const q = (S.fq || "").trim(), xs = S.ds.filter(d => inSc(d) && !d.sup && (!q || [d.sc, d.rule, d.exc].join(" ").includes(q)));
+  return `<div class="card"><div class="oh"><div><h1>基準を探す</h1></div><div class="r"><input class="in" id="fq" value="${esc(S.fq || "")}" placeholder="例：値引き、経費、障害" aria-label="基準を検索" style="width:280px" autocomplete="off"></div></div>
+    <ul class="fnd">${xs.map(d => `<li><div class="fh"><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a>${scChip(scOf(d))}</div><p>${esc(d.rule)}</p>${d.exc ? `<p class="sub">例外：${esc(d.exc)}</p>` : ""}<small>決めた人 ${esc(own(d))} ・ 見直し ${nextRv(d)}</small></li>`).join("")}</ul>
+    ${xs.length ? "" : `<div class="cb sub">見つかりません。AIに聞くと、決める人に質問として届きます。</div>`}</div>`;
 }
 function ask(q){
   if (S.busy || !q.trim()) return; S.busy = true;
@@ -1510,7 +1528,8 @@ function route(){
   if (r === "dv-log") return [vLog, "dvw"];
   if (r === "dv-review") return [vReview, "dvv"];
   if (r === "dv-flow") return [vFlow, "dvf"];
-  if (r === "dv-chat") return [vChat, "dva"];
+  if (r === "dv-chat") return [vChat, "dvc"];
+  if (r === "dv-find") return [vFind, "dvk"];
   if (r === "dv-issues") return [vIssues, "dvs"];
   if ((m = r.match(/^is-(\d{2})$/)) && IS("IS-" + m[1])) return [() => vIssue(IS("IS-" + m[1])), "dvs"];
   if ((m = r.match(/^ax-(a\d+)$/)) && W(m[1])) return [() => vWf(W(m[1])), "dva"];
@@ -1619,6 +1638,7 @@ let qT = 0;
 document.addEventListener("input", e => { const t = e.target;
   if (t.id && t.id.startsWith("nw-")) S.nw[t.id.slice(3)] = t.value;
   if (t.id === "mq") { S.mq = t.value; clearTimeout(qT); qT = setTimeout(() => { const p = t.selectionStart; render(); const n = $("mq"); if (n) { n.focus(); n.setSelectionRange(p, p); } }, 250); }
+  if (t.id === "fq") { S.fq = t.value; clearTimeout(qT); qT = setTimeout(() => { const p = t.selectionStart; render(); const n = $("fq"); if (n) { n.focus(); n.setSelectionRange(p, p); } }, 250); }
   if (t.id === "dq") { S.dq = t.value; clearTimeout(qT); qT = setTimeout(() => { const p = t.selectionStart; render(); const n = $("dq"); if (n) { n.focus(); n.setSelectionRange(p, p); } }, 250); } });
 document.addEventListener("submit", e => {
   e.preventDefault(); const f = e.target, [h, u] = cur();
