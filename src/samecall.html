@@ -522,6 +522,7 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .sh .btns{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:560px){.pop{right:12px;left:12px;bottom:12px;width:auto;grid-template-columns:minmax(0,1fr) auto;padding:14px 44px 14px 16px;gap:8px}.pop .pi{display:none}.pop .btn{grid-column:auto;min-height:38px;padding:6px 14px}.pop div span{display:none}.pop b{font-size:.88rem;white-space:nowrap}}
 .scn.s3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1040px;margin:0 auto}
+#value .scn.s3{max-width:none;margin:0}
 .plans.one{grid-template-columns:minmax(0,1fr);max-width:520px}
 @media(max-width:900px){.shg,.dg{grid-template-columns:minmax(0,1fr)}.shu{justify-self:stretch}.pdf{max-width:300px;margin:0 auto}.scn.s3{grid-template-columns:minmax(0,1fr)}}
 .dmo .ttl{margin-bottom:clamp(24px,3vw,36px)}
@@ -754,7 +755,16 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
   </div>
 </div></section>
 
-<section class="sec ap" id="scenes"><div class="w">
+<section class="sec ap" id="value"><div class="w">
+  <div class="ttl"><h2>導入で変わること</h2><p>効果は有償PoCで、導入前後の確認工数と食い違いの件数を比べてお見せします。</p></div>
+  <div class="scn s3">
+    <div><b>答えのばらつきが消える</b><span>担当者が替わっても、AIが答えても、同じ基準で答えます。人による差や想定外の回答が、顧客に届きません。</span></div>
+    <div><b>確認待ちが減る</b><span>決めた人と理由が台帳に残るので、「あの人に聞く」待ち時間や差し戻しが減ります。</span></div>
+    <div><b>AIに任せる範囲を広げられる</b><span>基準と、外れた回答を止める仕組みがあるので、安心してAIに任せる仕事を増やせます。</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="scenes"><div class="w">
   <div class="ttl"><h2>活用シーン</h2><p>判断が毎日くり返される現場ほど、人とAIの答えは少しずつずれていきます。</p></div>
   <div class="scn">
     <div><b>問い合わせ対応</b><span>CSとAIで答えが割れがちな問い合わせも、台帳の基準で答えます。基準から外れた回答は、送る前に止まります。</span></div>
@@ -764,7 +774,7 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
   </div>
 </div></section>
 
-<section class="sec" id="security"><div class="w">
+<section class="sec ap" id="security"><div class="w">
   <div class="ttl"><h2>セキュリティ</h2></div>
   <div class="sg">
     <div>
@@ -786,7 +796,7 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
   </div>
 </div></section>
 
-<section class="sec ap" id="price"><div class="w">
+<section class="sec" id="price"><div class="w">
   <div class="ttl"><h2>料金</h2></div>
   <div class="plans">
     <div class="plan"><h3>有償PoC</h3><p class="pz">お見積り<small>／1部署・6週間</small></p><ul class="gets"><li><b>食い違いの一覧と、最初の判断台帳</b></li><li><b>AIに任せる範囲と止める条件</b></li><li><b>確認工数・食い違い件数の前後比較レポート</b></li></ul><a class="lk" href="/poc">PoCを相談する</a></div>
@@ -794,7 +804,7 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
   </div>
 </div></section>
 
-<section class="sec" id="faq"><div class="w">
+<section class="sec ap" id="faq"><div class="w">
   <div class="ttl"><h2>よくある質問</h2></div>
   <div class="faq">
     <details><summary>どのデータを読み取りますか？</summary><p>お客様が指定したSlackのチャンネル、メール、CRM、ドライブのフォルダだけを読み取ります。</p></details>
