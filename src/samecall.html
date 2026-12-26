@@ -651,6 +651,17 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 @media(max-width:860px){.cyc-l{grid-template-columns:minmax(0,1fr);gap:34px}.cyc-l li+li::before{content:"↓";left:50%;top:-28px;transform:translateX(-50%)}
 .cyc-bk{height:auto;margin:22px 0 0;border:0;text-align:center}.cyc-bk::before{display:none}.cyc-bk span{position:static;transform:none;display:inline-block;white-space:normal;line-height:1.7}.cyc-bk span::before{content:"↺ "}}
 .sh{overflow-x:clip}
+.flw{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,4vw,56px);align-items:center;margin-top:clamp(32px,4vw,48px)}
+.rng{position:relative;width:300px;aspect-ratio:1}
+.rng svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rng-c{position:absolute;left:50%;top:50%;width:41%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#15181E;color:#fff;display:grid;place-items:center;text-align:center;font-weight:600;font-size:1rem;line-height:1.5;letter-spacing:.06em}
+.rng-n{list-style:none;margin:0;padding:0}
+.rng-n li{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:8px 14px 8px 9px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #E3E6EA;font-weight:600;font-size:.92rem;color:#8A909A;white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
+.rng-n b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#EEF0F3;font:600 .72rem var(--fp);color:#5B6270;transition:background .3s,color .3s}
+.rng-n li.dn{color:#15181E}
+.rng-n li.on{background:#2D5B88;color:#fff;box-shadow:0 0 0 1px #2D5B88,0 8px 20px rgba(45,91,136,.25)}
+.rng-n li.on b{background:#fff;color:#2D5B88}
+@media(max-width:860px){.flw{grid-template-columns:minmax(0,1fr)}.rng{width:260px;margin:0 auto}}
 .ring{position:relative;max-width:1000px;margin:72px auto 0;aspect-ratio:1000/640}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ring .rd text{font:600 13px var(--fp);fill:#2D5B88;letter-spacing:.04em}
@@ -704,11 +715,12 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 
 <section class="sec" id="how"><div class="w">
   <div class="ttl"><h2>Samecallのしくみ</h2><p class="sc-ld">人とAIのやり取りから判断を集め、食い違いを一つの基準にそろえ、その基準から外れた回答を止めます。<br>基準は「判断台帳」に、決めた人・理由・見直し期限つきで残ります。</p></div>
-  <ol class="wfs">
-    <li><b>1</b><span>集める</span><small>人とAIのやり取りを、誰が・いつ付きで集める</small></li>
-    <li><b>2</b><span>そろえる</span><small>食い違いを見つけ、決めた人と理由つきで一つにする</small></li>
-    <li><b>3</b><span>守る</span><small>AIも人も基準どおりに答え、違う回答は顧客に出る前に止める</small></li>
-  </ol>
+  <div class="flw">
+  <div class="rng" aria-label="集める・そろえる・動くのサイクル">
+    <svg viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="rga" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1.5 8 5 1 8.5" fill="none" stroke="#2D5B88" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><circle cx="150" cy="150" r="108" fill="none" stroke="#EEF0F3"/><g fill="none" stroke="#2D5B88" stroke-width="1.5" stroke-linecap="round"><path d="M186.9 48.5 A108 108 0 0 1 256.4 168.8" marker-end="url(#rga)"/><path d="M219.4 232.7 A108 108 0 0 1 80.6 232.7" marker-end="url(#rga)"/><path d="M43.6 168.8 A108 108 0 0 1 113.1 48.5" marker-end="url(#rga)"/></g></svg>
+    <div class="rng-c">組織の<br>ルール</div>
+    <ol class="rng-n"><li style="left:50.0%;top:14.0%"><b>1</b>集める</li><li style="left:81.2%;top:68.0%"><b>2</b>そろえる</li><li style="left:18.8%;top:68.0%"><b>3</b>動く</li></ol>
+  </div>
   <div class="wf" aria-hidden="true">
     <div class="mb"><i></i><i></i><i></i><span>Samecall</span></div>
     <div class="xwg">
@@ -726,7 +738,7 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
       </div>
       <div class="xcn" data-a="9"><i></i></div>
       <div class="xc">
-        <h5><b>3</b>守る</h5>
+        <h5><b>3</b>動く</h5>
         <div class="xar q" data-k="10"><span class="xbd">依頼</span><p>B物産から10%値引きの相談</p></div>
         <div class="xar a" data-k="11"><span class="xbd">AI</span><p>7%までで回答<small>根拠：長谷川 管理本部長の判断（6/10）</small></p></div>
         <div class="xar q" data-k="12"><span class="xbd">下書き</span><p>「10%まで可能です」</p></div>
@@ -734,15 +746,6 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
       </div>
     </div>
   </div>
-  <div class="cyc">
-    <h3 class="cyc-h">集める・そろえる・守るが回るほど、基準が育つ</h3>
-    <p class="cyc-ld">誰が何をするかで見ると、Samecallは一度きりの整理ではなく、日々の業務の中で回り続けます。</p>
-    <div class="ring">
-      <svg viewBox="0 0 1000 640" aria-hidden="true"><defs><marker id="rga" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1.5 8 5 1 8.5" fill="none" stroke="#2D5B88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><circle cx="500" cy="360" r="215" fill="none" stroke="#EEF0F3" stroke-width="1"/><g fill="none" stroke="#2D5B88" stroke-width="1.5" stroke-linecap="round"><path d="M541.0 149.0 A215 215 0 0 1 703.3 430.0" marker-end="url(#rga)"/><path d="M662.3 501.1 A215 215 0 0 1 337.7 501.1" marker-end="url(#rga)"/><path d="M296.7 430.0 A215 215 0 0 1 459.0 149.0" marker-end="url(#rga)"/></g><circle cx="500" cy="360" r="104" fill="#15181E"/><text class="rc-s" x="500" y="346" text-anchor="middle">Samecall</text><text class="rc-b" x="500" y="380" text-anchor="middle">基準が育つ</text><g class="rd"><circle cx="500.0" cy="145.0" r="21" fill="#fff" stroke="#2D5B88" stroke-width="1.5"/><text x="500.0" y="150.0" text-anchor="middle">01</text><circle cx="686.2" cy="467.5" r="21" fill="#fff" stroke="#2D5B88" stroke-width="1.5"/><text x="686.2" y="472.5" text-anchor="middle">02</text><circle cx="313.8" cy="467.5" r="21" fill="#fff" stroke="#2D5B88" stroke-width="1.5"/><text x="313.8" y="472.5" text-anchor="middle">03</text></g></svg>
-      <ol><li class="rn rn-t" style="left:50.0%;top:17.0%"><span class="vb">集める</span><span class="who">メンバー</span><b>いつもの業務から</b><p>Slack・メール・AIとのやりとりが、誰が・いつ付きで自然に集まる</p></li><li class="rn rn-r" style="left:72.6%;top:73.0%"><span class="vb">そろえる</span><span class="who">管理職</span><b>論点を整理して決める</b><p>食い違いを見ながら決める人にヒアリングし、基準と、AIに任せる範囲・止める条件を決める</p></li><li class="rn rn-l" style="left:27.4%;top:73.0%"><span class="vb">守る</span><span class="who">メンバー × AI</span><b>使うたびに呼ばれ、止まる</b><p>AIを使うたびに基準が呼ばれ、外れた回答は送信前に止まる</p></li></ol>
-    </div>
-    <ol class="cyc-l"><li><span class="n">01 集める</span><span class="who">メンバー</span><b>いつもの業務から</b><p>Slack・メール・AIとのやりとりが、誰が・いつ付きで自然に集まる</p></li><li><span class="n">02 そろえる</span><span class="who">管理職</span><b>論点を整理して決める</b><p>食い違いを見ながら決める人にヒアリングし、基準と、AIに任せる範囲・止める条件を決める</p></li><li><span class="n">03 守る</span><span class="who">メンバー × AI</span><b>使うたびに呼ばれ、止まる</b><p>AIを使うたびに基準が呼ばれ、外れた回答は送信前に止まる</p></li></ol>
-    <div class="cyc-bk"><span>止まった回答や新しい論点が、また集まる</span></div>
   </div>
 </div></section>
 
@@ -813,7 +816,7 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
   </div>
   <div class="fb"><small>© Rolebaton</small><small>画面・人名・数値はイメージです。</small></div>
 </div></footer>
-<script>(()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll(".wf").forEach(w=>{const st=[...w.parentElement.querySelectorAll(".wfs li")],it=[...w.querySelectorAll("[data-k]")],cn=[...w.querySelectorAll(".xcn")],END=18;let k=0,t=null;
+<script>(()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll(".wf").forEach(w=>{const st=[...w.parentElement.querySelectorAll(".rng-n li")],it=[...w.querySelectorAll("[data-k]")],cn=[...w.querySelectorAll(".xcn")],END=18;let k=0,t=null;
 const set=n=>{k=n;it.forEach(e=>e.classList.toggle("on",+e.dataset.k<=k));cn.forEach(e=>e.classList.toggle("on",k>=+e.dataset.a&&k<+e.dataset.a+2));const s=k<5?0:k<9?1:2;st.forEach((e,i)=>{e.classList.toggle("on",i===s);e.classList.toggle("dn",i<s)})};
 if(rm){set(14);cn.forEach(e=>e.classList.remove("on"));st.forEach(e=>{e.classList.remove("dn");e.classList.add("on")});return}
 set(0);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!t)t=setInterval(()=>set(k>=END?0:k+1),700)}else{clearInterval(t);t=null}}),{threshold:.3}).observe(w)})})();</script>
