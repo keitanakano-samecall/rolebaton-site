@@ -438,7 +438,7 @@ def brand(text, name):
     label = {"tsugu.html": "tsugu", "samecall.html": "Samecall"}.get(name, "サービス紹介")
     logo = re.compile(r'<a class="logo" href="([^"]*)"><svg.*?</svg>Rolebaton</a>', re.S)
     text = logo.sub(lambda m: f'<a class="logo sl" href="{m.group(1)}">{label}</a>', text, count=1)
-    text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a><p class="ftag">判断が、<br>人にもAIにも依存しない組織へ。</p>', text)
+    text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a><p class="ftag">判断が、人にもAIにも依存しない組織へ。</p>', text)
     text = text.replace("「Rolebaton」の企画・開発・提供", "AI引き継ぎサービス「tsugu」の開発・提供<br>判断ナレッジ管理「Samecall」の開発・提供")
     text = text.replace("Rolebaton", "Samecall")
     for a, z in PALETTE.items():
@@ -454,7 +454,7 @@ def corp(text):
 
 
 # フッターの列は会社サイト（samecall-site）と同じ並び
-FOOT_COLS = (f'<div><h4>会社</h4><ul><li><a href="{G}/#solution">ソリューション</a></li><li><a href="{G}/#company">会社概要</a></li>'
+FOOT_COLS = (f'<div><h4>会社</h4><ul><li><a href="{G}/#solution">ソリューション</a></li><li><a href="{G}/company">会社概要</a></li>'
              f'<li><a href="{G}/mission">ミッション・ビジョン</a></li><li><a href="{G}/news">お知らせ</a></li><li><a href="{G}/careers">採用</a></li></ul></div>\n'
              '<div><h4>ソリューション</h4><ul><li><a href="/tsugu">tsugu（AI引き継ぎ）</a></li><li><a href="/samecall">Samecall（判断ナレッジ管理）</a></li></ul></div>\n'
              '<div><h4>お問い合わせ</h4><ul><li><a href="/contact?type=doc">資料請求</a></li><li><a href="/contact">お問い合わせ</a></li><li><a href="/privacy">個人情報の取り扱い</a></li></ul></div>\n')
