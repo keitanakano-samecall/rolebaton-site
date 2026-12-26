@@ -588,6 +588,13 @@ footer .sns .sm.nt img{display:block;height:13px;width:auto}
 .pop div span{display:block;margin-top:2px;line-height:1.6}
 .sh{overflow-x:clip}
 @media(max-width:760px){.lbs{margin:0 -2%}.tpd::before{transform:translate(4px,6px)}.tpd::after{transform:translate(8px,12px)}}
+.pzt{max-width:960px;margin:0 auto}
+.pzt table{min-width:600px}
+.pzt tbody th{width:12%;font:600 1.1rem var(--fp);color:#15181E}
+.pzt td{color:var(--text);font-variant-numeric:tabular-nums}
+.pzt .pr{margin:0;font-size:1.05rem;color:#15181E}
+#price .ld{max-width:960px;margin:0 auto 24px}
+.pzt-nt{max-width:960px;margin:20px auto 0;font-size:.86rem;line-height:1.8;color:var(--muted)}
 
 /* theme: swiss grid + motion */
 :root{--fp:"Inter Tight","Noto Sans JP",sans-serif;--ink:#111;--pale:#F2F4F7;--sh:none}
@@ -1012,16 +1019,23 @@ const sc=()=>document.documentElement.classList.toggle("scrolled",scrollY>8);add
 
 <section class="sec" id="price"><div class="w">
   <div class="ttl"><h2>料金</h2></div>
-  <div class="plans one">
-    <div class="plan"><h3>スポット</h3><p class="pz">10万円〜<small>／前任者1名分</small></p><ul class="gets"><li><b>引き継ぎ書（画面・PDF）</b></li><li><b>人のつながりとシステムの依存の一覧</b></li><li><b>前任者へのインタビュー</b></li></ul></div>
-  </div>
+  <p class="ld">前任者1名分の目安です。担当していた取引先の数と、読み込むやりとりの期間で決まります。</p>
+  <div class="mx pzt"><table>
+    <thead><tr><th>目安</th><th>担当取引先</th><th>読み込む期間</th><th>お渡しまで</th><th>料金（税別）</th></tr></thead>
+    <tbody>
+      <tr><th>S</th><td>10社まで</td><td>直近6か月</td><td>最短5営業日</td><td><b class="pr">10万円〜</b></td></tr>
+      <tr><th>M</th><td>11〜30社</td><td>直近1年</td><td>7営業日〜</td><td><b class="pr">20万円〜</b></td></tr>
+      <tr><th>L</th><td>31社以上</td><td>1年を超える</td><td>10営業日〜</td><td><b class="pr">お見積り</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="pzt-nt">どの目安にも、引き継ぎ書（画面・PDF）、人のつながりとシステムの依存の一覧、前任者へのインタビュー（30分×2回）が含まれます。やりとりの量やつなぐツールの数によって前後するため、正式な金額はお見積りでお伝えします。</p>
 </div></section>
 
 <section class="sec ap" id="faq"><div class="w">
   <div class="ttl"><h2>よくある質問</h2></div>
   <div class="faq">
     <details><summary>前任者がすでに退職している場合は？</summary><p>記録から引き継ぎ書を作り、記載のない約束は後任・上長と確認します。</p></details>
-    <details><summary>担当している取引先が多い場合は？</summary><p>取引先の数に応じてお見積りします。</p></details>
+    <details><summary>担当している取引先が多い場合は？</summary><p>31社以上、または1年を超えるやりとりを読み込む場合は、個別にお見積りします。</p></details>
     <details><summary>複数名をまとめて頼めますか？</summary><p>できます。人数に応じてお見積りします。</p></details>
     <details><summary>データはどう扱いますか？</summary><p>指定いただいた範囲だけを読み取り、AIの学習には使用しません。</p></details>
     <details><summary>あとから継続プランに切り替えられますか？</summary><p>継続プランは提供準備中です。作成した引き継ぎ書と判断は、提供開始後にそのまま引き継げるようにします。</p></details>
