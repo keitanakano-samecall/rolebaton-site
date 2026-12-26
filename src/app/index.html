@@ -626,9 +626,123 @@ function dRows(){
     && (!f.dept || dDept(d) === f.dept) && (!f.dep || d.dep === f.dep) && (!f.cat || d.cat === f.cat) && (!f.h || d.h === f.h)
     && (!q || [d.sc, d.rule, d.exc, d.id].join(" ").includes(q))).sort((a, b) => b.id.localeCompare(a.id));
 }
+/* ---------- 取り込み（スプレッドシート・CSV → 基準） ---------- */
+const IMP_SAMPLE = [["決裁権限表（2026年4月改定）"],["凡例：◎決裁　○合議　△起案　報＝事後報告"],["区分","項目","条件","社長","担当役員","部長","課長","担当","備考"],["営業","見積の値引き","年額の5%以下","","","","◎","△"],["","","年額の5%超〜10%以下","","","◎","○","△","他社からの乗り換え案件は10%まで課長決裁"],["","","年額の10%超","◎","○","○","","△"],["","無償の導入研修","年4回まで","","","","◎","△","初年度のみ"],["","デモ環境の貸し出し","2週間以内","","","","◎","△","大型商談（年額1000万円以上）は3週間まで可"],["","契約書の条文変更","当社ひな形からの変更","","◎","○","","△","法務確認必須"],["経理","経費精算","1件5万円未満","","","","◎","△"],["","","1件5万円以上","","","◎","○","△"],["","締め後に届いた経費","翌月5営業日まで","","","◎","","△","それ以降は翌月計上"],["","支払日の前倒し","50万円以下","","","◎","","△"],["","","50万円超","◎","","○","","△"],["","会食費","1人5000円まで","","","◎","","△","社外のみ。社内会食は対象外"],["","請求書の再発行","宛名の変更","","","","◎","△","当日対応"],["","","金額の変更","","","◎","○","△"],["情報システム","新規SaaSの導入","年額50万円未満","","","◎","","△","ISMS確認必須"],["","","年額50万円以上","","◎","○","","△","ISMS確認と法務確認必須"],["","PCの代替機の貸し出し","修理が2日以上","","","","◎","△"],["","生成AIツールの利用","","","","◎","","△","規程第12条参照"],["人事","採用の内定","正社員","◎","○","○"],["","","業務委託","","","◎","","△","別途協議"],["CS","障害時の顧客への第一報","","","","◎","","△","30分以内に担当が電話"],["","返金","","","","","","","ケースバイケース"]];
+function csvParse(t){
+  const rows = []; let r = [], f = "", q = false; t = String(t).replace(/^\uFEFF/, "");
+  for (let i = 0; i < t.length; i++) { const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === ",") { r.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; r.push(f); rows.push(r); r = []; f = ""; } else f += c; }
+  if (f || r.length) { r.push(f); rows.push(r); }
+  return rows;
+}
+const MARK = /^(◎|○|〇|△|●|報)$/, IMP_ALIAS = {CS:"カスタマーサクセス部"};
+function impParse(rows){
+  const C = (r, i) => i < 0 ? "" : String(r[i] == null ? "" : r[i]).trim();
+  const hi = rows.findIndex(r => r.some(c => /^(項目|案件|判断する場面|場面)$/.test(String(c).trim())));
+  if (hi < 0) return {err:"見出しの行が見つかりません。「項目」か「場面」の列が必要です"};
+  const H = rows[hi].map(c => String(c).trim()), body = rows.slice(hi + 1).filter(r => r.some(c => String(c).trim()));
+  const at = re => H.findIndex(h => re.test(h));
+  const cI = at(/^(区分|分類|カテゴリ|部署)$/), nI = at(/^(項目|案件|判断する場面|場面)$/), kI = at(/^(条件|金額|範囲)$/), bI = at(/^(備考|注記|補足|例外)$/), rI = at(/^基準$/), oI = at(/^(決める人|決裁者|承認者)$/), wI = at(/^理由$/);
+  const roles = H.map((h, i) => i).filter(i => H[i] && body.some(r => MARK.test(C(r, i))));
+  const items = []; let cat = "";
+  body.forEach(r => { cat = C(r, cI) || cat; const nm = C(r, nI);
+    if (nm || !items.length) items.push({cat, nm, lines:[]});
+    items[items.length - 1].lines.push({cond:C(r, kI), dec:roles.filter(i => C(r, i) === "◎").map(i => H[i]), note:C(r, bI), rule:C(r, rI), ow:C(r, oI), why:C(r, wI)}); });
+  const map = [[H[cI], "部署"], [H[nI], "判断する場面"], [H[kI], "基準の条件"], [roles.map(i => H[i]).join("・"), "決める人（◎の列）"], [H[rI], "基準"], [H[oI], "決める人"], [H[bI], "例外・前提"], [H[wI], "理由"]].filter(x => x[0]);
+  return {hi, nRows:body.length, items, map};
+}
+const impDept = c => (S.org.find(o => o.nm === (IMP_ALIAS[c] || c) || o.nm === c + "部") || {}).nm || "";
+function impAuto(role, dept){
+  const o = S.org.find(x => x.nm === dept);
+  if (role === "部長" && o) return o.head.split(" ")[0];
+  if (role === "担当役員" && o) { const p = S.org.find(x => x.nm === o.parent); if (p) return p.head.split(" ")[0]; }
+  return "";
+}
+const impWho = (role, dept) => S.imp.as[role] || impAuto(role, dept);
+const bg = s => { s = String(s).replace(/[\s、。・，,（）()「」]/g, ""); const o = new Set(); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; };
+const ovl = (a, b) => { let n = 0; a.forEach(x => { if (b.has(x)) n++; }); return n; };
+const nums = s => [...String(s).replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/(\d),(\d)/g, "$1$2").matchAll(/\d+(?:\.\d+)?/g)].map(m => m[0]);
+function impMatch(r){
+  const A = bg(r.sc), T = bg(r.txt); let best = null;
+  S.ds.filter(d => !d.sup && !d.impk).forEach(d => { const B = bg(d.sc), U = bg(d.rule + (d.exc || ""));
+    const sc = 2 * ovl(A, B) / ((A.size + B.size) || 1) + 0.5 * ovl(T, U) / (T.size || 1);
+    if (!best || sc > best.sc) best = {sc, d}; });
+  return best && best.sc >= 0.35 ? best.d : null;
+}
+function impDiff(r, d){
+  const a = new Set(nums(r.txt)), b = new Set(nums(d.rule + " " + (d.exc || "")));
+  if ([...a].some(x => !b.has(x)) || [...b].some(x => !a.has(x))) return true;
+  const t = d.rule + " " + (d.exc || ""), need = new Set();
+  S.people.forEach(p => { if (t.includes(fam(p)) || (/(部長|マネージャー)$/.test(p.title) && t.includes(p.title))) need.add(fam(p)); });
+  if ([...need].some(n => !r.who.includes(n))) return true;
+  return ["担当", "課長", "社長"].some(w => t.includes(w) && !r.who.includes(w) && !r.who.includes(S.imp.as[w]) && !r.txt.includes(w));
+}
+function impRecs(){
+  const I = S.imp; if (!I || !I.p) return [];
+  return I.p.items.map((it, k) => {
+    const dept = impDept(it.cat), parts = [], exc = [], flags = [], who = [], unres = [];
+    it.lines.forEach(ln => {
+      if (ln.rule) { parts.push((ln.cond ? ln.cond + "は" : "") + ln.rule); if (ln.ow) who.push(ln.ow); if (ln.note) exc.push(ln.note); return; }
+      if (!ln.dec.length) { flags.push(ln.note ? "決裁者が空欄（" + ln.note + "）" : "決裁者が空欄"); return; }
+      const role = ln.dec[0], p = impWho(role, dept); if (!p && !unres.includes(role)) unres.push(role); who.push(p || role);
+      let tag = "";
+      if (ln.note) { if (/参照|別途協議|ケースバイケース|都度/.test(ln.note)) flags.push("備考が曖昧：" + ln.note); else if (/必須$/.test(ln.note)) tag = "（" + ln.note + "）"; else exc.push(ln.note); }
+      parts.push((ln.cond ? ln.cond + "は" : "") + (p || role) + tag);
+    });
+    if (it.cat && !dept) flags.push("部署「" + it.cat + "」が組織にない");
+    if (unres.length) flags.push("役職に人が割り当てられていない（" + unres.join("・") + "）");
+    const rule = parts.length ? parts.join("、") + (it.lines.some(l => l.rule) ? "" : "が決裁") : "", r = {k, sc:it.nm, cat:it.cat, dept, rule, exc:exc.join("／"), who:[...new Set(who)], flags, unres, why:it.lines.map(l => l.why).filter(Boolean).join("／")};
+    r.txt = it.lines.map(l => [l.cond, l.note, l.rule].join(" ")).join(" ");
+    r.d = rule ? impMatch(r) : null;
+    r.st = !rule ? "不可" : r.d ? (impDiff(r, r.d) ? "違う" : "同じ") : flags.length ? "要確認" : "新規";
+    return r;
+  });
+}
+const impOn = r => (r.st === "新規" || r.st === "違う" || r.st === "要確認") && (S.imp.sel[r.k] != null ? S.imp.sel[r.k] : r.st !== "要確認");
+function impLoad(rows, name){
+  const p = impParse(rows);
+  S.imp = Object.assign(S.imp || {}, p.err ? {err:p.err, p:null} : {err:"", p, name, as:{}, sel:{}, tab:"新規", busy:false});
+  render();
+}
+function impRun(){
+  const xs = impRecs().filter(impOn); let nd = 0, ni = 0;
+  xs.forEach(r => { const id = jid(S.dseq++);
+    S.ds.push({id, h:"", u:"", dept:r.dept, sc:r.sc, rule:r.rule, why:r.why, exc:r.exc, cat:r.d ? r.d.cat : "社内ルール", dep:r.who[0] || "", owner:r.who.length === 1 ? r.who[0] : "", solo:false, fq:"都度", imp:"中", by:ME, dt:today(), ck:today(), src:"dr", where:S.imp.name, impk:1, pend:r.st === "違う" ? 1 : 0}); nd++;
+    if (r.st === "違う") { const x = isNew({nm:r.sc, kind:"判断が割れている", ids:[r.d.id, id], ow:own(r.d)}); x.qs = []; ni++; } });
+  S.imp = null; location.hash = "decisions"; toast(`${nd}件を基準に取り込みました` + (ni ? `（台帳と違う${ni}件は論点に入れました）` : ""));
+}
+function vImport(){
+  const I = S.imp, bc = `<div class="bc"><a href="#decisions">基準</a><span>›</span><span>取り込む</span></div>`;
+  if (!I || !I.p) return `${bc}<div class="card"><div class="oh"><div><h1>基準を取り込む</h1></div></div>
+    ${I && I.err ? `<div class="warn"><b>!</b><span>${esc(I.err)}</span></div>` : ""}
+    ${tbl("", ["取り込み元", "", ""], [
+      `<tr><td style="width:15em"><b>Googleスプレッドシート</b><div class="sub">リンクを知っている全員が閲覧可</div></td><td><input class="in" id="impurl" value="${esc((I && I.url) || "")}" placeholder="https://docs.google.com/spreadsheets/d/…" aria-label="スプレッドシートのURL" style="width:100%" autocomplete="off"></td><td class="n"><button class="btn pri" data-a="impurl" ${I && I.busy ? "disabled" : ""}>${I && I.busy ? "読み込み中…" : "読み込む"}</button></td></tr>`,
+      `<tr><td><b>CSVファイル</b></td><td></td><td class="n"><label class="btn" style="cursor:pointer">ファイルを選ぶ<input type="file" id="impfile" accept=".csv,text/csv" hidden></label></td></tr>`,
+      `<tr><td><b>サンプルの決裁権限表</b></td><td></td><td class="n"><button class="btn" data-a="impsample">サンプルで試す</button></td></tr>`])}</div>`;
+  const R = impRecs(), T = [["新規", "新規"], ["違う", "台帳と違う"], ["同じ", "台帳と同じ"], ["要確認", "要確認"], ["不可", "取り込めない"]], cur = I.tab, rows = R.filter(r => r.st === cur), on = R.filter(impOn).length, n = t => R.filter(r => r.st === t).length;
+  const roles = [...new Set(I.p.items.flatMap(it => it.lines.flatMap(l => l.dec.slice(0, 1).filter(rl => !impAuto(rl, impDept(it.cat))))))];
+  const ppl = S.people.filter(p => p.st !== "退職").map(fam);
+  const ck = r => `<td style="width:36px"><input type="checkbox" data-a="impsel" data-k="${r.k}" ${impOn(r) ? "checked" : ""} aria-label="${esc(r.sc)}を取り込む"></td>`;
+  const nm = r => `<td><b>${esc(r.sc)}</b>${r.cat ? `<div class="sub">${esc(r.cat)}</div>` : ""}</td>`;
+  const led = d => `<td><a href="#${d.id.toLowerCase()}">${esc(d.rule)}</a><div class="sub">${d.id}${d.exc ? " ・ 例外：" + esc(d.exc) : ""}</div></td>`;
+  const H = cur === "違う" ? ["", "場面", "シートの基準", "台帳の基準"] : cur === "同じ" ? ["場面", "シートの基準", "台帳の基準"] : cur === "不可" ? ["場面", "理由"] : ["", "場面", "基準", "例外", "決める人", ...(cur === "要確認" ? ["確認すること"] : [])];
+  const body = rows.map(r => cur === "違う" ? `<tr>${ck(r)}${nm(r)}<td>${esc(r.rule)}${r.exc ? `<div class="sub">例外：${esc(r.exc)}</div>` : ""}</td>${led(r.d)}</tr>`
+    : cur === "同じ" ? `<tr>${nm(r)}<td>${esc(r.rule)}</td>${led(r.d)}</tr>`
+    : cur === "不可" ? `<tr>${nm(r)}<td>${r.flags.map(esc).join("<br>")}</td></tr>`
+    : `<tr>${ck(r)}${nm(r)}<td>${esc(r.rule)}</td><td>${esc(r.exc || "—")}</td><td style="white-space:nowrap">${esc(r.who.join("・") || "—")}</td>${cur === "要確認" ? `<td>${r.flags.map(esc).join("<br>")}</td>` : ""}</tr>`);
+  return `${bc}<div class="card"><div class="oh"><div><h1>取り込みの確認</h1></div><div class="r"><button class="btn" data-a="impreset">やり直す</button> <button class="btn pri" data-a="imprun" ${on ? "" : "disabled"}>${on}件を取り込む</button></div></div></div>
+  <div class="kpi"><div class="card"><span>読み取った行</span><b>${I.p.nRows}<small>行</small></b><span>${esc(I.name)}</span></div><div class="card"><span>判断</span><b>${R.length}<small>件</small></b><span>新規 ${n("新規")}件</span></div><div class="card"><span>台帳と違う</span><b class="${n("違う") ? "r" : ""}">${n("違う")}<small>件</small></b><span>取り込むと論点に入る</span></div><div class="card"><span>要確認</span><b>${n("要確認") + n("不可")}<small>件</small></b><span>取り込めない ${n("不可")}件を含む</span></div></div>
+  <div class="isd" style="margin-top:0"><div><section class="iss"><div class="tabs" role="tablist">${T.map(([k, l]) => `<button role="tab" aria-selected="${cur === k}" data-a="imptab" data-k="${k}">${l}（${n(k)}）</button>`).join("")}</div>
+    ${tbl("stack", H, body)}${rows.length ? "" : `<div class="cb sub">ありません</div>`}</section></div>
+  <aside><section class="iss"><div class="ch"><h2>列の対応</h2></div>${tbl("", ["シートの列", "台帳の項目"], I.p.map.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`))}</section>
+    ${roles.length ? `<section class="iss"><div class="ch"><h2>役職の割り当て</h2></div>${tbl("", ["役職", "担当する人"], roles.map(rl => `<tr><td>${esc(rl)}</td><td><select class="f" data-role="${esc(rl)}" aria-label="${esc(rl)}の担当"><option value="">未割り当て</option>${ppl.map(p => `<option ${I.as[rl] === p ? "selected" : ""}>${esc(p)}</option>`).join("")}</select></td></tr>`))}</section>` : ""}
+  </aside></div>`;
+}
 function vDecs(){
   const rows = dRows(), f = S.df, all = !S.scope || S.scope === "all", T = [["all","すべて",""],["global","全社","-global"],["sync","反映待ち","-sync"],["stale","見直しが必要","-stale"]];
-  const nm = d => `<td style="white-space:nowrap"><a href="#${d.id.toLowerCase()}">${d.id}</a></td>`, sc = (d, sub) => `<td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a><div class="sub">${esc(sub || d.rule)}</div></td><td>${scChip(scOf(d))}</td>`;
+  const nm = d => `<td style="white-space:nowrap"><a href="#${d.id.toLowerCase()}">${d.id}</a></td>`, sc = (d, sub) => `<td><a href="#${d.id.toLowerCase()}"><b>${esc(d.sc)}</b></a>${d.pend && !d.sup ? " " + chip("論点で確認中", "c-r") : ""}<div class="sub">${esc(sub || d.rule)}</div></td><td>${scChip(scOf(d))}</td>`;
   let head, body;
   if (S.dv === "sync") {
     head = ["番号","基準","範囲","反映先",""];
@@ -644,7 +758,7 @@ function vDecs(){
       return `<tr>${nm(d)}${sc(d)}<td>${chip(d.cat)}</td><td>${d.solo ? chip(d.dep + "のみ", "c-r") : esc(d.dep)}</td><td>${chip(d.imp, d.imp === "高" ? "c-r" : d.imp === "中" ? "c-due" : "")}</td><td>${h && u ? `<a href="#u-${h.id}-${u.id}">${esc(u.nm)}</a><div class="sub">${esc(h.nm)}</div>` : d.src ? `${esc(SI[d.src].nm)}<div class="sub">${esc(d.where || "")}</div>` : ""}</td><td>${esc(d.by)}<div class="sub">${esc(md(d.dt))}</div></td></tr>`; });
   }
   const cnt = k => { const o = S.dv; S.dv = k; const n = dRows().length; S.dv = o; return n; };
-  return `<div class="card"><div class="oh"><div><h1>基準</h1></div><div class="r"><input class="in" id="dq" value="${esc(S.dq)}" placeholder="基準を検索" aria-label="基準を検索" style="width:240px" autocomplete="off"></div></div>
+  return `<div class="card"><div class="oh"><div><h1>基準</h1></div><div class="r"><input class="in" id="dq" value="${esc(S.dq)}" placeholder="基準を検索" aria-label="基準を検索" style="width:240px" autocomplete="off"> <a class="btn" href="#import">取り込む</a></div></div>
     <div class="tabs" role="tablist">${T.map(([k, l, h]) => `<a role="tab" href="#decisions${h}" aria-selected="${S.dv === k}">${l}（${cnt(k)}）</a>`).join("")}</div>
     ${Object.keys(f).filter(k => f[k]).length ? `<div class="fc"><span class="sub">絞り込み</span>${Object.entries(f).filter(([, v]) => v).map(([k, v]) => `<button data-a="dclr" data-k="${k}" aria-label="${FL[k]}の絞り込みを解除">${FL[k]}：${esc(k === "h" ? (H(v) || {}).nm : v)} ×</button>`).join("")}</div>` : ""}
     ${tbl("stack", head, body)}
@@ -1236,6 +1350,7 @@ function route(){
   if (r === "dv-review") { S.dv = "stale"; return [vDecs, "d"]; }
   if (r === "dv-flow") { S.dv = "sync"; return [vDecs, "d"]; }
   if (r === "dv-cand") return [vCand, "dva"];
+  if (r === "import") { S.app = "dv"; return [vImport, "d"]; }
   if (r === "dv-chat") return [vChat, "dvc"];
   if (r === "dv-find") { S.dv = "all"; return [vDecs, "d"]; }
   if ((m = r.match(/^dv-issues(?:-(open|done))?$/))) { S.ist = m[1] || "new"; return [vIssues, "dvs"]; }
@@ -1262,6 +1377,16 @@ window.__rb = {S:() => S, render:() => render()};
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b) return;
   const k = b.dataset.a, [h, u] = cur();
+  if (k === "impsample") impLoad(IMP_SAMPLE, "サンプルの決裁権限表");
+  if (k === "impreset") { S.imp = null; render(); }
+  if (k === "imptab") { S.imp.tab = b.dataset.k; render(); }
+  if (k === "impsel") { S.imp.sel[b.dataset.k] = b.checked; render(); }
+  if (k === "imprun") impRun();
+  if (k === "impurl") { const url = $("impurl").value.trim(); S.imp = {url, busy:true, err:""}; render();
+    fetch("/app/api/import/sheet", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({url})}).then(r => r.json().then(j => [r.ok, j])).then(([ok, j]) => {
+      if (ok && j.csv != null) return impLoad(csvParse(j.csv), j.name || "Googleスプレッドシート");
+      S.imp = {url, busy:false, err:j.error === "private" ? "シートを読めませんでした。共有設定を「リンクを知っている全員（閲覧者）」にしてください" : j.error === "url" ? "GoogleスプレッドシートのURLではありません" : "読み込めませんでした"}; render();
+    }).catch(() => { S.imp = {url, busy:false, err:"読み込めませんでした"}; render(); }); }
   if (k === "filter") { S.filter = b.dataset.k; render(); }
   if (k === "hv") { S.hv = b.dataset.k; render(); }
   if (k === "toc") { const t = document.getElementById(b.dataset.t); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); }
@@ -1330,6 +1455,8 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   const t = e.target, [h] = cur();
+  if (t.dataset.role && S.imp) { S.imp.as[t.dataset.role] = t.value; render(); return; }
+  if (t.id === "impfile" && t.files[0]) { const f = t.files[0], fr = new FileReader(); fr.onload = () => impLoad(csvParse(fr.result), f.name); fr.readAsText(f); return; }
   if (t.dataset.asac && h) { acUs(h, t.dataset.asac).forEach(u => u.as = t.value); toast(t.value ? `${t.dataset.asac}の後任を${t.value}さんにしました` : "後任を外しました"); render(); }
   if (t.dataset.as && h) { const u = h.units.find(x => x.id === t.dataset.as); u.as = t.value; toast(t.value ? `「${u.nm}」の後任を${t.value}さんにしました` : "後任を外しました"); }
   if (t.dataset.mv && h) { h.mv = h.mv || {}; h.mv[t.dataset.mv] = t.checked; render(); }

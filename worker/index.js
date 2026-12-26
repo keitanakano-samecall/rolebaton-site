@@ -1,4 +1,5 @@
 // samecall.ai/app/api/* … 画面モックのデータを D1 に読み書きする（ロジック・入力チェックは持たない）
+// samecall.ai/app/api/import/sheet … 共有リンクで公開された Google スプレッドシートを CSV で読む
 // samecall.ai/mcp/<token> … 判断台帳の MCP サーバー（mcp.js）
 import { mcp } from "./mcp.js";
 // 画面の状態のうち、残すものだけをテーブルに分けて保存する
@@ -37,6 +38,21 @@ function upsert(env, ws, k, row, i, now) {
     .bind(ws, String(row.id), Number.isFinite(row.ord) ? row.ord : i, JSON.stringify(d), now, ...vals);
 }
 
+// docs.google.com の決まった書き出し先だけを読む（任意の URL は読まない）
+async function sheet(u) {
+  const m = String(u || "").match(/^https:\/\/docs\.google\.com\/spreadsheets\/d\/([A-Za-z0-9_-]{20,100})(?:[\/?#]|$)/);
+  if (!m) return [{error: "url"}, 400];
+  const g = String(u).match(/[?#&]gid=(\d{1,12})/);
+  const r = await fetch(`https://docs.google.com/spreadsheets/d/${m[1]}/export?format=csv${g ? "&gid=" + g[1] : ""}`, {redirect: "follow"});
+  if (!r.ok || !(r.headers.get("content-type") || "").includes("text/csv")) return [{error: "private"}, 403];
+  const csv = await r.text();
+  if (csv.length > MAX) return [{error: "too large"}, 413];
+  const cd = r.headers.get("content-disposition") || "", fn = cd.match(/filename\*=UTF-8''([^;]+)/i);
+  let name = "";
+  try { name = fn ? decodeURIComponent(fn[1]).replace(/\.csv$/i, "") : ""; } catch (e) {}
+  return [{csv, name}, 200];
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -49,6 +65,7 @@ export default {
       if (req.method !== "POST") return json({error: "not found"}, 404);
       const text = await req.text();
       if (text.length > MAX) return json({error: "too large"}, 413);
+      if (path === "/import/sheet") return json(...await sheet(JSON.parse(text || "{}").url));
       if (path === "/reset") {
         await env.DB.batch(Object.values(T).map(([t]) => env.DB.prepare(`DELETE FROM ${t} WHERE ws = ?`).bind(ws)));
         return json({ok: true});

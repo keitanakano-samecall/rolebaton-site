@@ -59,7 +59,7 @@ async function ledger(env) {
   const [ds, hs, org] = await Promise.all([rows(env, "decisions"), rows(env, "handovers"), rows(env, "departments")]);
   const deptOf = d => d.dept || (hs.find(h => h.id === d.h) || {}).dept || "";
   const headOf = dp => ((org.find(o => o.nm === dp) || {}).head || "").split(" ")[0];
-  return ds.filter(d => !d.sup).map(d => {
+  return ds.filter(d => !d.sup && !d.pend).map(d => {
     const dept = deptOf(d), ck = d.ck || d.dt || "";
     let next = "";
     if (ck) { const t = new Date(ck.replace(/\//g, "-")); t.setMonth(t.getMonth() + 6); next = `${t.getFullYear()}/${String(t.getMonth() + 1).padStart(2, "0")}/${String(t.getDate()).padStart(2, "0")}`; }
