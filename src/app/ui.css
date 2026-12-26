@@ -365,3 +365,4 @@ main{align-content:start}
 .kpi b.r small{color:#B42318}
 .kpi>.card{display:grid;gap:4px;align-content:start}
 .kpi>.card>span:last-child{font-size:12.5px;color:#6B7079;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlink{cursor:pointer}
