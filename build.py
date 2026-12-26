@@ -438,7 +438,7 @@ def brand(text, name):
     label = {"tsugu.html": "tsugu", "samecall.html": "Samecall"}.get(name, "サービス紹介")
     logo = re.compile(r'<a class="logo" href="([^"]*)"><svg.*?</svg>Rolebaton</a>', re.S)
     text = logo.sub(lambda m: f'<a class="logo sl" href="{m.group(1)}">{label}</a>', text, count=1)
-    text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a><p class="ftag">判断が、人にもAIにも依存しない組織へ。</p>', text)
+    text = logo.sub(lambda m: f'<a class="logo" href="https://{cfg["domain"]}/" aria-label="Samecall トップ">{WM_WHITE}</a><p class="ftag">人は「創る」と「継ぐ」へ。<br>それ以外は、AIへ。</p>', text)
     text = text.replace("「Rolebaton」の企画・開発・提供", "引き継ぎ書作成サービス「tsugu」の開発・提供<br>判断ナレッジ管理「Samecall」の開発・提供")
     text = text.replace("Rolebaton", "Samecall")
     for a, z in PALETTE.items():
